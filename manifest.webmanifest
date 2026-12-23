@@ -1,0 +1,18 @@
+{
+  "name": "منصة بوبو للأطفال",
+  "short_name": "منصة بوبو",
+  "description": "فيديوهات إسلامية آمنة منتقاة للأطفال 1-10 سنوات باعتماد الأهل",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff7e8",
+  "theme_color": "#fff7e8",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
