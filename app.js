@@ -3,7 +3,7 @@ let lang=null,age=null,cat=null,sub=null,query='',view='home',timer=null,remain=
 const DEFAULTS={minutes:30,dailyMinutes:60,breakMinutes:15,nasheedMusic:true,
   ages:['1-3','4-6','7-10'],cats:null,rememberAge:true,calm:false,
   childName:'',childAvatar:'🦉',allowSearch:true,showFavourites:true,showHistory:true,
-  langs:['ar','sv','en','bs'],calmOnly:false,blockedChannels:[],disabledVideos:[]};
+  langs:['ar','sv','en','bs'],calmOnly:false,blockedChannels:[],disabledVideos:[],exactYears:null,exactMonths:0,gamesEnabled:true,gameLevel:'auto'};
 let settings={...DEFAULTS};
 try{settings={...DEFAULTS,...JSON.parse(localStorage.getItem('bobo-settings')||'{}')}}catch(e){}
 if(!localStorage.getItem('bobo-v6')){settings.nasheedMusic=true;localStorage.setItem('bobo-v6','1');save()}
@@ -68,7 +68,7 @@ function recordHistory(v,played){const k=keyOf(v);
 window.toggleFav=k=>{favourites=favourites.includes(k)?favourites.filter(x=>x!==k):[k,...favourites];
   saveLists();render()};
 window.goHome=()=>{view='home';lang=null;age=null;cat=null;sub=null;query='';render()};
-window.pickLang=l=>{lang=l;age=null;cat=null;sub=null;query='';view='ages';render()};
+window.pickLang=l=>{lang=l;cat=null;sub=null;query='';if(settings.exactYears!=null){age=bandFor(settings.exactYears);view='cats'}else{age=null;view='ages'}render()};
 window.goFavourites=()=>{view='favourites';render()};
 window.goHistory=()=>{view='history';render()};
 
@@ -77,10 +77,37 @@ function dailyPick(){const pool=VIDS.filter(v=>!v.placeholder&&allowed(v)&&inLan
   const seed=[...todayKey()].reduce((s,ch)=>s+ch.charCodeAt(0),0);
   return pool[seed%pool.length]}
 
+
+const bandFor=y=>y<=3?'1-3':y<=6?'4-6':'7-10';
+const exactAgeLabel=()=>settings.exactYears==null?'':`${settings.exactYears} سنة${settings.exactMonths?` و${settings.exactMonths} شهور`:''}`;
+const sessionFor=y=>y<=2?10:y<=3?15:y<=6?20:y<=8?30:40;
+function ageForm(){return `<section class="panel ageExact"><h2>🎂 كم عمر طفلك بالظبط؟</h2>
+<p class="note">اكتب العمر بالسنين والشهور، وبوبو يرشّح فيديوهات وألعاب مناسبة لعمره بالظبط. يتحفظ على الجهاز فقط.</p>
+<div class="ageInputs"><label>السنين<input id="exactY" type="number" min="1" max="10" value="${settings.exactYears??''}" placeholder="مثال: 5"></label>
+<label>الشهور<input id="exactM" type="number" min="0" max="11" value="${settings.exactMonths||0}"></label>
+<button class="btn ageSave" onclick="saveExactAge()">✅ رشّح لي المناسب</button></div>
+${settings.exactYears!=null?`<p class="note">عمر طفلك: <strong>${exactAgeLabel()}</strong> • فئة ${ageOf(bandFor(settings.exactYears))?.label} • جلسة مقترحة ${sessionFor(settings.exactYears)} دقيقة</p>`:''}</section>`}
+window.saveExactAge=()=>{const y=+document.getElementById('exactY').value,m=+document.getElementById('exactM').value||0;
+ if(!(y>=1&&y<=10)){alert('اكتب عمر من سنة إلى 10 سنوات');return}
+ settings.exactYears=y;settings.exactMonths=Math.min(11,Math.max(0,m));age=bandFor(y);
+ settings.minutes=sessionFor(y);save();if(lang){view='cats'}render()};
+function recommended(l){const y=settings.exactYears;const band=y==null?age:bandFor(y);
+ const pool=VIDS.filter(v=>!v.placeholder&&allowed(v)&&(v.lang||'ar')===(l||lang||'ar'));
+ const scored=pool.map(v=>({v,score:(band&&v.ages.includes(band)?10:0)+(y!=null&&v.minutes&&v.minutes<=sessionFor(y)?3:0)+(v.category==='stories'?2:0)})).sort((a,b)=>b.score-a.score);
+ const seen=new Set(),out=[];for(const x of scored){if(out.length>=6)break;if(seen.has(x.v.category)&&out.length<4)continue;seen.add(x.v.category);out.push(x.v)}return out}
+window.openStories=l=>{lang=l||'ar';age=settings.exactYears!=null?bandFor(settings.exactYears):(age||'4-6');cat='stories';sub=null;view='list';render()};
+window.goGames=()=>{view='games';render()};
+
 function home(){const list=LANGS.filter(l=>settings.langs.includes(l.id));
   const pick=dailyPick();
   app.innerHTML=steps(1)+`<section class="hero"><h2>${settings.childAvatar} أهلاً${settings.childName?' يا '+esc(settings.childName):''} في منصة بوبو! 🌟</h2>
   <p>اختر لغتك أولاً — كل لغة لها قسمها المستقل. ${stars?`معك ${stars} ⭐`:''}</p></section>
+  ${ageForm()}
+  <section class="panel"><h2>🌙 قصص الأنبياء — موجودة هنا على طول</h2>
+  <button class="resume" onclick="openStories('ar')">▶ افتح قصص الأنبياء بالعربي (${VIDS.filter(v=>!v.placeholder&&(v.lang||'ar')==='ar'&&v.category==='stories').length} فيديو)</button>
+  <div class="grid">${VIDS.filter(v=>!v.placeholder&&(v.lang||'ar')==='ar'&&v.category==='stories'&&allowed(v)).slice(0,3).map((v,i)=>videoCard(v,i)).join('')}</div></section>
+  ${settings.exactYears!=null?`<section class="panel"><h2>⭐ مرشّح لعمر ${exactAgeLabel()}</h2><div class="grid">${recommended('ar').map((v,i)=>videoCard(v,i)).join('')}</div></section>`:''}
+  ${settings.gamesEnabled?`<section class="panel"><h2>🎮 ألعاب تنمية المهارات والذكاء</h2><p class="note">ذاكرة وحروف وأرقام وأشكال واستماع وأسئلة قصص وحفظ قرآن — بمستوى يناسب العمر.</p><button class="resume" onclick="goGames()">🎮 العب وتعلّم</button></section>`:''}
   <div class="grid langs">${list.map(l=>{const n=VIDS.filter(v=>inLang2(v,l.id)&&!v.placeholder).length;
     const p=VIDS.filter(v=>inLang2(v,l.id)&&v.placeholder).length;
     return `<button class="card ${l.cls}" onclick="pickLang('${l.id}')" aria-label="${esc(l.name)}">
@@ -104,7 +131,7 @@ window.memRepeat=id=>{memorize[id]=memCount(id)+1;
   localStorage.setItem('bobo-memorize',JSON.stringify(memorize));saveLists();render()};
 function agesView(){const list=AGES.filter(a=>settings.ages.includes(a.id)&&VIDS.some(v=>inLang(v)&&v.ages.includes(a.id)&&allowed(v)));
   const l=langOf(lang);const last=settings.rememberAge&&localStorage.getItem('bobo-age');
-  app.innerHTML=crumbs()+steps(2)+`<section class="hero"><h2>${l?l.emoji:''} ${esc(l?.hello||'')} كم عمرك؟</h2>
+  app.innerHTML=crumbs()+steps(2)+ageForm()+`<section class="hero"><h2>${l?l.emoji:''} ${esc(l?.hello||'')} كم عمرك؟</h2>
   <p>اختر عمرك، وبعدها اختر ماذا تريد أن تشاهد بلغة ${esc(l?.name||'')}.</p></section>
   ${last&&settings.ages.includes(last)?`<button class="resume" onclick="pickAge('${last}')">▶ أكمل من آخر عمر اخترته (${esc(ageOf(last)?.label||last)})</button>`:''}
   <div class="grid ages">${list.map(a=>`<button class="card ${a.cls}" onclick="pickAge('${a.id}')" aria-label="العمر ${a.label}">
@@ -132,6 +159,8 @@ function cats(){const a=ageOf(age);
     return `<button class="card cat" style="background:${c.color}" onclick="pickCat('${c.id}')">
     <span class="big">${c.emoji}</span>${c.name}<small>${esc(c.desc)}</small>
     <small>${total?total+' فيديو'+(n&&n!==total?' • '+n+' لعمرك':''):'قريباً'}</small></button>`}).join('')}</div>`;
+  app.innerHTML+=`${settings.exactYears!=null?`<section class="panel"><h2>⭐ مرشّح لعمر ${exactAgeLabel()} بلغتك</h2><div class="grid">${recommended(lang).map((v,i)=>videoCard(v,i)).join('')}</div></section>`:''}
+  ${settings.gamesEnabled?`<button class="resume" onclick="goGames()">🎮 ألعاب مهارات لعمرك</button>`:''}`;
   const q=document.getElementById('q');
   if(q){q.addEventListener('input',()=>{query=q.value.trim();renderSearch()});if(query)renderSearch()}}
 function renderSearch(){const box=document.getElementById('searchResults');if(!box)return;
@@ -202,10 +231,68 @@ function startTimer(){if(timer)return;remain=settings.minutes*60;sessionWatched=
     if(remain<=0||todayWatch.seconds>=settings.dailyMinutes*60)
       showTimesUp(remain<=0?'انتهى وقت المشاهدة':'وصلت لحد المشاهدة اليومي')},1000)}
 
+
+/* ===== ألعاب المهارات v9 ===== */
+let game=null,gState={};
+const gLevel=()=>settings.gameLevel!=='auto'?settings.gameLevel:(settings.exactYears==null?'4-6':bandFor(settings.exactYears));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function award(n=1){stars+=n;saveLists()}
+window.openGame=g=>{game=g;gState={};view='games';render()};
+function gamesView(){if(!settings.gamesEnabled){app.innerHTML='<section class="hero"><h2>الألعاب مقفولة من الأهل 🔒</h2></section>';return}
+ const lvl=gLevel();const list=[['memory','🧩','لعبة الذاكرة','طابق الصور المتشابهة'],['letters','🔤','الحروف والكلمات','تعرّف على الحرف والكلمة'],['count','🔢','العدّ والأرقام','عدّ واختر الرقم الصحيح'],['shapes','🎨','الأشكال والألوان','ميّز الشكل واللون'],['listen','👂','اسمع وافهم','استماع وفهم ولغة'],['story','🌙','أسئلة قصص الأنبياء','فهم واستيعاب القصة'],['quran','📖','احفظ مع بوبو','تكرار وحفظ قصار السور']];
+ if(!game){app.innerHTML=`<section class="hero"><h2>🎮 ألعاب بوبو</h2><p>مستوى ${ageOf(lvl)?.label||lvl}${settings.exactYears!=null?' • عمر '+exactAgeLabel():''} • معك ${stars} ⭐</p></section>
+ <div class="collections">${list.map(g=>`<button class="collection" onclick="openGame('${g[0]}')"><span class="big">${g[1]}</span><strong>${g[2]}</strong><small>${g[3]}</small></button>`).join('')}</div>`;return}
+ const head=`<button class="back" onclick="openGame(null)">‹ كل الألعاب</button><section class="hero"><h2>${list.find(g=>g[0]===game)[1]} ${list.find(g=>g[0]===game)[2]}</h2><p>مستوى ${ageOf(lvl)?.label} • ${stars} ⭐</p></section>`;
+ if(game==='memory')return memoryGame(head,lvl);
+ if(game==='letters')return quizGame(head,'letters',lvl);
+ if(game==='count')return countGame(head,lvl);
+ if(game==='shapes')return quizGame(head,'shapes',lvl);
+ if(game==='listen')return quizGame(head,'listen',lvl);
+ if(game==='story')return quizGame(head,'story',lvl);
+ if(game==='quran'){app.innerHTML=head+`<div class="collections">${(window.BOBO_MEMORIZE||[]).map(m=>{const c=memCount(m.id);return `<div class="collection"><span class="big">${m.emoji}</span><strong>${esc(m.title)}</strong><small>${c} من ${m.target} ${c>=m.target?'🏆':''}</small><button class="chip" onclick="memRepeat('${m.id}')">🔁 كرّرتها</button></div>`}).join('')}</div>`;return}}
+function memoryGame(head,lvl){const icons=lvl==='1-3'?['🌙','⭐','🕌']:lvl==='4-6'?['🌙','⭐','🕌','📖','🕊️']:['🌙','⭐','🕌','📖','🕊️','🌴','💧','🍯'];
+ if(!gState.cards){gState={cards:shuffle([...icons,...icons]),open:[],done:[],moves:0}}
+ const st=gState;app.innerHTML=head+`<p class="note">طابق كل صورتين زي بعض. المحاولات: ${st.moves} ${st.done.length===icons.length?'🏆 أحسنت! كسبت نجمة':''}</p>
+ <div class="memoryGrid">${st.cards.map((c,i)=>{const show=st.open.includes(i)||st.done.includes(c);return `<button class="memCard ${show?'on':''}" onclick="memPick(${i})" aria-label="بطاقة ذاكرة">${show?c:'🦉'}</button>`}).join('')}</div>
+ <button class="resume" onclick="gState={};render()">🔁 لعبة جديدة</button>`}
+window.memPick=i=>{const st=gState;if(st.open.includes(i)||st.done.includes(st.cards[i]))return;st.open.push(i);
+ if(st.open.length===2){st.moves++;const[a,b]=st.open;if(st.cards[a]===st.cards[b]){st.done.push(st.cards[a]);st.open=[];if(st.done.length*2===st.cards.length)award(1)}else setTimeout(()=>{st.open=[];render()},800)}render()};
+const QUIZ={
+ letters:{'1-3':[['أي حرف يبدأ كلمة «أسد»؟ 🦁',['أ','ب','م'],'أ'],['أي حرف يبدأ كلمة «باب»؟ 🚪',['س','ب','ن'],'ب']],
+ '4-6':[['كلمة «قمر» تبدأ بحرف؟ 🌙',['ق','ك','ف'],'ق'],['أي كلمة فيها حرف «س»؟',['شمس','قمر','باب'],'شمس'],['رتّب: م ـ س ـ ج ـ د',['مسجد','سدمج','جدمس'],'مسجد']],
+ '7-10':[['جمع كلمة «كتاب»؟ 📖',['كتب','كتابات','كاتب'],'كتب'],['عكس كلمة «كبير»؟',['صغير','طويل','سريع'],'صغير'],['أي كلمة معناها مكان الصلاة؟',['مسجد','سوق','حديقة'],'مسجد']]},
+ shapes:{'1-3':[['أين الدائرة؟ 🔴',['⚪ دائرة','⬛ مربع','🔺 مثلث'],'⚪ دائرة'],['أي لون هو الأخضر؟',['🟢','🔴','🔵'],'🟢']],
+ '4-6':[['كم ضلع للمثلث؟ 🔺',['3','4','5'],'3'],['أي شكل له 4 أضلاع متساوية؟',['مربع','دائرة','مثلث'],'مربع']],
+ '7-10':[['كم ضلع للسداسي؟',['6','5','8'],'6'],['زاوية قائمة قياسها؟',['90°','45°','180°'],'90°']]},
+ listen:{'1-3':[['اسمع: «القطة تقول مياو» 🐱 مين قال مياو؟',['القطة','الكلب','العصفور'],'القطة']],
+ '4-6':[['«ذهب أحمد إلى المسجد وصلى ثم عاد للبيت» أين ذهب أحمد أولاً؟',['المسجد','البيت','السوق'],'المسجد'],['«مع سارة 3 تفاحات أكلت واحدة» كم بقي؟',['2','3','1'],'2']],
+ '7-10':[['«قرأ يوسف قصة عن الصبر، فتعلم أن ينتظر بهدوء» ما الدرس؟',['الصبر','السرعة','النوم'],'الصبر'],['English: The cat is under the table. Where is the cat?',['Under the table','On the table','In the bag'],'Under the table'],['Svenska: Boken ligger på bordet. Var ligger boken?',['På bordet','Under bordet','I väskan'],'På bordet']]},
+ story:{'1-3':[['من بنى السفينة بأمر الله؟ 🚢',['نوح عليه السلام','يوسف عليه السلام','موسى عليه السلام'],'نوح عليه السلام']],
+ '4-6':[['من ابتلعه الحوت؟ 🐋',['يونس عليه السلام','إبراهيم عليه السلام','آدم عليه السلام'],'يونس عليه السلام'],['من أول الأنبياء؟',['آدم عليه السلام','نوح عليه السلام','عيسى عليه السلام'],'آدم عليه السلام'],['من صبر على البلاء؟',['أيوب عليه السلام','يونس عليه السلام','هود عليه السلام'],'أيوب عليه السلام']],
+ '7-10':[['من كلم الله تكليماً؟',['موسى عليه السلام','إسماعيل عليه السلام','زكريا عليه السلام'],'موسى عليه السلام'],['من رفع قواعد البيت مع إسماعيل؟',['إبراهيم عليه السلام','يعقوب عليه السلام','شعيب عليه السلام'],'إبراهيم عليه السلام'],['من فسّر رؤيا الملك في مصر؟',['يوسف عليه السلام','هارون عليه السلام','لوط عليه السلام'],'يوسف عليه السلام']]}};
+function quizGame(head,kind,lvl){const qs=QUIZ[kind][lvl]||QUIZ[kind]['4-6'];
+ if(gState.q==null){gState={q:0,score:0,msg:''}}
+ if(gState.q>=qs.length){app.innerHTML=head+`<section class="hero center"><h2>🏆 خلصت اللعبة!</h2><p>نتيجتك ${gState.score} من ${qs.length}</p><button class="resume" onclick="gState={};render()">🔁 العب تاني</button></section>`;return}
+ const[q,opts]=qs[gState.q];app.innerHTML=head+`<p class="note">سؤال ${gState.q+1} من ${qs.length} • نتيجتك ${gState.score}</p>
+ <section class="panel"><h2>${esc(q)}</h2>${kind==='listen'?`<button class="chip" onclick="speakQ('${esc(q)}')">🔊 اسمع السؤال</button>`:''}
+ <div class="collections">${shuffle([...opts]).map(o=>`<button class="collection" onclick="answerQ('${kind}','${esc(o)}')"><strong>${esc(o)}</strong></button>`).join('')}</div>
+ ${gState.msg?`<p class="note">${esc(gState.msg)}</p>`:''}</section>`}
+window.speakQ=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=/[A-Za-z]/.test(t)&&!/[\u0600-\u06FF]/.test(t)?'en':'ar';speechSynthesis.speak(u)}catch(e){}};
+window.answerQ=(kind,o)=>{const qs=QUIZ[kind][gLevel()];const right=qs[gState.q][2];
+ if(o===right){gState.score++;award(1);gState.msg='✅ صح! كسبت نجمة ⭐'}else gState.msg='❌ الصح: '+right;
+ gState.q++;setTimeout(render,900);render()};
+function countGame(head,lvl){const max=lvl==='1-3'?5:lvl==='4-6'?10:20;
+ if(gState.n==null)gState={n:1+Math.floor(Math.random()*max),score:0,round:0};
+ const n=gState.n,opts=shuffle([n,n+1,Math.max(1,n-1)]);const icons=['⭐','🌙','🍎','🕊️'];
+ app.innerHTML=head+`<p class="note">عدّ الصور واختر الرقم الصحيح • نتيجتك ${gState.score}</p>
+ <div class="countBox">${icons[gState.round%4].repeat(n)}</div>
+ <div class="collections">${opts.map(o=>`<button class="collection" onclick="answerCount(${o})"><strong>${o}</strong></button>`).join('')}</div>`}
+window.answerCount=o=>{if(o===gState.n){gState.score++;award(1)}gState.round++;gState.n=null;render()};
+
 function render(){setNav();
   if(view==='home')home();else if(view==='ages')agesView();else if(view==='cats')cats();else if(view==='list')list();
   else if(view==='collection')collection();else if(view==='favourites')favouritesView();
-  else if(view==='history')historyView();else home();
+  else if(view==='history')historyView();else if(view==='games')gamesView();else home();
   window.scrollTo({top:0})}
 
 /* ---------- بوابة وإعدادات الأهل ---------- */
@@ -263,6 +350,7 @@ function parentPanel(){const m=document.getElementById('modal');
     <label class="check"><input id="showFav" type="checkbox" ${settings.showFavourites?'checked':''}> إظهار المفضلة</label>
     <label class="check"><input id="showHist" type="checkbox" ${settings.showHistory?'checked':''}> إظهار «شاهدت مؤخراً»</label>
     <label class="check"><input id="calm" type="checkbox" ${settings.calm?'checked':''}> الوضع الهادئ (إيقاف الحركات)</label>
+    <label class="check"><input id="gamesEnabled" type="checkbox" ${settings.gamesEnabled?"checked":""}> إظهار ألعاب المهارات والذكاء</label>
     <label class="check"><input id="remember" type="checkbox" ${settings.rememberAge?'checked':''}> تذكّر آخر عمر اختاره الطفل</label>
   </fieldset>
   <fieldset><legend>البيانات على الجهاز</legend>
@@ -312,7 +400,7 @@ function parentPanel(){const m=document.getElementById('modal');
     settings.allowSearch=document.getElementById('allowSearch').checked;
     settings.showFavourites=document.getElementById('showFav').checked;
     settings.showHistory=document.getElementById('showHist').checked;
-    settings.rememberAge=document.getElementById('remember').checked;
+    settings.rememberAge=document.getElementById('remember').checked;settings.gamesEnabled=document.getElementById('gamesEnabled').checked;
     settings.calm=document.getElementById('calm').checked;applyCalm();
     const ages=[...document.querySelectorAll('.ageChk:checked')].map(x=>x.value);
     if(ages.length)settings.ages=ages;

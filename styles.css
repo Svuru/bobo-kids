@@ -104,3 +104,11 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .lang-bs{background:linear-gradient(135deg,#2a9d8f,#6c4ab6)}
 .grid.langs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .collection .chip{margin-top:8px;background:#2e9e6b;color:#fff}
+
+/* v9 exact age + games */
+.ageInputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ageInputs label{font-weight:800;font-size:18px}
+.ageInputs input{width:100%;padding:14px;font-size:22px;border-radius:14px;border:2px solid #ccd6e4;margin-top:6px}
+.ageSave{grid-column:1/-1}.memoryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:12px;margin:16px 0}
+.memCard{min-height:92px;border:0;border-radius:22px;background:#243044;font-size:44px;cursor:pointer}
+.memCard.on{background:#fff3d6}.countBox{background:#fff;border-radius:24px;padding:28px;font-size:44px;line-height:1.5;text-align:center;margin:16px 0;word-break:break-all}
+.bottomNav{grid-template-columns:repeat(5,1fr)}
