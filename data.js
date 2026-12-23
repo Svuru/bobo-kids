@@ -1,5 +1,7 @@
 // منصة بوبو — كتالوج المحتوى
 // مهم: لا توجد هنا أي معرّفات يوتيوب حقيقية بعد.
+// 2026-12-23: ميرو اعتمد القنوات الثماني المرشحة كلها (انظر BOBO_CHANNELS).
+// اعتماد القناة لا يعني نشر فيديوهاتها تلقائياً: كل فيديو يُراجع كاملاً أولاً.
 // كل العناصر الحالية خانات محتوى مخططة (placeholder:true) وتظهر كـ«قريباً».
 // عند اعتماد ميرو لقناة ثم لفيديو بعينه، يُستبدل العنصر بعنصر حقيقي:
 // {id:"معرّف يوتيوب", title:"العنوان", channel:"القناة", ages:["4-6"],
@@ -140,7 +142,7 @@ const PLANNED = {
 
 window.BOBO_VIDEOS = Object.entries(PLANNED).flatMap(([category,items]) =>
   items.map(([title,ages,minutes,tags],i)=>({
-    placeholder:true, slotId:category+"-"+(i+1),
+    placeholder:true, lang:"ar", pace:"calm", slotId:category+"-"+(i+1),
     title:"قريباً: "+title, ages, category, music:false, minutes, tags
   }))
 );
@@ -155,4 +157,76 @@ window.BOBO_COLLECTIONS = [
   {id:"manners",name:"أخلاقي الجميلة",emoji:"💚",desc:"صدق وبر ونظافة ومشاركة",ages:["1-3","4-6","7-10"],categories:["akhlaq"]},
   {id:"little",name:"الصغار أولاً",emoji:"👶",desc:"قصير وهادئ لأصغر أصدقائنا",ages:["1-3"],categories:["quran","adhkar","nasheed","arabic"]},
   {id:"ramadan-pack",name:"رمضان مع بوبو",emoji:"⭐",desc:"رمضان والعيد والحج للأطفال",ages:["4-6","7-10"],categories:["ramadan","adhkar","quran"]},
+];
+
+
+// ---- v5: اللغات الأربع — كل لغة قسمها المستقل ----
+window.BOBO_LANGUAGES = [
+  {id:"ar",name:"العربية",native:"العربية",emoji:"🇪🇬",cls:"lang-ar",dir:"rtl",
+   desc:"قرآن وقصص وأناشيد بالعربية",hello:"أهلاً بك في منصة بوبو!"},
+  {id:"sv",name:"السويدية",native:"Svenska",emoji:"🇸🇪",cls:"lang-sv",dir:"ltr",
+   desc:"Islam för barn på svenska",hello:"Välkommen till Bobo!"},
+  {id:"en",name:"الإنجليزية",native:"English",emoji:"🇬🇧",cls:"lang-en",dir:"ltr",
+   desc:"Islamic videos for kids in English",hello:"Welcome to Bobo!"},
+  {id:"bs",name:"البوسنية",native:"Bosanski",emoji:"🇧🇦",cls:"lang-bs",dir:"ltr",
+   desc:"Islamski sadržaj za djecu na bosanskom",hello:"Dobrodošli u Bobo!"},
+];
+
+// القنوات المعتمدة من ميرو 2026-12-23 (كل المرشحات الثماني).
+// كل فيديو منها ما زال يحتاج مراجعة كاملة قبل إضافته.
+window.BOBO_CHANNELS = [
+  {name:"One4Kids / Zaky & Friends",lang:"en",approved:true,note:"أصوات بشرية بلا آلات حسب المصادر"},
+  {name:"Muslim Reminder Kids",lang:"en",approved:true,note:"بلا موسيقى حسب وصف القناة"},
+  {name:"Omar & Hana — No Instruments فقط",lang:"en",approved:true,note:"النسخ بلا آلات حصراً"},
+  {name:"Zain Bhikha Kids — Voice Only فقط",lang:"en",approved:true,note:"نسخ الصوت فقط حصراً"},
+  {name:"IQRA Cartoon",lang:"en",approved:true,note:"قصص أنبياء وقرآن قصيرة"},
+  {name:"Muslim Kids TV",lang:"en",approved:true,note:"قصص وقيم وأدعية"},
+  {name:"قصص الأنبياء - قصص القرآن",lang:"ar",approved:true,note:"بعد تحديد القناة الرسمية بالضبط"},
+  {name:"Adam Wa Mishmish (آدم ومشمش)",lang:"ar",approved:true,note:"عربي للصغار"},
+  // مرشحات سويدية/بوسنية للمراجعة — ليست معتمدة بعد
+  {name:"Mini Muslimer",lang:"sv",approved:false,note:"تعليم الإسلام للأطفال بالسويدية — للمراجعة"},
+  {name:"Learn Islam For Kids (Svenska)",lang:"sv",approved:false,note:"دروس أطفال بالسويدية — للمراجعة"},
+  {name:"Learn Islam For Kids (Bosanski)",lang:"bs",approved:false,note:"دروس أطفال بالبوسنية — للمراجعة"},
+  {name:"Amar i Lejla / Ramazan Kids",lang:"bs",approved:false,note:"كرتون رمضان بالبوسنية — مراجعة الموسيقى والذكاء الاصطناعي"},
+  {name:"Selimova šuma",lang:"bs",approved:false,note:"كرتون بوسني 3-7 — مراجعة الموسيقى"},
+  {name:"ILMBUDS",lang:"bs",approved:false,note:"منصة أطفال بالبوسنية — للمراجعة"},
+];
+
+// خانات مخططة لكل لغة (عناوين بلغتها) — تُستبدل بفيديوهات معتمدة بعد مراجعتها
+const LANG_PLANNED = {
+  sv:{quran:["Al-Fatiha för barn","Korta suror att lära sig","Lugn koranläsning före läggdags"],
+      stories:["Berättelsen om profeten Adam","Berättelsen om profeten Nuh och arken","Berättelsen om profeten Yunus"],
+      prayer:["Lär dig wudu steg för steg","Så ber jag — för barn","Vad betyder adhan?"],
+      adhkar:["Morgonduas för barn","Dua före sömn","Allahums vackra namn"],
+      akhlaq:["Att vara snäll mot mamma och pappa","Att säga sanningen","Att dela med vänner"],
+      nasheed:["Nasheed utan musik: Allah är min Herre","Siffror och bokstäver på svenska"]},
+  en:{quran:["Surah Al-Fatiha for Kids","Short Surahs to Memorize","Calm Qur'an Before Bed"],
+      stories:["Prophet Adam (AS) Story","Prophet Nuh (AS) and the Ark","Prophet Yunus (AS) and the Whale"],
+      seerah:["The Prophet ﷺ as a Child","The Prophet's ﷺ Kindness to Children"],
+      prayer:["Learn Wudu Step by Step","How to Pray for Kids","What Is the Adhan?"],
+      adhkar:["Morning Adhkar for Kids","Dua Before Sleeping","Names of Allah for Kids"],
+      akhlaq:["Kindness to Parents","Always Tell the Truth","Sharing with Friends"],
+      nasheed:["Vocal-Only Nasheed: Allah Is My Lord","Arabic Letters Song (No Instruments)"]},
+  bs:{quran:["Sura El-Fatiha za djecu","Kratke sure za učenje","Učenje Kur'ana prije spavanja"],
+      stories:["Priča o poslaniku Ademu a.s.","Priča o poslaniku Nuhu a.s. i lađi","Priča o poslaniku Junusu a.s."],
+      prayer:["Učimo abdest korak po korak","Kako klanjati — za djecu","Šta je ezan?"],
+      adhkar:["Jutarnji zikr za djecu","Dova prije spavanja","Allahova lijepa imena"],
+      akhlaq:["Dobrota prema roditeljima","Uvijek govori istinu","Dijeljenje s prijateljima"],
+      nasheed:["Ilahija bez muzike: Allah je moj Gospodar","Brojevi i slova na bosanskom"]},
+};
+for(const [lang,cats] of Object.entries(LANG_PLANNED))
+  for(const [category,titles] of Object.entries(cats))
+    titles.forEach((title,i)=>window.BOBO_VIDEOS.push({
+      placeholder:true, lang, pace:"calm", slotId:lang+"-"+category+"-"+(i+1),
+      title:"قريباً: "+title, ages:["4-6","7-10"], category,
+      music:false, minutes:4, tags:[]}));
+
+// «احفظ مع بوبو» — حفظ السور والأدعية بالتكرار (أصلي، مستوحى من فكرة الحفظ التفاعلي)
+window.BOBO_MEMORIZE = [
+  {id:"fatiha",title:"سورة الفاتحة",emoji:"📖",target:7,ages:["4-6","7-10"]},
+  {id:"ikhlas",title:"سورة الإخلاص",emoji:"✨",target:7,ages:["4-6","7-10"]},
+  {id:"falaq",title:"سورة الفلق",emoji:"🌙",target:7,ages:["4-6","7-10"]},
+  {id:"nas",title:"سورة الناس",emoji:"🛡️",target:7,ages:["4-6","7-10"]},
+  {id:"sleep-dua",title:"دعاء النوم",emoji:"😴",target:5,ages:["1-3","4-6","7-10"]},
+  {id:"food-dua",title:"دعاء الطعام",emoji:"🍽️",target:5,ages:["1-3","4-6"]},
 ];

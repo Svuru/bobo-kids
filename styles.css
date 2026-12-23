@@ -92,3 +92,11 @@ main{padding-bottom:150px}
 footer{padding-bottom:130px}
 @media(max-width:560px){.collections{grid-template-columns:1fr 1fr}.collection{min-height:132px}
   .bottomNav button{font-size:20px}.bottomNav button span{font-size:14px}}
+
+/* v5: لغات + حفظ */
+.lang-ar{background:linear-gradient(135deg,#2e9e6b,#14663f)}
+.lang-sv{background:linear-gradient(135deg,#1f8ac0,#f2b705)}
+.lang-en{background:linear-gradient(135deg,#5b8def,#243044)}
+.lang-bs{background:linear-gradient(135deg,#2a9d8f,#6c4ab6)}
+.grid.langs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.collection .chip{margin-top:8px;background:#2e9e6b;color:#fff}
