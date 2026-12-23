@@ -58,7 +58,7 @@ function videoCard(v,i){const c=catOf(v.category);
     :`<button class="thumb" onclick="play(${i},'${esc(v.id)}')" aria-label="تشغيل ${esc(v.title)}">
       <img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><span class="play">▶</span></button>
       <p class="meta">${esc(v.channel||'')}</p>`}
-  <p class="meta">${langOf(v.lang||'ar')?langOf(v.lang||'ar').emoji+' '+esc(langOf(v.lang||'ar').native)+' • ':''}${c?c.emoji+' '+esc(c.name):''}${v.minutes?' • حوالي '+v.minutes+' دقائق':''}${v.music?' • 🎵 فيه موسيقى':' • بدون موسيقى'}
+  <p class="meta">${langOf(v.lang||'ar')?langOf(v.lang||'ar').emoji+' '+esc(langOf(v.lang||'ar').native)+' • ':''}${c?c.emoji+' '+esc(c.name):''}${v.minutes?' • حوالي '+v.minutes+' دقائق':''}${v.music?' • 🎵 فيه موسيقى':' • بدون موسيقى'}${v.candidate?' • ⏳ قناة مرشحة':''}
   • ${v.ages.map(a=>esc(ageOf(a)?.label||a)).join('، ')}</p>
   ${v.tags&&v.tags.length?`<p class="tags">${v.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}
   </article>`}
@@ -135,8 +135,9 @@ function cats(){const a=ageOf(age);
   if(q){q.addEventListener('input',()=>{query=q.value.trim();renderSearch()});if(query)renderSearch()}}
 function renderSearch(){const box=document.getElementById('searchResults');if(!box)return;
   if(!query){box.innerHTML='';return}
+  const q=query.toLowerCase();
   const hits=VIDS.filter(v=>inLang(v)&&v.ages.includes(age)&&allowed(v)&&
-    (v.title.includes(query)||(catOf(v.category)?.name||'').includes(query)||(v.tags||[]).some(t=>t.includes(query))));
+    (v.title.toLowerCase().includes(q)||(v.channel||'').toLowerCase().includes(q)||(catOf(v.category)?.name||'').includes(query)||(v.tags||[]).some(t=>t.toLowerCase().includes(q))));
   box.innerHTML=`<section class="panel"><h2>نتائج البحث في مكتبة بوبو (${hits.length})</h2>
     ${hits.length?`<div class="grid">${hits.map((v,i)=>videoCard(v,i)).join('')}</div>`
       :'<p class="note">لا نتائج هنا. جرّب كلمة أخرى، أو اختر قسماً من تحت.</p>'}</section>`}
@@ -150,7 +151,8 @@ function list(){const c=catOf(cat);
   app.innerHTML=crumbs()+steps(4)+`<section class="hero"><h2>${c?c.emoji+' '+esc(c.name):''}</h2>
   <p>${esc(c?.desc||'')} — ${real?real+' فيديو معتمد لعمرك':'لسه بنجهّز فيديوهات معتمدة للقسم ده.'}</p></section>
   ${c&&c.subtopics?`<div class="chips" role="group" aria-label="موضوعات القسم">
-    ${c.subtopics.map(s=>`<button class="chip ${sub===s?'on':''}" aria-pressed="${sub===s}" onclick="pickSub('${esc(s)}')">${esc(s)}</button>`).join('')}</div>`:''}
+    ${c.subtopics.filter(st=>VIDS.some(v=>inLang(v)&&v.category===cat&&v.ages.includes(age)&&allowed(v)&&(v.tags||[]).includes(st)))
+      .map(s=>`<button class="chip ${sub===s?'on':''}" aria-pressed="${sub===s}" onclick="pickSub('${esc(s)}')">${esc(s)}</button>`).join('')}</div>`:''}
   <div class="grid">${vids.length?vids.map((v,i)=>videoCard(v,i)).join('')
     :'<p class="note">لا توجد فيديوهات هنا بعد. ارجع واختر قسماً آخر.</p>'}</div>`}
 

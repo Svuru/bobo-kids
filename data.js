@@ -1,7 +1,7 @@
-// منصة بوبو — كتالوج المحتوى v6
+// منصة بوبو — كتالوج المحتوى v7
 // فيديوهات حقيقية من القنوات المعتمدة من ميرو (2026-12-23)، كل معرّف متأكد منه عبر YouTube oEmbed
 // (العنوان + القناة) وتشغيلها بالتضمين الرسمي youtube-nocookie فقط، بلا تنزيل ولا إعادة رفع.
-// السويدي/البوسني من قنوات مرشحة (candidate:true) — الأهل يقدروا يخفوها من منطقة الأهل.
+// v7: +29 عربي (قرآن/صلاة/أذكار/سيرة/قصص/أخلاق) +13 سويدي +12 بوسني = 123 فيديو. القنوات الجديدة مرشحة (candidate:true) بانتظار اعتماد ميرو — الأهل يقدروا يخفوها من منطقة الأهل.
 
 window.BOBO_AGES = [
   {id:"1-3",label:"1 - 3 سنوات",emoji:"👶",cls:"age1",
@@ -1172,7 +1172,918 @@ window.BOBO_VIDEOS = [
    "bismillah"
   ],
   "title": "Bismillah prije kolača – Selimova šuma (Ep. 1)"
- }
+ },
+{
+ "id": "PDgi0UJBy0E",
+ "title": "حفظ سورة الفاتحة بطريقة جديدة - أحلى طريقة لحفظ القرآن للأطفال",
+ "channel": "قناة داوود للأطفال - Dawood Kids TV",
+ "lang": "ar",
+ "category": "quran",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 6,
+ "music": false,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ],
+ "candidate": true
+},
+{
+ "id": "rJIsyMuk5rU",
+ "title": "سورة الفاتحة - تعليم القرآن للأطفال",
+ "channel": "قناة داوود للأطفال - Dawood Kids TV",
+ "lang": "ar",
+ "category": "quran",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 3,
+ "music": false,
+ "tags": [
+  "قصار السور",
+  "تلاوة هادئة"
+ ],
+ "candidate": true
+},
+{
+ "id": "7CLccP_tElk",
+ "title": "١٠ من قصار السور (١) - أحلى طريقة لتعليم القرآن للأطفال",
+ "channel": "قناة داوود للأطفال - Dawood Kids TV",
+ "lang": "ar",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 21,
+ "music": false,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ],
+ "candidate": true
+},
+{
+ "id": "pC1RvXbnnXI",
+ "title": "سورة الفاتحة للأطفال | Quran for Kids: Learn Surat Al-Fatiha",
+ "channel": "Musk Channel",
+ "lang": "ar",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 5,
+ "music": false,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ],
+ "candidate": true
+},
+{
+ "id": "aMKnCveaoD0",
+ "title": "تعلّم سورة الفاتحة | القرآن للأطفال",
+ "channel": "Osratouna tv - قناة أسرتنا",
+ "lang": "ar",
+ "category": "quran",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 4,
+ "music": false,
+ "tags": [
+  "قصار السور"
+ ],
+ "candidate": true
+},
+{
+ "id": "y3Hd5srW_ak",
+ "title": "تعلم كيفية الوضوء للأطفال - كارتون تعليم الوضوء مع زكريا",
+ "channel": "Learn with Zakaria - تعلم مع زكريا",
+ "lang": "ar",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 2,
+ "music": true,
+ "tags": [
+  "الوضوء"
+ ],
+ "candidate": true
+},
+{
+ "id": "edL3W38ODd4",
+ "title": "تعلم كيفية الصلاة مع زكريا - تعليم الصلاة للأطفال",
+ "channel": "Learn with Zakaria - تعلم مع زكريا",
+ "lang": "ar",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 7,
+ "music": true,
+ "tags": [
+  "أركان الصلاة"
+ ],
+ "candidate": true
+},
+{
+ "id": "7Cpyd0diIL4",
+ "title": "الوضوء - أنشودة تعليم الوضوء للأطفال بدون إيقاع",
+ "channel": "نون تون - Noon Toon",
+ "lang": "ar",
+ "category": "prayer",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 2,
+ "music": false,
+ "tags": [
+  "الوضوء",
+  "بدون إيقاع"
+ ],
+ "candidate": true
+},
+{
+ "id": "ywkwcUn0kxA",
+ "title": "الوضوء (بدون إيقاع) - جاد وإياد مقداد | طيور الجنة",
+ "channel": "قناة طيور الجنة | toyoraljanahtv",
+ "lang": "ar",
+ "category": "prayer",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 4,
+ "music": false,
+ "tags": [
+  "الوضوء",
+  "بدون إيقاع"
+ ],
+ "candidate": true
+},
+{
+ "id": "DCFYTpVZCJk",
+ "title": "أغنية الوضوء بدون موسيقى | قناة هدهد",
+ "channel": "HudHud",
+ "lang": "ar",
+ "category": "prayer",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 2,
+ "music": false,
+ "tags": [
+  "الوضوء",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "Fm2RFyK3TEw",
+ "title": "تعلم كيفية الصلاة مع رامي | تعليم الصلاة للأطفال",
+ "channel": "Osratouna tv - قناة أسرتنا",
+ "lang": "ar",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 10,
+ "music": true,
+ "tags": [
+  "أركان الصلاة"
+ ],
+ "candidate": true
+},
+{
+ "id": "pyJ1nDj9Jg8",
+ "title": "أذكار الصباح والمساء للأطفال | Quran Buds",
+ "channel": "Quran Buds | براعم القرآن",
+ "lang": "ar",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 2,
+ "music": false,
+ "tags": [
+  "الصباح والمساء",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "Z9NnZ7LRYH0",
+ "title": "أذكار الصباح والمساء للأطفال: الإخلاص والفلق والناس",
+ "channel": "Quran Buds | براعم القرآن",
+ "lang": "ar",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 3,
+ "music": false,
+ "tags": [
+  "الصباح والمساء",
+  "المعوذات"
+ ],
+ "candidate": true
+},
+{
+ "id": "5sdp84Zab1w",
+ "title": "أسماء الله الحسنى | أناشيد إسلامية للأطفال | بدون إيقاع",
+ "channel": "Rayhana Kids TV - قناة ريحانة للأطفال",
+ "lang": "ar",
+ "category": "adhkar",
+ "ages": [
+  "1-3",
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 4,
+ "music": false,
+ "tags": [
+  "أسماء الله الحسنى",
+  "بدون إيقاع"
+ ],
+ "candidate": true
+},
+{
+ "id": "SPonZeJyDl0",
+ "title": "سبحان الله والحمد لله | أغنية الأذكار بدون موسيقى للأطفال",
+ "channel": "HudHud",
+ "lang": "ar",
+ "category": "adhkar",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 3,
+ "music": false,
+ "tags": [
+  "أدعية يومية",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "jXT6PyyRLcI",
+ "title": "دعاء النوم | طيور الجنة",
+ "channel": "قناة طيور الجنة | toyoraljanahtv",
+ "lang": "ar",
+ "category": "adhkar",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 2,
+ "music": true,
+ "tags": [
+  "قبل النوم"
+ ],
+ "candidate": true
+},
+{
+ "id": "a7dMWTz_2p8",
+ "title": "أغنية محمد نبينا ﷺ بدون موسيقى | قناة هدهد",
+ "channel": "HudHud",
+ "lang": "ar",
+ "category": "seerah",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "minutes": 2,
+ "music": false,
+ "tags": [
+  "الرحمة",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "ECJ_PzG2MAw",
+ "title": "هل تعلم؟ | السيرة النبوية - أسئلة وأجوبة عن حياة الرسول ﷺ للأطفال",
+ "channel": "Learn with Zakaria - تعلم مع زكريا",
+ "lang": "ar",
+ "category": "seerah",
+ "ages": [
+  "7-10"
+ ],
+ "minutes": 10,
+ "music": true,
+ "tags": [
+  "الصدق والأمانة"
+ ],
+ "candidate": true
+},
+{
+ "id": "67VgFvJ18Hk",
+ "title": "السيرة النبوية للأطفال الحلقة 1",
+ "channel": "sameh Algazar - سامح الجزار",
+ "lang": "ar",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 12,
+ "music": true,
+ "tags": [
+  "الطفولة"
+ ],
+ "candidate": true
+},
+{
+ "id": "nXbHD5HHoTQ",
+ "title": "أغنية السيرة النبوية للأطفال بدون موسيقى - المولد والهجرة وفتح مكة",
+ "channel": "أطفالنا",
+ "lang": "ar",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 1,
+ "music": false,
+ "tags": [
+  "الطفولة",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "RnWCeMYiciU",
+ "title": "الحلقة الأولى | قبل الوحي — سيرة النبي من المولد إلى الصادق الأمين",
+ "channel": "سيرة النبي",
+ "lang": "ar",
+ "category": "seerah",
+ "ages": [
+  "7-10"
+ ],
+ "minutes": 11,
+ "music": false,
+ "tags": [
+  "الطفولة",
+  "الصدق والأمانة"
+ ],
+ "candidate": true
+},
+{
+ "id": "-fvcKFKt1qQ",
+ "title": "قصة يونس عليه السلام - قصص الأنبياء للأطفال",
+ "channel": "أكاديمية أسماء للقرآن",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 5,
+ "music": true,
+ "tags": [
+  "يونس"
+ ],
+ "candidate": true
+},
+{
+ "id": "lKpuxb6Xh7E",
+ "title": "قصة آدم عليه السلام - قصص الأنبياء للأطفال",
+ "channel": "أكاديمية أسماء للقرآن",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 5,
+ "music": true,
+ "tags": [
+  "آدم ونوح"
+ ],
+ "candidate": true
+},
+{
+ "id": "Fz4Jnh_MfQ0",
+ "title": "قصة سيدنا يوسف عليه السلام كاملة للأطفال | يلا نحكي",
+ "channel": "يلا نحكي مع مروة ياسر",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 10,
+ "music": true,
+ "tags": [
+  "يوسف"
+ ],
+ "candidate": true
+},
+{
+ "id": "KjoBa8rDooc",
+ "title": "قصة النبي نوح للأطفال | الحلقة ٣ | قصص الأنبياء للبراعم",
+ "channel": "قصص الأنبياء للبراعم",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 6,
+ "music": true,
+ "tags": [
+  "آدم ونوح"
+ ],
+ "candidate": true
+},
+{
+ "id": "ScqtKErTYIQ",
+ "title": "الأنبياء هم الأمناء | أناشيد إسلامية للأطفال | بدون إيقاع",
+ "channel": "Rayhana Kids TV - قناة ريحانة للأطفال",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 6,
+ "music": false,
+ "tags": [
+  "إبراهيم",
+  "بدون إيقاع"
+ ],
+ "candidate": true
+},
+{
+ "id": "_8JqgMsr0t4",
+ "title": "سلسلة ونيس | بر الوالدين | كرتون إسلامي (بدون موسيقى)",
+ "channel": "Wanees - كرتون إسلامي",
+ "lang": "ar",
+ "category": "akhlaq",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 8,
+ "music": false,
+ "tags": [
+  "بر الوالدين",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "47H0Radk6cY",
+ "title": "هل ستختار الصدق أم الكذب؟ سلسلة ونيس (بدون موسيقى)",
+ "channel": "Wanees - كرتون إسلامي",
+ "lang": "ar",
+ "category": "akhlaq",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 9,
+ "music": false,
+ "tags": [
+  "الصدق",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "X2NciUbsEvQ",
+ "title": "سلسلة ونيس | الإحسان | كرتون إسلامي (بدون موسيقى)",
+ "channel": "Wanees - كرتون إسلامي",
+ "lang": "ar",
+ "category": "akhlaq",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "minutes": 8,
+ "music": false,
+ "tags": [
+  "المشاركة",
+  "بدون موسيقى"
+ ],
+ "candidate": true
+},
+{
+ "id": "yddbz5M8aw8",
+ "title": "Profeten Muhammed - Avsnitt 2 (De första åren hos Halima)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الطفولة"
+ ]
+},
+{
+ "id": "iye-8bbsOj8",
+ "title": "Profeten Muhammed - Avsnitt 3 (Hem till mamma Aaminah)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الطفولة"
+ ]
+},
+{
+ "id": "KalYf1F_XxE",
+ "title": "Profeten Muhammed - Avsnitt 4 (En oförglömlig resa)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الطفولة"
+ ]
+},
+{
+ "id": "_4mn_B1RJKA",
+ "title": "Profeten Muhammed - Avsnitt 7 (Uppenbarelsen)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الصدق والأمانة"
+ ]
+},
+{
+ "id": "UxbGzNgKUTQ",
+ "title": "Profeten Muhammed - Avsnitt 10 (Den rättvise kungen)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أصحاب النبي ﷺ"
+ ]
+},
+{
+ "id": "A-9uvoyDR7g",
+ "title": "Profeten Muhammed - Avsnitt 13",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الرحمة"
+ ]
+},
+{
+ "id": "Gt9xREhb5ec",
+ "title": "Äntligen Ramadan!! del 1 | Mini Muslimer",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "ramadan",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "رمضان"
+ ]
+},
+{
+ "id": "0Ei083oVXjc",
+ "title": "Profeten Jesus, frid vare med honom (del 2)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "عيسى"
+ ]
+},
+{
+ "id": "ADXqDW03HjM",
+ "title": "Avsnitt 2 Al-Salam (Fredens källa)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أسماء الله الحسنى"
+ ]
+},
+{
+ "id": "zqwubpuDoUU",
+ "title": "Avsnitt 5 Al-Sami (Den som hör allt)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أسماء الله الحسنى"
+ ]
+},
+{
+ "id": "n429G6VHSTU",
+ "title": "Al-Hadi (Den som ger vägledning)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أسماء الله الحسنى"
+ ]
+},
+{
+ "id": "D1tnvoemAVQ",
+ "title": "Al-Wadud (Den mest kärleksfulle)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أسماء الله الحسنى"
+ ]
+},
+{
+ "id": "RLCnSB26VfQ",
+ "title": "Al-Khaliq (Skaparen)",
+ "channel": "Mini Muslimer",
+ "lang": "sv",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أسماء الله الحسنى"
+ ]
+},
+{
+ "id": "42UapkDuw2Y",
+ "title": "Zec i kornjača | Pouke našeg Poslanika ﷺ | Amar i Lejla",
+ "channel": "Amar i Lejla Crtani",
+ "lang": "bs",
+ "category": "akhlaq",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الصدق"
+ ]
+},
+{
+ "id": "EfsBQd9pzpQ",
+ "title": "Operacija Mrvica | Amar i Lejla – Sulejman a.s.",
+ "channel": "Amar i Lejla Crtani",
+ "lang": "bs",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "يونس"
+ ]
+},
+{
+ "id": "SdfnBQODC3g",
+ "title": "Tajna čarobnog kompasa | Bajramski crtani | Amar i Lejla",
+ "channel": "Amar i Lejla Crtani",
+ "lang": "bs",
+ "category": "ramadan",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "العيد"
+ ]
+},
+{
+ "id": "L4mv5EU0_Gs",
+ "title": "Šta ako ogladnim? Ramazanska pustolovina Ep. 1",
+ "channel": "Amar i Lejla Crtani",
+ "lang": "bs",
+ "category": "ramadan",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "رمضان"
+ ]
+},
+{
+ "id": "FWIPtmDrIm0",
+ "title": "Prvi dan posta! Ramazanska pustolovina Ep. 2",
+ "channel": "Amar i Lejla Crtani",
+ "lang": "bs",
+ "category": "ramadan",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "رمضان"
+ ]
+},
+{
+ "id": "wBOMeUwVkyc",
+ "title": "Od siročeta do milosti svijetu | Muhammed s.a.v.s.",
+ "channel": "Amar i Lejla Crtani",
+ "lang": "bs",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الرحمة"
+ ]
+},
+{
+ "id": "gL7et2ZVbPA",
+ "title": "El-Fatiha s hafizom Aminom | Kratke sure za djecu",
+ "channel": "Djeca i ja",
+ "lang": "bs",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "قصار السور"
+ ]
+},
+{
+ "id": "ixOJgRgjDYQ",
+ "title": "Učimo suru En-Nas s hafizom Aminom | Kratke sure za djecu",
+ "channel": "Djeca i ja",
+ "lang": "bs",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "قصار السور"
+ ]
+},
+{
+ "id": "2nthgk_JcqA",
+ "title": "Sura El-Kevser s hafizom Aminom | Kratke sure za djecu",
+ "channel": "Djeca i ja",
+ "lang": "bs",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "قصار السور"
+ ]
+},
+{
+ "id": "_-iGJiupbqk",
+ "title": "Kako se abdestimo | Dr. Haytham Sarhan",
+ "channel": "Dr. Haytham Sarhan (bosanski)",
+ "lang": "bs",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الوضوء"
+ ]
+},
+{
+ "id": "rvBtcl_KMVI",
+ "title": "Kako klanjamo | Dr. Haytham Sarhan",
+ "channel": "Dr. Haytham Sarhan (bosanski)",
+ "lang": "bs",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أركان الصلاة"
+ ]
+},
+{
+ "id": "zcMYlHeILuY",
+ "title": "Bajram dođje - Ilahija (bez muzike)",
+ "channel": "Televizija 5",
+ "lang": "bs",
+ "category": "nasheed",
+ "ages": [
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية",
+  "العيد"
+ ]
+}
+
 ];
 
 // مجموعات جاهزة (قوائم تشغيل) — تُملأ تلقائياً من الفيديوهات المعتمدة لاحقاً
@@ -1219,6 +2130,26 @@ window.BOBO_CHANNELS = [
   {name:"Bissan ElBaz",lang:"sv",approved:false,note:"أسماء الله الحسنى بالسويدية — للمراجعة"},
   {name:"Selimova šuma",lang:"bs",approved:false,note:"كرتون بوسني 3-7 — مراجعة الموسيقى"},
   {name:"ILMBUDS",lang:"bs",approved:false,note:"منصة أطفال بالبوسنية — للمراجعة"},
+  {name:"قناة داوود للأطفال - Dawood Kids TV",lang:"ar",approved:false,note:"قرآن للأطفال — مرشحة v7 للاعتماد"},
+  {name:"Learn with Zakaria - تعلم مع زكريا",lang:"ar",approved:false,note:"وضوء/صلاة/سيرة — مرشحة v7، موسيقى موسومة"},
+  {name:"Osratouna tv - قناة أسرتنا",lang:"ar",approved:false,note:"قرآن وصلاة — مرشحة v7"},
+  {name:"Musk Channel",lang:"ar",approved:false,note:"سلسلة سور للأطفال — مرشحة v7"},
+  {name:"نون تون - Noon Toon",lang:"ar",approved:false,note:"فيديو وضوء بدون إيقاع فقط — اعتماد للفيديو لا القناة"},
+  {name:"قناة طيور الجنة | toyoraljanahtv",lang:"ar",approved:false,note:"وضوء بدون إيقاع ودعاء نوم — مرشحة v7"},
+  {name:"HudHud",lang:"ar",approved:false,note:"هدهد: بدون موسيقى صريح — مرشحة v7"},
+  {name:"Quran Buds | براعم القرآن",lang:"ar",approved:false,note:"أذكار بدون موسيقى — قناة جديدة، مرشحة بحذر"},
+  {name:"Rayhana Kids TV - قناة ريحانة للأطفال",lang:"ar",approved:false,note:"أناشيد بدون إيقاع — مرشحة v7"},
+  {name:"sameh Algazar - سامح الجزار",lang:"ar",approved:false,note:"سيرة أطفال — مرشحة v7، مراجعة تصوير"},
+  {name:"أطفالنا",lang:"ar",approved:false,note:"أغنية سيرة بدون موسيقى — مرشحة v7"},
+  {name:"سيرة النبي",lang:"ar",approved:false,note:"سيرة بلا موسيقى وبلا تجسيد حسب الوصف — مرشحة بحذر"},
+  {name:"أكاديمية أسماء للقرآن",lang:"ar",approved:false,note:"قصص أنبياء — مرشحة v7، مراجعة تصوير"},
+  {name:"يلا نحكي مع مروة ياسر",lang:"ar",approved:false,note:"قصص قرآن بلا ملامح حسب الوصف — مرشحة بحذر"},
+  {name:"قصص الأنبياء للبراعم",lang:"ar",approved:false,note:"لا وجه نبي حسب الوصف — مرشحة بحذر"},
+  {name:"Wanees - كرتون إسلامي",lang:"ar",approved:false,note:"كرتون أخلاق بدون موسيقى — مرشحة v7"},
+  {name:"Amar i Lejla Crtani",lang:"bs",approved:false,note:"كرتون بوسني — مرشحة، موسيقى موسومة"},
+  {name:"Djeca i ja",lang:"bs",approved:false,note:"قصار سور بالبوسنية — مرشحة v7"},
+  {name:"Dr. Haytham Sarhan (bosanski)",lang:"bs",approved:false,note:"وضوء وصلاة بالبوسنية — مرشحة v7"},
+  {name:"Televizija 5",lang:"bs",approved:false,note:"إلهيات بلا موسيقى — مرشحة v7، عمر 7-10"},
 ];
 
 // «احفظ مع بوبو» — حفظ السور والأدعية بالتكرار (أصلي، مستوحى من فكرة الحفظ التفاعلي)
