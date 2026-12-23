@@ -1,4 +1,4 @@
-// منصة بوبو — كتالوج المحتوى v7
+// منصة بوبو — كتالوج المحتوى v8
 // فيديوهات حقيقية من القنوات المعتمدة من ميرو (2026-12-23)، كل معرّف متأكد منه عبر YouTube oEmbed
 // (العنوان + القناة) وتشغيلها بالتضمين الرسمي youtube-nocookie فقط، بلا تنزيل ولا إعادة رفع.
 // v7: +29 عربي (قرآن/صلاة/أذكار/سيرة/قصص/أخلاق) +13 سويدي +12 بوسني = 123 فيديو. القنوات الجديدة مرشحة (candidate:true) بانتظار اعتماد ميرو — الأهل يقدروا يخفوها من منطقة الأهل.
@@ -2083,6 +2083,568 @@ window.BOBO_VIDEOS = [
   "العيد"
  ]
 }
+,
+{
+ "id": "Fqlh4L9nvVc",
+ "title": "أجمل أناشيد الحج من قناة ريحانة | بدون إيقاع",
+ "channel": "Rayhana Kids TV - قناة ريحانة للأطفال",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية",
+  "الحج"
+ ]
+},
+{
+ "id": "mg--BNYhKr4",
+ "title": "أغنية مين بعرف الخباز - المهن بدون موسيقى | هدهد",
+ "channel": "HudHud",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "MKDY1d10XhA",
+ "title": "أغنية خروفي بدون موسيقى | هدهد",
+ "channel": "HudHud",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "7aw-OdkeiSA",
+ "title": "أغنية يا عصفوري وين بيتك؟ بدون موسيقى | هدهد",
+ "channel": "HudHud",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "gQaYrRVKWn0",
+ "title": "سنود مصحصح (بدون إيقاع) - سند مقداد | طيور الجنة",
+ "channel": "قناة طيور الجنة | toyoraljanahtv",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "3mBcIPhMeB4",
+ "title": "أنشودة أسامة بن زيد (بدون إيقاع) - جنى مقداد",
+ "channel": "قناة طيور الجنة | toyoraljanahtv",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "PsniXfDqh-Y",
+ "title": "يا هلا بالضيف (بدون إيقاع) - جنى ومراد",
+ "channel": "قناة طيور الجنة | toyoraljanahtv",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "03Yd02UzVZ8",
+ "title": "الأمورة جنى (بدون إيقاع) - المقاديد",
+ "channel": "قناة طيور الجنة | toyoraljanahtv",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "BjcTvKcP21w",
+ "title": "هيلا يا أرنوبة (بدون إيقاع) - طيور بيبي",
+ "channel": "toyorbabytv",
+ "lang": "ar",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "YX4hRDcoE3E",
+ "title": "حدوتة نبي | سيدنا موسى عليه السلام والخروج من مصر",
+ "channel": "حدوتة نبي",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "موسى"
+ ]
+},
+{
+ "id": "w2ZWyam3Mks",
+ "title": "حدوتة نبي | سيدنا يوشع عليه السلام",
+ "channel": "حدوتة نبي",
+ "lang": "ar",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "موسى"
+ ]
+},
+{
+ "id": "smw_tc-UGco",
+ "title": "حفظ ١٠ من قصار السور (٢) - أحلى طريقة لحفظ القرآن للأطفال",
+ "channel": "قناة داوود للأطفال - Dawood Kids TV",
+ "lang": "ar",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ]
+},
+{
+ "id": "nwN4aAYhVng",
+ "title": "Dova koju je Poslanik ﷺ učio za zaštitu djece",
+ "channel": "NurRiječi",
+ "lang": "bs",
+ "category": "adhkar",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أدعية يومية"
+ ]
+},
+{
+ "id": "jjrkFX_Hyf0",
+ "title": "Sura el-bejjine s hafizom Aminom | Kratke sure za djecu",
+ "channel": "Djeca i ja",
+ "lang": "bs",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "قصار السور"
+ ]
+},
+{
+ "id": "U81WMUEpe18",
+ "title": "Život poslanika Muhammeda ﷺ | Kompletna priča",
+ "channel": "MI.SMO.MUSLIMANI",
+ "lang": "bs",
+ "category": "seerah",
+ "ages": [
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الرحمة"
+ ]
+},
+{
+ "id": "ulYB1tOcFog",
+ "title": "Trojica u pećini - govor Muhammeda a.s.",
+ "channel": "Televizija 5",
+ "lang": "bs",
+ "category": "seerah",
+ "ages": [
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أصحاب النبي ﷺ"
+ ]
+},
+{
+ "id": "SrAK1ySPEt0",
+ "title": "Vatra koja nije pekla – priča o Ibrahimu a.s.",
+ "channel": "Grandpa's story",
+ "lang": "bs",
+ "category": "stories",
+ "ages": [
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "إبراهيم"
+ ]
+},
+{
+ "id": "fgBw24q5_Ew",
+ "title": "Sulejman a.s. i hudhud | Priče iz Kur'ana",
+ "channel": "Grandpa's story",
+ "lang": "bs",
+ "category": "stories",
+ "ages": [
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "يونس"
+ ]
+},
+{
+ "id": "2o0chpD9CAs",
+ "title": "Ejubovo strpljenje – Dedo Priča",
+ "channel": "Grandpa's story",
+ "lang": "bs",
+ "category": "stories",
+ "ages": [
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "يونس"
+ ]
+},
+{
+ "id": "GeMwAn_D1fU",
+ "title": "Mekka i Medina - Ilahija bez muzike",
+ "channel": "Televizija 5",
+ "lang": "bs",
+ "category": "nasheed",
+ "ages": [
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "vRS8W2yWW8E",
+ "title": "Kad bi došao Resule | Ilahija bez muzike",
+ "channel": "Iman Muslim TV",
+ "lang": "bs",
+ "category": "nasheed",
+ "ages": [
+  "7-10"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "jU1UDrzi9GM",
+ "title": "Zajedno učimo ilahije | Domovina i Merhaba",
+ "channel": "Emina Čehić",
+ "lang": "bs",
+ "category": "nasheed",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "L-I7wYa_BBo",
+ "title": "Koranen för memorering - Surah Al-Fatiha",
+ "channel": "Islam.nu",
+ "lang": "sv",
+ "category": "quran",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ]
+},
+{
+ "id": "eph35Wzucyo",
+ "title": "Koranen för memorering - Surah Al-Ikhlas",
+ "channel": "Islam.nu",
+ "lang": "sv",
+ "category": "quran",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ]
+},
+{
+ "id": "-rvf-OK740I",
+ "title": "Koranen för memorering - Surah An-Nas",
+ "channel": "Islam.nu",
+ "lang": "sv",
+ "category": "quran",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": false,
+ "candidate": true,
+ "tags": [
+  "قصار السور",
+  "حفظ وتكرار"
+ ]
+},
+{
+ "id": "Q0wDhthM0P0",
+ "title": "Al-Fātiḥa | Tafsir för barn – Lektion 1",
+ "channel": "Bustan Svenska",
+ "lang": "sv",
+ "category": "quran",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "معاني مبسطة",
+  "قصار السور"
+ ]
+},
+{
+ "id": "wDV-oQCzojw",
+ "title": "99 Allahs namn på svenska | Barn-nasheed",
+ "channel": "Al-Nejashi Kids",
+ "lang": "sv",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أسماء الله",
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "9sas55hCCns",
+ "title": "Bismillah sång för barn",
+ "channel": "Tro Och Sanning Barn",
+ "lang": "sv",
+ "category": "nasheed",
+ "ages": [
+  "1-3",
+  "4-6"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "pjubtp-bb9A",
+ "title": "Namnet Allah - Nasheed | Svensk översättning",
+ "channel": "Swe Islam",
+ "lang": "sv",
+ "category": "nasheed",
+ "ages": [
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أناشيد إيمانية"
+ ]
+},
+{
+ "id": "pevCCiRXbmo",
+ "title": "Hur vi gör wudu och ber i islam på svenska",
+ "channel": "Lilla Tro",
+ "lang": "sv",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الوضوء",
+  "أركان الصلاة"
+ ]
+},
+{
+ "id": "a_GgTTwO4SY",
+ "title": "Lär dig wudu steg för steg | För barn | Nur Unga",
+ "channel": "Nur Unga",
+ "lang": "sv",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الوضوء"
+ ]
+},
+{
+ "id": "Ek0nzFG4BMk",
+ "title": "Lär dig utföra bönen – enkel guide",
+ "channel": "Islam.nu",
+ "lang": "sv",
+ "category": "prayer",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "أركان الصلاة"
+ ]
+},
+{
+ "id": "53_4UXuzx1w",
+ "title": "Profeten Nuh, Arken",
+ "channel": "Lilla Ummah",
+ "lang": "sv",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "آدم ونوح"
+ ]
+},
+{
+ "id": "FXFGZ4ucPYw",
+ "title": "Profeten Adam (frid vare över honom)",
+ "channel": "Lilla Tro",
+ "lang": "sv",
+ "category": "stories",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "آدم ونوح"
+ ]
+},
+{
+ "id": "3Rtwq4qsIso",
+ "title": "Elefantens år och Profetens ﷺ födelse | Seerah för barn",
+ "channel": "Bustan Svenska",
+ "lang": "sv",
+ "category": "seerah",
+ "ages": [
+  "4-6",
+  "7-10"
+ ],
+ "music": true,
+ "candidate": true,
+ "tags": [
+  "الطفولة"
+ ]
+}
 
 ];
 
@@ -2150,6 +2712,21 @@ window.BOBO_CHANNELS = [
   {name:"Djeca i ja",lang:"bs",approved:false,note:"قصار سور بالبوسنية — مرشحة v7"},
   {name:"Dr. Haytham Sarhan (bosanski)",lang:"bs",approved:false,note:"وضوء وصلاة بالبوسنية — مرشحة v7"},
   {name:"Televizija 5",lang:"bs",approved:false,note:"إلهيات بلا موسيقى — مرشحة v7، عمر 7-10"},
+  {name:"toyorbabytv",lang:"ar",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"حدوتة نبي",lang:"ar",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"NurRiječi",lang:"bs",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"MI.SMO.MUSLIMANI",lang:"bs",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Grandpa's story",lang:"bs",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Iman Muslim TV",lang:"bs",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Emina Čehić",lang:"bs",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Islam.nu",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Bustan Svenska",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Al-Nejashi Kids",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Tro Och Sanning Barn",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Swe Islam",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Lilla Tro",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Nur Unga",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
+  {name:"Lilla Ummah",lang:"sv",approved:false,note:"مرشحة v8 للاعتماد"},
 ];
 
 // «احفظ مع بوبو» — حفظ السور والأدعية بالتكرار (أصلي، مستوحى من فكرة الحفظ التفاعلي)

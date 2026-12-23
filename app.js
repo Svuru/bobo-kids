@@ -127,10 +127,11 @@ function cats(){const a=ageOf(age);
   ${settings.allowSearch?`<label class="search">🔍 ابحث داخل مكتبة بوبو فقط
     <input id="q" type="search" value="${esc(query)}" placeholder="مثال: سورة، صلاة، أذكار…" autocomplete="off"></label>
     <div id="searchResults"></div>`:''}
-  <div class="grid">${visibleCats().filter(c=>approvedIn(age,c.id)>0).map(c=>{const n=approvedIn(age,c.id),p=0;
+  <div class="grid">${visibleCats().map(c=>{const n=approvedIn(age,c.id);
+    const total=VIDS.filter(v=>!v.placeholder&&inLang(v)&&v.category===c.id).length;
     return `<button class="card cat" style="background:${c.color}" onclick="pickCat('${c.id}')">
     <span class="big">${c.emoji}</span>${c.name}<small>${esc(c.desc)}</small>
-    <small>${n?n+' فيديو معتمد':(p?p+' فيديو قيد الإعداد — قريباً':'قريباً')}</small></button>`}).join('')}</div>`;
+    <small>${total?total+' فيديو'+(n&&n!==total?' • '+n+' لعمرك':''):'قريباً'}</small></button>`}).join('')}</div>`;
   const q=document.getElementById('q');
   if(q){q.addEventListener('input',()=>{query=q.value.trim();renderSearch()});if(query)renderSearch()}}
 function renderSearch(){const box=document.getElementById('searchResults');if(!box)return;
@@ -146,10 +147,13 @@ window.pickSub=s=>{sub=sub===s?null:s;render()};
 
 function list(){const c=catOf(cat);
   let vids=VIDS.filter(v=>inLang(v)&&v.category===cat&&v.ages.includes(age)&&allowed(v));
+  let fallback=false;
+  if(!vids.length){vids=VIDS.filter(v=>inLang(v)&&v.category===cat&&allowed(v));fallback=vids.length>0}
+  if(!vids.length){vids=VIDS.filter(v=>inLang(v)&&v.category===cat);fallback=vids.length>0}
   if(sub)vids=vids.filter(v=>(v.tags||[]).includes(sub));
   const real=vids.filter(v=>!v.placeholder).length;
   app.innerHTML=crumbs()+steps(4)+`<section class="hero"><h2>${c?c.emoji+' '+esc(c.name):''}</h2>
-  <p>${esc(c?.desc||'')} — ${real?real+' فيديو معتمد لعمرك':'لسه بنجهّز فيديوهات معتمدة للقسم ده.'}</p></section>
+  <p>${esc(c?.desc||'')} — ${real?real+' فيديو'+(fallback?' — كل فيديوهات القسم بلغتك':' لعمرك'):'لسه بنجهّز فيديوهات معتمدة للقسم ده.'}</p></section>
   ${c&&c.subtopics?`<div class="chips" role="group" aria-label="موضوعات القسم">
     ${c.subtopics.filter(st=>VIDS.some(v=>inLang(v)&&v.category===cat&&v.ages.includes(age)&&allowed(v)&&(v.tags||[]).includes(st)))
       .map(s=>`<button class="chip ${sub===s?'on':''}" aria-pressed="${sub===s}" onclick="pickSub('${esc(s)}')">${esc(s)}</button>`).join('')}</div>`:''}
