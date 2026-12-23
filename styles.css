@@ -89,7 +89,11 @@ main{padding-bottom:150px}
 .chip.avatar{font-size:26px;padding:8px 14px}
 .sheet input[type=text],.sheet input:not([type=checkbox]):not([type=file]){width:100%;padding:14px;
   font-size:20px;border-radius:14px;border:2px solid #ccd6e4;margin:10px 0}
-footer{padding-bottom:130px}
+footer{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.bottomNav{bottom:calc(12px + env(safe-area-inset-bottom))}
+.parentVideos{max-height:320px;overflow:auto;border:2px solid #e3eaf3;border-radius:16px;padding:8px 14px}
+.parentVideos .check{align-items:flex-start}.parentVideos small{display:block;color:#5b6b82}
 @media(max-width:560px){.collections{grid-template-columns:1fr 1fr}.collection{min-height:132px}
   .bottomNav button{font-size:20px}.bottomNav button span{font-size:14px}}
 

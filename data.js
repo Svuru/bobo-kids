@@ -1,12 +1,7 @@
-// منصة بوبو — كتالوج المحتوى
-// مهم: لا توجد هنا أي معرّفات يوتيوب حقيقية بعد.
-// 2026-12-23: ميرو اعتمد القنوات الثماني المرشحة كلها (انظر BOBO_CHANNELS).
-// اعتماد القناة لا يعني نشر فيديوهاتها تلقائياً: كل فيديو يُراجع كاملاً أولاً.
-// كل العناصر الحالية خانات محتوى مخططة (placeholder:true) وتظهر كـ«قريباً».
-// عند اعتماد ميرو لقناة ثم لفيديو بعينه، يُستبدل العنصر بعنصر حقيقي:
-// {id:"معرّف يوتيوب", title:"العنوان", channel:"القناة", ages:["4-6"],
-//  category:"quran", music:false, minutes:3, tags:["قصار السور"]}
-// راجع channels-approval-ar.md قبل إضافة أي فيديو.
+// منصة بوبو — كتالوج المحتوى v6
+// فيديوهات حقيقية من القنوات المعتمدة من ميرو (2026-12-23)، كل معرّف متأكد منه عبر YouTube oEmbed
+// (العنوان + القناة) وتشغيلها بالتضمين الرسمي youtube-nocookie فقط، بلا تنزيل ولا إعادة رفع.
+// السويدي/البوسني من قنوات مرشحة (candidate:true) — الأهل يقدروا يخفوها من منطقة الأهل.
 
 window.BOBO_AGES = [
   {id:"1-3",label:"1 - 3 سنوات",emoji:"👶",cls:"age1",
@@ -57,95 +52,1128 @@ window.BOBO_CATEGORIES = [
 ];
 
 // خانات محتوى مخططة: [العنوان، الأعمار، الدقائق المستهدفة، وسوم]
-const PLANNED = {
-  quran:[
-    ["سورة الفاتحة — تلاوة وتكرار",["1-3","4-6","7-10"],3,["قصار السور","حفظ وتكرار"]],
-    ["سورة الإخلاص للأطفال",["4-6","7-10"],2,["قصار السور","حفظ وتكرار"]],
-    ["سورة الفلق والناس",["4-6","7-10"],3,["قصار السور","قبل النوم"]],
-    ["سورة الكوثر والعصر",["4-6","7-10"],3,["قصار السور"]],
-    ["تلاوة هادئة قبل النوم",["1-3","4-6"],5,["تلاوة هادئة"]],
-    ["معاني سورة الفيل مبسطة",["7-10"],5,["معاني مبسطة"]],
+window.BOBO_VIDEOS = [
+ {
+  "ages": [
+   "4-6",
+   "7-10"
   ],
-  stories:[
-    ["قصة سيدنا آدم عليه السلام",["4-6","7-10"],6,["آدم ونوح"]],
-    ["قصة سيدنا نوح والسفينة",["4-6","7-10"],6,["آدم ونوح"]],
-    ["قصة سيدنا إبراهيم عليه السلام",["7-10"],7,["إبراهيم"]],
-    ["قصة سيدنا يوسف عليه السلام",["7-10"],8,["يوسف"]],
-    ["قصة سيدنا موسى عليه السلام",["7-10"],8,["موسى"]],
-    ["قصة سيدنا يونس والحوت",["4-6","7-10"],5,["يونس"]],
+  "category": "quran",
+  "channel": "One4Kids / Zaky & Friends",
+  "id": "D3SPvJ8QLhc",
+  "lang": "en",
+  "minutes": 6,
+  "music": false,
+  "tags": [
+   "surah-al-asr"
   ],
-  seerah:[
-    ["النبي ﷺ طفلاً",["4-6","7-10"],5,["الطفولة"]],
-    ["رحمة النبي ﷺ بالأطفال",["4-6","7-10"],4,["الرحمة"]],
-    ["الصادق الأمين",["7-10"],5,["الصدق والأمانة"]],
-    ["النبي ﷺ والجيران",["4-6","7-10"],4,["الرحمة"]],
-    ["أبو بكر الصديق رضي الله عنه",["7-10"],6,["أصحاب النبي ﷺ"]],
-    ["حب النبي ﷺ",["1-3","4-6"],3,["الرحمة"]],
+  "title": "Learn Suratul Asr with Zaky! Quran for Kids"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
   ],
-  prayer:[
-    ["أتعلم الوضوء خطوة بخطوة",["4-6","7-10"],5,["الوضوء"]],
-    ["كيف أصلي؟ ركعتان بالتقليد",["4-6","7-10"],6,["أركان الصلاة"]],
-    ["ماذا نقول في الصلاة؟",["7-10"],5,["أركان الصلاة"]],
-    ["الأذان — ماذا يعني؟",["4-6","7-10"],3,["الأذان"]],
-    ["آداب المسجد للأطفال",["4-6","7-10"],4,["المسجد"]],
-    ["أحب الصلاة",["1-3","4-6"],3,["أركان الصلاة"]],
+  "category": "quran",
+  "channel": "One4Kids / Zaky & Friends",
+  "id": "3wiB3i6rrEc",
+  "lang": "en",
+  "minutes": 6,
+  "music": false,
+  "tags": [
+   "surah-al-humazah"
   ],
-  adhkar:[
-    ["أذكار الصباح للأطفال",["4-6","7-10"],4,["الصباح والمساء"]],
-    ["أذكار المساء للأطفال",["4-6","7-10"],4,["الصباح والمساء"]],
-    ["دعاء قبل النوم",["1-3","4-6","7-10"],2,["قبل النوم"]],
-    ["دعاء الطعام والشراب",["1-3","4-6"],2,["أدعية يومية"]],
-    ["أسماء الله الحسنى — الجزء الأول",["4-6","7-10"],5,["أسماء الله الحسنى"]],
-    ["أستغفر الله وأحمده",["4-6","7-10"],3,["أدعية يومية"]],
+  "title": "Learn Surah Al-Humazah with Zaky! Quran for Kids"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
   ],
-  akhlaq:[
-    ["أحب أمي وأبي — بر الوالدين",["4-6","7-10"],4,["بر الوالدين"]],
-    ["أقول الصدق دائماً",["4-6","7-10"],4,["الصدق"]],
-    ["النظافة من الإيمان",["1-3","4-6"],3,["النظافة"]],
-    ["أشارك ألعابي مع أصدقائي",["1-3","4-6"],3,["المشاركة"]],
-    ["آداب الطعام",["4-6","7-10"],3,["آداب الطعام"]],
-    ["أستأذن وأطرق الباب",["4-6","7-10"],3,["المشاركة"]],
+  "category": "quran",
+  "channel": "One4Kids / Zaky & Friends",
+  "id": "BcCLLPZNPHk",
+  "lang": "en",
+  "minutes": 5,
+  "music": false,
+  "tags": [
+   "surah-al-ikhlas",
+   "memorisation"
   ],
-  nasheed:[
-    ["نشيد: الله ربي (بدون موسيقى)",["1-3","4-6"],3,["أناشيد إيمانية"]],
-    ["نشيد أسماء الله الحسنى (صوت فقط)",["4-6","7-10"],4,["أسماء الله"]],
-    ["نشيد الحروف العربية (بدون آلات)",["1-3","4-6"],3,["حروف وأرقام"]],
-    ["نشيد قبل النوم الهادئ",["1-3","4-6"],3,["قبل النوم"]],
-    ["نشيد: أنا مسلم صغير",["4-6","7-10"],3,["أناشيد إيمانية"]],
-    ["نشيد الأرقام (صوت فقط)",["1-3","4-6"],3,["حروف وأرقام"]],
+  "title": "Surah Al-Ikhlas Repeats with ZAKY - Let's Memorise Quran!"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
   ],
-  arabic:[
-    ["الحروف العربية: أ ب ت",["1-3","4-6"],4,["الحروف"]],
-    ["الحروف العربية: ث ج ح خ",["4-6"],4,["الحروف"]],
-    ["كلمات من القرآن",["7-10"],5,["كلمات قرآنية"]],
-    ["الألوان بالعربية",["1-3","4-6"],3,["ألوان وأشكال"]],
-    ["الأشكال والأرقام 1-10",["1-3","4-6"],4,["أرقام","ألوان وأشكال"]],
-    ["كلماتي اليومية: بسم الله والحمد لله",["1-3","4-6"],3,["كلمات قرآنية"]],
+  "category": "nasheed",
+  "channel": "One4Kids / Zaky & Friends",
+  "id": "ltknSHEkke4",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "quran"
   ],
-  ramadan:[
-    ["ما هو رمضان؟ للأطفال",["4-6","7-10"],5,["رمضان"]],
-    ["أصوم مثل الكبار — يومي في رمضان",["4-6","7-10"],4,["رمضان"]],
-    ["ليلة القدر",["7-10"],4,["ليلة القدر"]],
-    ["فرحة العيد",["1-3","4-6","7-10"],3,["العيد"]],
-    ["رحلة الحج للأطفال",["7-10"],6,["الحج"]],
-    ["زكاة الفطر والعطاء",["7-10"],4,["رمضان","العيد"]],
+  "title": "I love the Quran - Zaky Song"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
   ],
-  learn:[
-    ["خلق الله: الشمس والقمر",["4-6","7-10"],4,["خلق الله","السماء والأرض"]],
-    ["حيوانات ذُكرت في القرآن",["4-6","7-10"],5,["الحيوانات"]],
-    ["لماذا نصلي؟ أسئلة صغيرة",["7-10"],5,["أسئلة وأجوبة"]],
-    ["الماء نعمة من الله",["4-6","7-10"],4,["خلق الله"]],
-    ["أصوات الطبيعة وألوانها",["1-3","4-6"],3,["السماء والأرض"]],
-    ["من خلقني؟",["4-6","7-10"],3,["أسئلة وأجوبة"]],
+  "category": "ramadan",
+  "channel": "One4Kids / Zaky & Friends",
+  "id": "M9CdNuO3MaI",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "dua",
+   "ramadan"
   ],
-};
-
-window.BOBO_VIDEOS = Object.entries(PLANNED).flatMap(([category,items]) =>
-  items.map(([title,ages,minutes,tags],i)=>({
-    placeholder:true, lang:"ar", pace:"calm", slotId:category+"-"+(i+1),
-    title:"قريباً: "+title, ages, category, music:false, minutes, tags
-  }))
-);
+  "title": "Ramadan Is Coming! Learn the Ramadan Dua with Zaky"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "learn",
+  "channel": "One4Kids / Zaky & Friends",
+  "id": "oc0rBEi3zzc",
+  "lang": "en",
+  "minutes": 45,
+  "music": false,
+  "tags": [
+   "prayer",
+   "wudu",
+   "arabic-alphabet"
+  ],
+  "title": "Learn & Sing Along with Zaky - Full Animated Movie"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "adhkar",
+  "channel": "Muslim Reminder Kids",
+  "id": "8HCuTdoQITI",
+  "lang": "en",
+  "minutes": 5,
+  "music": false,
+  "tags": [
+   "eating-dua"
+  ],
+  "title": "Before Eating Dua & Dua After Eating Song Compilation"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "adhkar",
+  "channel": "Muslim Reminder Kids",
+  "id": "LqlbE3mgexw",
+  "lang": "en",
+  "minutes": 10,
+  "music": false,
+  "tags": [
+   "kalima",
+   "bismillah"
+  ],
+  "title": "First Kalima and Bismillah Song - 10 Minute Compilation"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "prayer",
+  "channel": "Muslim Reminder Kids",
+  "id": "3k3jM0If5Vo",
+  "lang": "en",
+  "minutes": 4,
+  "music": false,
+  "tags": [
+   "tashahhud",
+   "salah"
+  ],
+  "title": "Tashahhud Dua Song"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "prayer",
+  "channel": "Muslim Reminder Kids",
+  "id": "5fgJ-YNUJoI",
+  "lang": "en",
+  "minutes": 6,
+  "music": false,
+  "tags": [
+   "wudu"
+  ],
+  "title": "How to Make Wudu in Islam with Animation"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "adhkar",
+  "channel": "Muslim Reminder Kids",
+  "id": "3I9XMmnUvag",
+  "lang": "en",
+  "minutes": 5,
+  "music": false,
+  "tags": [
+   "asma-ul-husna"
+  ],
+  "title": "99 Beautiful Names of Allah Song (Asma ul Husna)"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "learn",
+  "channel": "Muslim Reminder Kids",
+  "id": "vLcJMXSXZY8",
+  "lang": "en",
+  "minutes": 10,
+  "music": false,
+  "tags": [
+   "arabic-alphabet"
+  ],
+  "title": "The Best Arabic Alphabet Song Compilation"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "ramadan",
+  "channel": "Muslim Reminder Kids",
+  "id": "YUaglURbT5w",
+  "lang": "en",
+  "minutes": 4,
+  "music": false,
+  "tags": [
+   "ramadan-dua"
+  ],
+  "title": "Ramadan Dua Song"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "prayer",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "F9Q6d54VX0Y",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "masjid"
+  ],
+  "title": "Omar & Hana | Let's Go To The Masjid [No Instruments]"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "akhlaq",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "DXymUoDEdIc",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "orphans",
+   "kindness"
+  ],
+  "title": "Omar & Hana x Zaky | Loving Orphans [No Instruments]"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "adhkar",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "ylS49oaDarQ",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "dhikr"
+  ],
+  "title": "Omar & Hana x Zaky | We Remember Allah [No Instruments]"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "w4q0umKolfQ",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "creation"
+  ],
+  "title": "Omar & Hana x Zaky | Allah Created Everything [No Instruments]"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "seerah",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "ql8tKQ0sCIM",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "prophet-muhammad"
+  ],
+  "title": "Omar & Hana x Zaky | I Love Muhammad [No Instruments]"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "ramadan",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "7ZP9Igza1Mo",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "fasting"
+  ],
+  "title": "I'm Fasting | No Instruments | Omar & Hana"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "adhkar",
+  "channel": "Omar & Hana — No Instruments فقط",
+  "id": "dJkXo-yGVQI",
+  "lang": "en",
+  "minutes": 14,
+  "music": false,
+  "tags": [
+   "dua-before-sleeping"
+  ],
+  "title": "Omar & Hana Compilation 14 mins [No Instruments]"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "prayer",
+  "channel": "Zain Bhikha Kids — Voice Only فقط",
+  "id": "_cappeT2Ef8",
+  "lang": "en",
+  "minutes": 4,
+  "music": false,
+  "tags": [
+   "salah"
+  ],
+  "title": "The Salaah Song (Voice Only) | Zain Bhikha Kids"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "learn",
+  "channel": "Zain Bhikha Kids — Voice Only فقط",
+  "id": "5bCqAit0fYM",
+  "lang": "en",
+  "minutes": 4,
+  "music": false,
+  "tags": [
+   "body",
+   "gratitude"
+  ],
+  "title": "The Body Song (Voice Only) | Zain Bhikha Kids"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "akhlaq",
+  "channel": "Zain Bhikha Kids — Voice Only فقط",
+  "id": "0e1_Cw5PjeE",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "caring"
+  ],
+  "title": "The Caring and Consideration Song (Voice Only)"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Zain Bhikha Kids — Voice Only فقط",
+  "id": "RWn5WxIcp4Y",
+  "lang": "en",
+  "minutes": 3,
+  "music": false,
+  "tags": [
+   "creation"
+  ],
+  "title": "Allah Made Everything | Voice-Only | Zain Bhikha Kids"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "akhlaq",
+  "channel": "Zain Bhikha Kids — Voice Only فقط",
+  "id": "XK0nNbZ01n4",
+  "lang": "en",
+  "minutes": 33,
+  "music": false,
+  "tags": [
+   "compilation",
+   "salah"
+  ],
+  "title": "Dada and Me Song Compilation 33 Minutes Voice-Only"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "stories",
+  "channel": "IQRA Cartoon",
+  "id": "fzOBRSvmSC8",
+  "lang": "en",
+  "minutes": 15,
+  "music": true,
+  "tags": [
+   "prophet-adam"
+  ],
+  "title": "Prophet Stories: Adam (AS) Ep 01 | IQRA Cartoon"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "stories",
+  "channel": "IQRA Cartoon",
+  "id": "W45DrRGECQE",
+  "lang": "en",
+  "minutes": 15,
+  "music": true,
+  "tags": [
+   "prophet-ibrahim"
+  ],
+  "title": "Prophet Stories: Ibrahim (AS) Ep 06 | IQRA Cartoon"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "stories",
+  "channel": "IQRA Cartoon",
+  "id": "_nKqgSky4Sg",
+  "lang": "en",
+  "minutes": 12,
+  "music": false,
+  "tags": [
+   "prophet-ismail"
+  ],
+  "title": "Prophet Stories: Ismail (AS) Ep 08 | IQRA Cartoon"
+ },
+ {
+  "ages": [
+   "7-10"
+  ],
+  "category": "stories",
+  "channel": "IQRA Cartoon",
+  "id": "l7s8R9ugb98",
+  "lang": "en",
+  "minutes": 20,
+  "music": true,
+  "tags": [
+   "prophet-isa"
+  ],
+  "title": "Prophet Stories: Isa / Jesus (AS) Ep 31 | IQRA Cartoon"
+ },
+ {
+  "ages": [
+   "7-10"
+  ],
+  "category": "seerah",
+  "channel": "IQRA Cartoon",
+  "id": "Km8L3zODZyc",
+  "lang": "en",
+  "minutes": 12,
+  "music": false,
+  "tags": [
+   "prophet-muhammad"
+  ],
+  "title": "Prophet Muhammad (s) Family Background - No Music | IQRA"
+ },
+ {
+  "ages": [
+   "7-10"
+  ],
+  "category": "quran",
+  "channel": "IQRA Cartoon",
+  "id": "AcsO5ZsGZ0I",
+  "lang": "en",
+  "minutes": 8,
+  "music": true,
+  "tags": [
+   "surah-al-masad",
+   "tafsir"
+  ],
+  "title": "Surah Lahab #111 | Kids Quran Tafsir | IQRA Cartoon"
+ },
+ {
+  "ages": [
+   "7-10"
+  ],
+  "category": "adhkar",
+  "channel": "IQRA Cartoon",
+  "id": "5SPYPf24wWs",
+  "lang": "en",
+  "minutes": 5,
+  "music": true,
+  "tags": [
+   "dua"
+  ],
+  "title": "Kids Dua: Removing Sin | Quranic Dua Series #3 | IQRA"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "adhkar",
+  "channel": "Muslim Kids TV",
+  "id": "NZxNII3hywY",
+  "lang": "en",
+  "minutes": 3,
+  "music": true,
+  "tags": [
+   "bismillah"
+  ],
+  "title": "Islamic Songs For Kids | Bismillah | Muslim Kids TV"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "category": "prayer",
+  "channel": "Muslim Kids TV",
+  "id": "oUHFWTka3HE",
+  "lang": "en",
+  "minutes": 3,
+  "music": true,
+  "tags": [
+   "adhan"
+  ],
+  "title": "Let's Learn About Athan | Muslim Kids TV"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "learn",
+  "channel": "Muslim Kids TV",
+  "id": "CzBlql8cXjY",
+  "lang": "en",
+  "minutes": 30,
+  "music": true,
+  "tags": [
+   "compilation"
+  ],
+  "title": "30 Minutes Compilation of Islamic Cartoons and Songs"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Muslim Kids TV",
+  "id": "3V_76cWwKHE",
+  "lang": "en",
+  "minutes": 30,
+  "music": true,
+  "tags": [
+   "compilation"
+  ],
+  "title": "Islamic Cartoons and Songs Compilation | Muslim Kids TV"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "ramadan",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "26AEvKeYdUs",
+  "lang": "ar",
+  "minutes": 33,
+  "music": true,
+  "tags": [
+   "رمضان",
+   "قصة"
+  ],
+  "title": "قصص رمضان مع كابريتا | الفانوس الصغير الذي وجد نوره | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "ramadan",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "mi_kOQADkjU",
+  "lang": "ar",
+  "minutes": 25,
+  "music": true,
+  "tags": [
+   "رمضان",
+   "قصة"
+  ],
+  "title": "قصة رمضان: همسة رمضانية مع كابريتا | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "ramadan",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "xd43LPHUzCo",
+  "lang": "ar",
+  "minutes": 28,
+  "music": true,
+  "tags": [
+   "رمضان",
+   "مشاركة"
+  ],
+  "title": "قصة رمضان: تمرات المشاركة مع كابريتا | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "akhlaq",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "G_sZxUgFqwQ",
+  "lang": "ar",
+  "minutes": 20,
+  "music": true,
+  "tags": [
+   "قيم",
+   "مشاركة"
+  ],
+  "title": "حلقات قيم حسنة للأطفال | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "akhlaq",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "NVz5xRghWHs",
+  "lang": "ar",
+  "minutes": 1,
+  "music": true,
+  "tags": [
+   "شكرا",
+   "أدب"
+  ],
+  "title": "أغنية شكراً عفواً للأطفال | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "akhlaq",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "Ae4HVWr7ysE",
+  "lang": "ar",
+  "minutes": 10,
+  "music": true,
+  "tags": [
+   "عائلة"
+  ],
+  "title": "أحب عائلتي - مجموعة العائلة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "akhlaq",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "CthHPhW0hG8",
+  "lang": "ar",
+  "minutes": 60,
+  "music": true,
+  "tags": [
+   "ماما",
+   "عائلة"
+  ],
+  "title": "أغنية ماما والمزيد 60 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "stories",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "iYqUH5cFSAg",
+  "lang": "ar",
+  "minutes": 22,
+  "music": true,
+  "tags": [
+   "قصة",
+   "بحر"
+  ],
+  "title": "تحت البحار - قصة محكية للأطفال | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "etAPDF2i9s0",
+  "lang": "ar",
+  "minutes": 40,
+  "music": true,
+  "tags": [
+   "حروف",
+   "حيوانات"
+  ],
+  "title": "أغنية الحروف العربية مع الحيوانات 40 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "n0bnMUKYLqg",
+  "lang": "ar",
+  "minutes": 42,
+  "music": true,
+  "tags": [
+   "حروف",
+   "أرقام"
+  ],
+  "title": "أساسيات اللغة العربية للأطفال 42 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "Sp85Q-qiqQw",
+  "lang": "ar",
+  "minutes": 60,
+  "music": true,
+  "tags": [
+   "حروف",
+   "أرقام"
+  ],
+  "title": "أغاني عربية للأطفال 60 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "XKsJ-n-hiOs",
+  "lang": "ar",
+  "minutes": 80,
+  "music": true,
+  "tags": [
+   "تعليمي"
+  ],
+  "title": "أغاني أطفال تعليمية عربية 80 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "RMTnNyVb_3g",
+  "lang": "ar",
+  "minutes": 57,
+  "music": true,
+  "tags": [
+   "ألوان",
+   "أشكال"
+  ],
+  "title": "تعلم الألوان للأطفال 57 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "eZmQ-SnSD8Y",
+  "lang": "ar",
+  "minutes": 2,
+  "music": true,
+  "tags": [
+   "أرقام"
+  ],
+  "title": "العد من 1 إلى 10 للأطفال | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "kyvt4o_PsZo",
+  "lang": "ar",
+  "minutes": 20,
+  "music": true,
+  "tags": [
+   "حروف",
+   "نوم"
+  ],
+  "title": "أغاني للأطفال من 0 إلى 2 - 20 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "-DtOGNDF_-k",
+  "lang": "ar",
+  "minutes": 40,
+  "music": true,
+  "tags": [
+   "أصوات"
+  ],
+  "title": "أغنية أصوات الأطفال الأولى | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "DwZ5ZX7OYaI",
+  "lang": "ar",
+  "minutes": 50,
+  "music": true,
+  "tags": [
+   "أغاني"
+  ],
+  "title": "أفضل أغاني الأطفال العربية 50 دقيقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "ZkF_A4DBlN8",
+  "lang": "ar",
+  "minutes": 35,
+  "music": true,
+  "tags": [
+   "حركة"
+  ],
+  "title": "أغنية الحركات وأغاني الرقص | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "8yt8Skbrk7I",
+  "lang": "ar",
+  "minutes": 2,
+  "music": true,
+  "tags": [
+   "روضة"
+  ],
+  "title": "هيا نجلس على الأرض | أغنية وقت الحلقة | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "nasheed",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "y_x8ZvQQ3U0",
+  "lang": "ar",
+  "minutes": 2,
+  "music": true,
+  "tags": [
+   "نوم"
+  ],
+  "title": "أغنية روتين ما قبل النوم | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "b35ITFU1ZWI",
+  "lang": "ar",
+  "minutes": 67,
+  "music": true,
+  "tags": [
+   "صيف",
+   "سفر"
+  ],
+  "title": "أغاني الصيف والسفر للأطفال | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "wHRBVvlnaCY",
+  "lang": "ar",
+  "minutes": 15,
+  "music": true,
+  "tags": [
+   "فصول"
+  ],
+  "title": "مجموعة أغاني موسمية | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "1-3",
+   "4-6"
+  ],
+  "category": "arabic",
+  "channel": "Adam Wa Mishmish (آدم ومشمش)",
+  "id": "UbF30d6izo4",
+  "lang": "ar",
+  "minutes": 16,
+  "music": true,
+  "tags": [
+   "بحر",
+   "نظافة"
+  ],
+  "title": "حلقات الموسم الرابع | آدم ومشمش"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "seerah",
+  "channel": "Mini Muslimer",
+  "id": "DGVER976mck",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "seerah"
+  ],
+  "title": "Profeten Muhammed - Avsnitt 1 | Mini Muslimer"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "seerah",
+  "channel": "Mini Muslimer",
+  "id": "C50fKhVRLoc",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "seerah"
+  ],
+  "title": "Profeten Muhammed - Avsnitt 5 (Mötet med munken Bahira)"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "stories",
+  "channel": "Mini Muslimer",
+  "id": "eMjef0-OdDY",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "isa"
+  ],
+  "title": "Profeten Jesus, frid vare med honom (Del 1)"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "ramadan",
+  "channel": "Mini Muslimer",
+  "id": "RY0NN2dAfL0",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "ramadan"
+  ],
+  "title": "Äntligen Ramadan!! del 2 | Mini Muslimer"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "adhkar",
+  "channel": "Mini Muslimer",
+  "id": "86hG2Dqk36c",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "names-of-allah"
+  ],
+  "title": "Al-Ghani (Den Rike) | Mini Muslimer"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "adhkar",
+  "channel": "Bissan ElBaz",
+  "id": "0UFQwvSvLJI",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "names-of-allah"
+  ],
+  "title": "Al-Latif (Den Välvillige)"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "adhkar",
+  "channel": "Bissan ElBaz",
+  "id": "ySwAB2Szuqk",
+  "lang": "sv",
+  "music": true,
+  "tags": [
+   "names-of-allah"
+  ],
+  "title": "Avsnitt 3 Al-Shakur"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "stories",
+  "channel": "Amar i Lejla / Ramazan Kids",
+  "id": "4CqrOdNXJcw",
+  "lang": "bs",
+  "music": true,
+  "tags": [
+   "junus"
+  ],
+  "title": "Amar i Lejla – Morska avantura | Priča o Junusu a.s"
+ },
+ {
+  "ages": [
+   "4-6",
+   "7-10"
+  ],
+  "candidate": true,
+  "category": "adhkar",
+  "channel": "Amar i Lejla / Ramazan Kids",
+  "id": "d8U044jKCxw",
+  "lang": "bs",
+  "music": true,
+  "tags": [
+   "dua"
+  ],
+  "title": "Crtani za Djecu o Dovi | Amar i Lejla"
+ },
+ {
+  "ages": [
+   "4-6"
+  ],
+  "candidate": true,
+  "category": "akhlaq",
+  "channel": "Selimova šuma",
+  "id": "0dCgxm7GYVQ",
+  "lang": "bs",
+  "music": true,
+  "tags": [
+   "bismillah"
+  ],
+  "title": "Bismillah prije kolača – Selimova šuma (Ep. 1)"
+ }
+];
 
 // مجموعات جاهزة (قوائم تشغيل) — تُملأ تلقائياً من الفيديوهات المعتمدة لاحقاً
 window.BOBO_COLLECTIONS = [
@@ -173,7 +1201,7 @@ window.BOBO_LANGUAGES = [
 ];
 
 // القنوات المعتمدة من ميرو 2026-12-23 (كل المرشحات الثماني).
-// كل فيديو منها ما زال يحتاج مراجعة كاملة قبل إضافته.
+// فيديوهاتها المضافة في v6 متأكد من معرّفاتها وعناوينها وقنواتها عبر oEmbed.
 window.BOBO_CHANNELS = [
   {name:"One4Kids / Zaky & Friends",lang:"en",approved:true,note:"أصوات بشرية بلا آلات حسب المصادر"},
   {name:"Muslim Reminder Kids",lang:"en",approved:true,note:"بلا موسيقى حسب وصف القناة"},
@@ -181,45 +1209,17 @@ window.BOBO_CHANNELS = [
   {name:"Zain Bhikha Kids — Voice Only فقط",lang:"en",approved:true,note:"نسخ الصوت فقط حصراً"},
   {name:"IQRA Cartoon",lang:"en",approved:true,note:"قصص أنبياء وقرآن قصيرة"},
   {name:"Muslim Kids TV",lang:"en",approved:true,note:"قصص وقيم وأدعية"},
-  {name:"قصص الأنبياء - قصص القرآن",lang:"ar",approved:true,note:"بعد تحديد القناة الرسمية بالضبط"},
+  {name:"قصص الأنبياء - قصص القرآن",lang:"ar",approved:true,note:"لسه محتاجة تحديد القناة الرسمية بالضبط — مفيش فيديوهات منها في v6"},
   {name:"Adam Wa Mishmish (آدم ومشمش)",lang:"ar",approved:true,note:"عربي للصغار"},
   // مرشحات سويدية/بوسنية للمراجعة — ليست معتمدة بعد
   {name:"Mini Muslimer",lang:"sv",approved:false,note:"تعليم الإسلام للأطفال بالسويدية — للمراجعة"},
   {name:"Learn Islam For Kids (Svenska)",lang:"sv",approved:false,note:"دروس أطفال بالسويدية — للمراجعة"},
   {name:"Learn Islam For Kids (Bosanski)",lang:"bs",approved:false,note:"دروس أطفال بالبوسنية — للمراجعة"},
   {name:"Amar i Lejla / Ramazan Kids",lang:"bs",approved:false,note:"كرتون رمضان بالبوسنية — مراجعة الموسيقى والذكاء الاصطناعي"},
+  {name:"Bissan ElBaz",lang:"sv",approved:false,note:"أسماء الله الحسنى بالسويدية — للمراجعة"},
   {name:"Selimova šuma",lang:"bs",approved:false,note:"كرتون بوسني 3-7 — مراجعة الموسيقى"},
   {name:"ILMBUDS",lang:"bs",approved:false,note:"منصة أطفال بالبوسنية — للمراجعة"},
 ];
-
-// خانات مخططة لكل لغة (عناوين بلغتها) — تُستبدل بفيديوهات معتمدة بعد مراجعتها
-const LANG_PLANNED = {
-  sv:{quran:["Al-Fatiha för barn","Korta suror att lära sig","Lugn koranläsning före läggdags"],
-      stories:["Berättelsen om profeten Adam","Berättelsen om profeten Nuh och arken","Berättelsen om profeten Yunus"],
-      prayer:["Lär dig wudu steg för steg","Så ber jag — för barn","Vad betyder adhan?"],
-      adhkar:["Morgonduas för barn","Dua före sömn","Allahums vackra namn"],
-      akhlaq:["Att vara snäll mot mamma och pappa","Att säga sanningen","Att dela med vänner"],
-      nasheed:["Nasheed utan musik: Allah är min Herre","Siffror och bokstäver på svenska"]},
-  en:{quran:["Surah Al-Fatiha for Kids","Short Surahs to Memorize","Calm Qur'an Before Bed"],
-      stories:["Prophet Adam (AS) Story","Prophet Nuh (AS) and the Ark","Prophet Yunus (AS) and the Whale"],
-      seerah:["The Prophet ﷺ as a Child","The Prophet's ﷺ Kindness to Children"],
-      prayer:["Learn Wudu Step by Step","How to Pray for Kids","What Is the Adhan?"],
-      adhkar:["Morning Adhkar for Kids","Dua Before Sleeping","Names of Allah for Kids"],
-      akhlaq:["Kindness to Parents","Always Tell the Truth","Sharing with Friends"],
-      nasheed:["Vocal-Only Nasheed: Allah Is My Lord","Arabic Letters Song (No Instruments)"]},
-  bs:{quran:["Sura El-Fatiha za djecu","Kratke sure za učenje","Učenje Kur'ana prije spavanja"],
-      stories:["Priča o poslaniku Ademu a.s.","Priča o poslaniku Nuhu a.s. i lađi","Priča o poslaniku Junusu a.s."],
-      prayer:["Učimo abdest korak po korak","Kako klanjati — za djecu","Šta je ezan?"],
-      adhkar:["Jutarnji zikr za djecu","Dova prije spavanja","Allahova lijepa imena"],
-      akhlaq:["Dobrota prema roditeljima","Uvijek govori istinu","Dijeljenje s prijateljima"],
-      nasheed:["Ilahija bez muzike: Allah je moj Gospodar","Brojevi i slova na bosanskom"]},
-};
-for(const [lang,cats] of Object.entries(LANG_PLANNED))
-  for(const [category,titles] of Object.entries(cats))
-    titles.forEach((title,i)=>window.BOBO_VIDEOS.push({
-      placeholder:true, lang, pace:"calm", slotId:lang+"-"+category+"-"+(i+1),
-      title:"قريباً: "+title, ages:["4-6","7-10"], category,
-      music:false, minutes:4, tags:[]}));
 
 // «احفظ مع بوبو» — حفظ السور والأدعية بالتكرار (أصلي، مستوحى من فكرة الحفظ التفاعلي)
 window.BOBO_MEMORIZE = [

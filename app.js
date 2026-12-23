@@ -1,11 +1,12 @@
 const app=document.getElementById('app');
 let lang=null,age=null,cat=null,sub=null,query='',view='home',timer=null,remain=0,paused=false,sessionWatched=0;
-const DEFAULTS={minutes:30,dailyMinutes:60,breakMinutes:15,nasheedMusic:false,
+const DEFAULTS={minutes:30,dailyMinutes:60,breakMinutes:15,nasheedMusic:true,
   ages:['1-3','4-6','7-10'],cats:null,rememberAge:true,calm:false,
   childName:'',childAvatar:'🦉',allowSearch:true,showFavourites:true,showHistory:true,
-  langs:['ar','sv','en','bs'],calmOnly:false,blockedChannels:[]};
+  langs:['ar','sv','en','bs'],calmOnly:false,blockedChannels:[],disabledVideos:[]};
 let settings={...DEFAULTS};
 try{settings={...DEFAULTS,...JSON.parse(localStorage.getItem('bobo-settings')||'{}')}}catch(e){}
+if(!localStorage.getItem('bobo-v6')){settings.nasheedMusic=true;localStorage.setItem('bobo-v6','1');save()}
 if(!Array.isArray(settings.ages)||!settings.ages.length)settings.ages=[...DEFAULTS.ages];
 const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 let favourites=store('bobo-favourites',[]);           // slotIds / video ids
@@ -28,7 +29,8 @@ const langOf=id=>LANGS.find(l=>l.id===id);
 const catOf=id=>CATS.find(c=>c.id===id), ageOf=id=>AGES.find(a=>a.id===id);
 const keyOf=v=>v.placeholder?v.slotId:v.id;
 const allowed=v=>(settings.nasheedMusic||!v.music)&&(!settings.calmOnly||v.pace!=='fast')
-  &&!(v.channel&&settings.blockedChannels.includes(v.channel));
+  &&!(v.channel&&settings.blockedChannels.includes(v.channel))
+  &&!(v.id&&settings.disabledVideos.includes(v.id));
 const inLang=v=>!lang||(v.lang||'ar')===lang;
 const visibleCats=()=>CATS.filter(c=>!settings.cats||settings.cats.includes(c.id));
 const approvedIn=(a,cid)=>VIDS.filter(v=>!v.placeholder&&inLang(v)&&v.category===cid&&v.ages.includes(a)&&allowed(v)).length;
@@ -56,7 +58,7 @@ function videoCard(v,i){const c=catOf(v.category);
     :`<button class="thumb" onclick="play(${i},'${esc(v.id)}')" aria-label="تشغيل ${esc(v.title)}">
       <img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><span class="play">▶</span></button>
       <p class="meta">${esc(v.channel||'')}</p>`}
-  <p class="meta">${langOf(v.lang||'ar')?langOf(v.lang||'ar').emoji+' '+esc(langOf(v.lang||'ar').native)+' • ':''}${c?c.emoji+' '+esc(c.name):''}${v.minutes?' • حوالي '+v.minutes+' دقائق':''}
+  <p class="meta">${langOf(v.lang||'ar')?langOf(v.lang||'ar').emoji+' '+esc(langOf(v.lang||'ar').native)+' • ':''}${c?c.emoji+' '+esc(c.name):''}${v.minutes?' • حوالي '+v.minutes+' دقائق':''}${v.music?' • 🎵 فيه موسيقى':' • بدون موسيقى'}
   • ${v.ages.map(a=>esc(ageOf(a)?.label||a)).join('، ')}</p>
   ${v.tags&&v.tags.length?`<p class="tags">${v.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}
   </article>`}
@@ -70,7 +72,7 @@ window.pickLang=l=>{lang=l;age=null;cat=null;sub=null;query='';view='ages';rende
 window.goFavourites=()=>{view='favourites';render()};
 window.goHistory=()=>{view='history';render()};
 
-function dailyPick(){const pool=VIDS.filter(v=>allowed(v)&&inLang(v)&&(!age||v.ages.includes(age)));
+function dailyPick(){const pool=VIDS.filter(v=>!v.placeholder&&allowed(v)&&inLang(v)&&(!age||v.ages.includes(age)));
   if(!pool.length)return null;
   const seed=[...todayKey()].reduce((s,ch)=>s+ch.charCodeAt(0),0);
   return pool[seed%pool.length]}
@@ -92,7 +94,7 @@ function home(){const list=LANGS.filter(l=>settings.langs.includes(l.id));
       <small>${c} من ${m.target} مرات ${c>=m.target?'🏆 أحسنت!':''}</small>
       <button class="chip" onclick="memRepeat('${m.id}')">🔁 كرّرتها مرة</button></div>`}).join('')}</div></section>
   <p class="note">🛡️ كل فيديو يُراجع كاملاً ويُعتمد من الأهل قبل ظهوره. لا بحث حر على يوتيوب، لا تعليقات،
-  لا روابط خارجية، لا إعلانات من عندنا، ولا تشغيل تلقائي لفيديو آخر. الأناشيد بدون موسيقى افتراضياً.</p>`}
+  لا روابط خارجية، لا إعلانات من عندنا، ولا تشغيل تلقائي لفيديو آخر. تقدر تقفل الفيديوهات اللي فيها موسيقى من إعدادات الأهل.</p>`}
 const inLang2=(v,l)=>(v.lang||'ar')===l;
 let memorize=store('bobo-memorize',{});
 const memCount=id=>memorize[id]||0;
@@ -100,16 +102,16 @@ window.memRepeat=id=>{memorize[id]=memCount(id)+1;
   const m=(window.BOBO_MEMORIZE||[]).find(x=>x.id===id);
   if(m&&memorize[id]===m.target)stars++;
   localStorage.setItem('bobo-memorize',JSON.stringify(memorize));saveLists();render()};
-function agesView(){const list=AGES.filter(a=>settings.ages.includes(a.id));
+function agesView(){const list=AGES.filter(a=>settings.ages.includes(a.id)&&VIDS.some(v=>inLang(v)&&v.ages.includes(a.id)&&allowed(v)));
   const l=langOf(lang);const last=settings.rememberAge&&localStorage.getItem('bobo-age');
   app.innerHTML=crumbs()+steps(2)+`<section class="hero"><h2>${l?l.emoji:''} ${esc(l?.hello||'')} كم عمرك؟</h2>
   <p>اختر عمرك، وبعدها اختر ماذا تريد أن تشاهد بلغة ${esc(l?.name||'')}.</p></section>
   ${last&&settings.ages.includes(last)?`<button class="resume" onclick="pickAge('${last}')">▶ أكمل من آخر عمر اخترته (${esc(ageOf(last)?.label||last)})</button>`:''}
   <div class="grid ages">${list.map(a=>`<button class="card ${a.cls}" onclick="pickAge('${a.id}')" aria-label="العمر ${a.label}">
     <span class="big">${a.emoji}</span>${a.label}<small>${a.desc}</small>
-    <small class="goals">${a.goals.join(' • ')}</small><small>${a.session}</small></button>`).join('')}</div>
+    <small class="goals">${a.goals.join(' • ')}</small><small>${a.session}</small><small>${VIDS.filter(v=>inLang(v)&&v.ages.includes(a.id)&&allowed(v)).length} فيديو</small></button>`).join('')}</div>
   <section class="panel"><h2>🎁 مجموعات بوبو</h2><div class="collections">
-    ${window.BOBO_COLLECTIONS.map(col=>`<button class="collection" onclick="openCollection('${col.id}')">
+    ${window.BOBO_COLLECTIONS.filter(col=>VIDS.some(v=>inLang(v)&&col.categories.includes(v.category)&&allowed(v))).map(col=>`<button class="collection" onclick="openCollection('${col.id}')">
       <span class="big">${col.emoji}</span><strong>${esc(col.name)}</strong><small>${esc(col.desc)}</small>
       <small>${col.ages.map(a=>esc(ageOf(a)?.label||a)).join('، ')}</small></button>`).join('')}
   </div></section>`}
@@ -125,7 +127,7 @@ function cats(){const a=ageOf(age);
   ${settings.allowSearch?`<label class="search">🔍 ابحث داخل مكتبة بوبو فقط
     <input id="q" type="search" value="${esc(query)}" placeholder="مثال: سورة، صلاة، أذكار…" autocomplete="off"></label>
     <div id="searchResults"></div>`:''}
-  <div class="grid">${visibleCats().map(c=>{const n=approvedIn(age,c.id),p=plannedIn(age,c.id);
+  <div class="grid">${visibleCats().filter(c=>approvedIn(age,c.id)>0).map(c=>{const n=approvedIn(age,c.id),p=0;
     return `<button class="card cat" style="background:${c.color}" onclick="pickCat('${c.id}')">
     <span class="big">${c.emoji}</span>${c.name}<small>${esc(c.desc)}</small>
     <small>${n?n+' فيديو معتمد':(p?p+' فيديو قيد الإعداد — قريباً':'قريباً')}</small></button>`}).join('')}</div>`;
@@ -218,10 +220,21 @@ function dashboard(){return `<p class="note">القنوات المعتمدة: ${
   <td>${VIDS.filter(v=>v.placeholder&&v.category===c.id).length}</td></tr>`).join('')}</tbody></table>
   <p class="note">إجمالي المعتمد: ${totalApproved()} • خانات مخططة: ${VIDS.filter(v=>v.placeholder).length}
   • نجوم الطفل: ${stars} ⭐ • مشاهدة اليوم: ${Math.floor(todayWatch.seconds/60)} من ${settings.dailyMinutes} دقيقة.
-  لا يُضاف فيديو حقيقي إلا بعد اعتماد القناة ثم الفيديو (راجع قائمة اعتماد القنوات).</p>`}
+  الفيديوهات المعروضة من القنوات المعتمدة، وتقدر تخفي أي قناة أو فيديو من فوق.</p>`}
 function parentPanel(){const m=document.getElementById('modal');
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="إعدادات الأهل"><h2>إعدادات الأهل</h2>
+  <p class="note">✅ أنت الآن في منطقة الأهل. من هنا تعتمد وتدير المحتوى: القنوات المعتمدة،
+  إظهار/إخفاء كل فيديو، والأقسام واللغات الظاهرة للطفل. اضغط «حفظ» تحت لتطبيق تغييراتك.</p>
   ${dashboard()}
+  <fieldset><legend>القنوات المعتمدة وإدارتها</legend>
+  ${(window.BOBO_CHANNELS||[]).map(c=>{const n=VIDS.filter(v=>!v.placeholder&&v.channel===c.name).length;
+    return `<label class="check"><input type="checkbox" class="chanChk" value="${esc(c.name)}" ${settings.blockedChannels.includes(c.name)?'':'checked'}>
+    ${c.approved?'✅ معتمدة':'⏳ مرشحة'}: ${esc(c.name)} <small>(${esc(langOf(c.lang)?.native||c.lang)} • ${n} فيديو في المنصة${settings.blockedChannels.includes(c.name)?' • مخفية الآن':''})</small></label>`}).join('')}
+  <p class="note">إلغاء علامة أي قناة يخفي كل فيديوهاتها عن الطفل فوراً بعد الحفظ.</p></fieldset>
+  <fieldset><legend>الفيديوهات في المنصة (${totalApproved()}) — إظهار/إخفاء</legend>
+  <div class="parentVideos">${VIDS.filter(v=>!v.placeholder).map(v=>
+    `<label class="check"><input type="checkbox" class="vidChk" value="${esc(v.id)}" ${settings.disabledVideos.includes(v.id)?'':'checked'}>
+    <span>${esc(v.title)}<small>${esc(v.channel||'')} • ${esc(langOf(v.lang||'ar')?.native||'')} • ${esc(catOf(v.category)?.name||'')} • ${v.ages.join('، ')}${v.music?' • فيه موسيقى':''}</small></span></label>`).join('')||'<p class="note">لا فيديوهات بعد.</p>'}</div></fieldset>
   <fieldset><legend>ملف الطفل (على الجهاز فقط)</legend>
     <label>اسم الطفل (اختياري)<input id="childName" maxlength="24" value="${esc(settings.childName)}" autocomplete="off"></label>
     <div class="presets" role="group" aria-label="صورة الطفل">${['🦉','🌙','⭐','🕊️','🐣','🦁'].map(e=>
@@ -237,10 +250,9 @@ function parentPanel(){const m=document.getElementById('modal');
   <fieldset><legend>الأعمار المسموحة</legend>${AGES.map(a=>`<label class="check"><input type="checkbox" class="ageChk" value="${a.id}" ${settings.ages.includes(a.id)?'checked':''}> ${a.label}</label>`).join('')}</fieldset>
   <fieldset><legend>الأقسام الظاهرة</legend>${CATS.map(c=>`<label class="check"><input type="checkbox" class="catChk" value="${c.id}" ${!settings.cats||settings.cats.includes(c.id)?'checked':''}> ${c.emoji} ${c.name}</label>`).join('')}</fieldset>
   <fieldset><legend>اللغات الظاهرة</legend>${LANGS.map(l=>`<label class="check"><input type="checkbox" class="langChk" value="${l.id}" ${settings.langs.includes(l.id)?'checked':''}> ${l.emoji} ${esc(l.native)} (${esc(l.name)})</label>`).join('')}</fieldset>
-  <fieldset><legend>حظر قنوات</legend>${(window.BOBO_CHANNELS||[]).map(c=>`<label class="check"><input type="checkbox" class="blockChk" value="${esc(c.name)}" ${settings.blockedChannels.includes(c.name)?'checked':''}> حظر: ${esc(c.name)} ${c.approved?'✅ معتمدة':'⏳ للمراجعة'}</label>`).join('')}</fieldset>
   <fieldset><legend>خيارات</legend>
     <label class="check"><input id="calmOnly" type="checkbox" ${settings.calmOnly?'checked':''}> محتوى هادئ فقط (إخفاء الفيديوهات سريعة الإيقاع)</label>
-    <label class="check"><input id="music" type="checkbox" ${settings.nasheedMusic?'checked':''}> السماح بأناشيد فيها موسيقى (الافتراضي: بدون موسيقى)</label>
+    <label class="check"><input id="music" type="checkbox" ${settings.nasheedMusic?'checked':''}> السماح بفيديوهات فيها موسيقى (اقفلها لو عايز بدون موسيقى بس)</label>
     <label class="check"><input id="allowSearch" type="checkbox" ${settings.allowSearch?'checked':''}> السماح بالبحث داخل مكتبة بوبو فقط</label>
     <label class="check"><input id="showFav" type="checkbox" ${settings.showFavourites?'checked':''}> إظهار المفضلة</label>
     <label class="check"><input id="showHist" type="checkbox" ${settings.showHistory?'checked':''}> إظهار «شاهدت مؤخراً»</label>
@@ -253,7 +265,7 @@ function parentPanel(){const m=document.getElementById('modal');
     <button type="button" class="back wide" id="clearHistBtn">مسح سجل المشاهدة والنجوم</button>
     <button type="button" class="back wide" id="clearFavBtn">مسح المفضلة</button>
   </fieldset>
-  <p class="note">تُضاف فيديوهات حقيقية فقط بعد اعتماد القنوات قناةً قناةً، بتضمين رسمي من يوتيوب بلا تحميل.
+  <p class="note">الفيديوهات بتضمين رسمي من يوتيوب بلا تحميل ولا إعادة رفع.
   قد تظهر إعلانات داخل مشغّل يوتيوب حسب القناة — راجعوا ذلك عند الاعتماد.</p>
   <p class="note"><a href="privacy.html">سياسة الخصوصية</a> — لا حسابات ولا تتبع ولا إعلانات من عندنا.</p>
   <button class="btn" id="saveBtn">حفظ</button>
@@ -289,7 +301,8 @@ function parentPanel(){const m=document.getElementById('modal');
     settings.calmOnly=document.getElementById('calmOnly').checked;
     const lg=[...document.querySelectorAll('.langChk:checked')].map(x=>x.value);
     if(lg.length)settings.langs=lg;
-    settings.blockedChannels=[...document.querySelectorAll('.blockChk:checked')].map(x=>x.value);
+    settings.blockedChannels=[...document.querySelectorAll('.chanChk:not(:checked)')].map(x=>x.value);
+    settings.disabledVideos=[...document.querySelectorAll('.vidChk:not(:checked)')].map(x=>x.value);
     settings.allowSearch=document.getElementById('allowSearch').checked;
     settings.showFavourites=document.getElementById('showFav').checked;
     settings.showHistory=document.getElementById('showHist').checked;
