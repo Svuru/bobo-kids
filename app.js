@@ -78,10 +78,10 @@ reviewCounts:'Pregled sadržaja: ✅ odobreno {a} • ⏳ na čekanju {p} (skriv
 weeklyTitle:'📊 Sedmični izvještaj (posljednjih 7 dana)',weeklyDesc:'Samo iz lokalne historije ovog uređaja — bez računa i praćenja. Gledanje i zvjezdice bilježe se dan po dan od sada; dani prije početka bilježenja mogu biti nepotpuni.',dayCol:'Dan',watchCol:'Gledano (min)',videosCol:'Videi',gamesCol:'Igre',starsCol:'Nove zvjezdice',total7:'Ukupno (7 dana)',activeDays:'Aktivni dani: {n} od 7',avgWatch:'Prosječno gledanje: {n} min/aktivni dan',topCategory:'Najgledanija kategorija: {c} ({n})',noWeekly:'Još nema zabilježene aktivnosti u posljednjih 7 dana.',todayWord:'danas',
 reviewTitle:'⏳ Pregled neodobrenog sadržaja (skriveno od djeteta)',filterLang:'Jezik',filterCat:'Kategorija',filterChannel:'Kanal',allLangs:'Svi jezici',allCats:'Sve kategorije',allChannels:'Svi kanali',searchReview:'Pretraga',searchReviewPh:'naslov, kanal, oznaka…',statusWord:'Status',allStatuses:'Svi statusi',stPending:'⏳ Na čekanju',stApproved:'✅ Odobreno',stRejected:'❌ Odbijeno',stUnavailable:'⚠️ Nedostupno',showingOf:'Prikazano {n} od {t} na čekanju',noReviewMatch:'Nijedna stavka ne odgovara filterima.',approveBtn:'✅ Odobri video i kanal',rejectBtn:'❌ Odbij',backPendingBtn:'↩ Vrati na čekanje',bulkApprove:'✅ Odobri sve videe kanala ({n})',confirmBulk:'Odobriti sve videe na čekanju s kanala «{channel}»? ({n} videa) Odmah će se pojaviti djetetu.',pendingByLang:'Na čekanju po jeziku',pendingByChannel:'Na čekanju po kanalu — odobri sve',noPending:'Nema stavki na čekanju. 🎉',
 pinLangHead:'🔐 PIN za roditelje i jezik sučelja',pinLabel:'Postavi/promijeni PIN (4–8 cifara, ostavi prazno da zadržiš)',uiLangLabel:'Jezik sučelja (nezavisno od jezika sadržaja)',motionLabel:'Pokreti i efekti',soundLabel:'Zvučni efekti/govor',schedStart:'Početak vremena korištenja',schedEnd:'Kraj vremena korištenja',profilesHead:'👧👦 Profili djece (braća i sestre)',channelsHead:'Odobreni kanali i upravljanje',videosHead:'Videi na platformi ({n}) — prikaži/sakrij',childProfileHead:'Profil djeteta (samo na uređaju)',watchTimeHead:'Vrijeme gledanja',agesHead:'Dozvoljeni uzrasti',catsHead:'Prikazane kategorije',langsHead:'Prikazani jezici',optionsHead:'Opcije',dataHead:'Podaci na uređaju',saveBtn:'Sačuvaj',closeNoSave:'Zatvori bez čuvanja',resetBtn:'Vrati zadane postavke'}};
-Object.assign(I18N.ar,{currentProfile:'الملف الحالي',profilesWord:'الملفات',noExtraProfiles:'لا ملفات إضافية',newProfileName:'اسم ملف جديد',addProfile:'إضافة ملف طفل',switchTo:'تبديل إلى {name}',approvedCh:'✅ معتمدة',candidateCh:'⏳ مرشحة',videosInPlatform:'{n} فيديو في المنصة',hiddenNow:'مخفية الآن',uncheckChannelNote:'إلغاء علامة أي قناة يخفي كل فيديوهاتها عن الطفل فوراً بعد الحفظ.',noVideosYet:'لا فيديوهات بعد.',childNameLabel:'اسم الطفل (اختياري)',childAvatarLabel:'صورة الطفل',sessionMin:'الجلسة الواحدة (دقيقة)',dailyLimit:'الحد اليومي (دقيقة)',breakEvery:'فاصل حركة كل (دقيقة، 0 = بدون)',extendSession:'تمديد الجلسة الحالية 10 دقائق',minShort:'د',optCalmOnly:'محتوى هادئ فقط (إخفاء الفيديوهات سريعة الإيقاع)',optMusic:'السماح بفيديوهات فيها موسيقى (اقفلها لو عايز بدون موسيقى بس)',optSearch:'السماح بالبحث داخل مكتبة بوبو فقط',optFav:'إظهار المفضلة',optHist:'إظهار «شاهدت مؤخراً»',optCalm:'الوضع الهادئ (إيقاف الحركات)',optGames:'إظهار ألعاب المهارات والذكاء',optRemember:'تذكّر آخر عمر اختاره الطفل',exportBtn:'تصدير الإعدادات والمفضلة والسجل (JSON)',importLabel:'استيراد ملف إعدادات',clearHistBtn:'مسح سجل المشاهدة والنجوم والتقرير الأسبوعي',clearFavBtn:'مسح المفضلة',embedNote:'الفيديوهات بتضمين رسمي من يوتيوب بلا تحميل ولا إعادة رفع. قد تظهر إعلانات داخل مشغّل يوتيوب حسب القناة — راجعوا ذلك عند الاعتماد.',privacyNote:'لا حسابات ولا تتبع ولا إعلانات من عندنا.',privacyPolicy:'سياسة الخصوصية'});
-Object.assign(I18N.sv,{currentProfile:'Aktuell profil',profilesWord:'Profiler',noExtraProfiles:'inga extra profiler',newProfileName:'Nytt profilnamn',addProfile:'Lägg till barnprofil',switchTo:'Byt till {name}',approvedCh:'✅ Godkänd',candidateCh:'⏳ Kandidat',videosInPlatform:'{n} videor i plattformen',hiddenNow:'dold nu',uncheckChannelNote:'Att avmarkera en kanal döljer alla dess videor för barnet direkt efter sparning.',noVideosYet:'Inga videor ännu.',childNameLabel:'Barnets namn (valfritt)',childAvatarLabel:'Barnets bild',sessionMin:'En session (minuter)',dailyLimit:'Daglig gräns (minuter)',breakEvery:'Rörelsepaus var (minuter, 0 = ingen)',extendSession:'Förläng aktuell session med 10 minuter',minShort:'min',optCalmOnly:'Endast lugnt innehåll (dölj snabba videor)',optMusic:'Tillåt videor med musik (stäng av för endast utan musik)',optSearch:'Tillåt sökning endast i BOBO-biblioteket',optFav:'Visa favoriter',optHist:'Visa «Senast sett»',optCalm:'Lugnt läge (stoppa rörelser)',optGames:'Visa färdighets- och tankespel',optRemember:'Kom ihåg barnets senaste ålder',exportBtn:'Exportera inställningar, favoriter och historik (JSON)',importLabel:'Importera inställningsfil',clearHistBtn:'Rensa tittarhistorik, stjärnor och veckorapport',clearFavBtn:'Rensa favoriter',embedNote:'Videor bäddas in officiellt från YouTube utan nedladdning eller återuppladdning. Reklam kan visas i YouTube-spelaren beroende på kanal — kontrollera vid godkännande.',privacyNote:'inga konton, ingen spårning, ingen reklam från oss.',privacyPolicy:'Integritetspolicy'});
-Object.assign(I18N.en,{currentProfile:'Current profile',profilesWord:'Profiles',noExtraProfiles:'no extra profiles',newProfileName:'New profile name',addProfile:'Add child profile',switchTo:'Switch to {name}',approvedCh:'✅ Approved',candidateCh:'⏳ Candidate',videosInPlatform:'{n} videos on the platform',hiddenNow:'hidden now',uncheckChannelNote:'Unchecking any channel hides all its videos from the child immediately after saving.',noVideosYet:'No videos yet.',childNameLabel:'Child name (optional)',childAvatarLabel:'Child picture',sessionMin:'Single session (minutes)',dailyLimit:'Daily limit (minutes)',breakEvery:'Movement break every (minutes, 0 = none)',extendSession:'Extend current session by 10 minutes',minShort:'min',optCalmOnly:'Calm content only (hide fast-paced videos)',optMusic:'Allow videos with music (turn off for no-music only)',optSearch:'Allow searching inside the BOBO library only',optFav:'Show favourites',optHist:'Show “Recently watched”',optCalm:'Calm mode (stop motion)',optGames:'Show skill and thinking games',optRemember:'Remember the child’s last chosen age',exportBtn:'Export settings, favourites and history (JSON)',importLabel:'Import settings file',clearHistBtn:'Clear watch history, stars and weekly report',clearFavBtn:'Clear favourites',embedNote:'Videos use official YouTube embedding with no downloading or re-uploading. Ads may appear inside the YouTube player depending on the channel — check this when approving.',privacyNote:'no accounts, no tracking, no ads from us.',privacyPolicy:'Privacy policy'});
-Object.assign(I18N.bs,{currentProfile:'Trenutni profil',profilesWord:'Profili',noExtraProfiles:'nema dodatnih profila',newProfileName:'Ime novog profila',addProfile:'Dodaj profil djeteta',switchTo:'Prebaci na {name}',approvedCh:'✅ Odobren',candidateCh:'⏳ Kandidat',videosInPlatform:'{n} videa na platformi',hiddenNow:'sada skriveno',uncheckChannelNote:'Uklanjanje oznake kanala odmah nakon čuvanja skriva sve njegove videe od djeteta.',noVideosYet:'Još nema videa.',childNameLabel:'Ime djeteta (opcionalno)',childAvatarLabel:'Slika djeteta',sessionMin:'Jedna sesija (minuta)',dailyLimit:'Dnevna granica (minuta)',breakEvery:'Pauza za kretanje svakih (minuta, 0 = bez)',extendSession:'Produži trenutnu sesiju za 10 minuta',minShort:'min',optCalmOnly:'Samo miran sadržaj (sakrij brze videe)',optMusic:'Dozvoli videe s muzikom (isključi za samo bez muzike)',optSearch:'Dozvoli pretragu samo u BOBO biblioteci',optFav:'Prikaži omiljeno',optHist:'Prikaži «Nedavno gledano»',optCalm:'Mirni režim (zaustavi pokrete)',optGames:'Prikaži igre vještina i razmišljanja',optRemember:'Zapamti posljednji uzrast djeteta',exportBtn:'Izvezi postavke, omiljeno i historiju (JSON)',importLabel:'Uvezi datoteku postavki',clearHistBtn:'Obriši historiju gledanja, zvjezdice i sedmični izvještaj',clearFavBtn:'Obriši omiljeno',embedNote:'Videi koriste službeno YouTube ugrađivanje bez preuzimanja ili ponovnog postavljanja. Reklame se mogu pojaviti u YouTube plejeru ovisno o kanalu — provjerite pri odobravanju.',privacyNote:'bez računa, praćenja i naših reklama.',privacyPolicy:'Politika privatnosti'});
+Object.assign(I18N.ar,{confirmClear:'متأكد؟ لا يمكن التراجع.',currentProfile:'الملف الحالي',profilesWord:'الملفات',noExtraProfiles:'لا ملفات إضافية',newProfileName:'اسم ملف جديد',addProfile:'إضافة ملف طفل',switchTo:'تبديل إلى {name}',approvedCh:'✅ معتمدة',candidateCh:'⏳ مرشحة',videosInPlatform:'{n} فيديو في المنصة',hiddenNow:'مخفية الآن',uncheckChannelNote:'إلغاء علامة أي قناة يخفي كل فيديوهاتها عن الطفل فوراً بعد الحفظ.',noVideosYet:'لا فيديوهات بعد.',childNameLabel:'اسم الطفل (اختياري)',childAvatarLabel:'صورة الطفل',sessionMin:'الجلسة الواحدة (دقيقة)',dailyLimit:'الحد اليومي (دقيقة)',breakEvery:'فاصل حركة كل (دقيقة، 0 = بدون)',extendSession:'تمديد الجلسة الحالية 10 دقائق',minShort:'د',optCalmOnly:'محتوى هادئ فقط (إخفاء الفيديوهات سريعة الإيقاع)',optMusic:'السماح بفيديوهات فيها موسيقى (اقفلها لو عايز بدون موسيقى بس)',optSearch:'السماح بالبحث داخل مكتبة بوبو فقط',optFav:'إظهار المفضلة',optHist:'إظهار «شاهدت مؤخراً»',optCalm:'الوضع الهادئ (إيقاف الحركات)',optGames:'إظهار ألعاب المهارات والذكاء',optRemember:'تذكّر آخر عمر اختاره الطفل',exportBtn:'تصدير الإعدادات والمفضلة والسجل (JSON)',importLabel:'استيراد ملف إعدادات',clearHistBtn:'مسح سجل المشاهدة والنجوم والتقرير الأسبوعي',clearFavBtn:'مسح المفضلة',embedNote:'الفيديوهات بتضمين رسمي من يوتيوب بلا تحميل ولا إعادة رفع. قد تظهر إعلانات داخل مشغّل يوتيوب حسب القناة — راجعوا ذلك عند الاعتماد.',privacyNote:'لا حسابات ولا تتبع ولا إعلانات من عندنا.',privacyPolicy:'سياسة الخصوصية'});
+Object.assign(I18N.sv,{confirmClear:'Är du säker? Kan inte ångras.',currentProfile:'Aktuell profil',profilesWord:'Profiler',noExtraProfiles:'inga extra profiler',newProfileName:'Nytt profilnamn',addProfile:'Lägg till barnprofil',switchTo:'Byt till {name}',approvedCh:'✅ Godkänd',candidateCh:'⏳ Kandidat',videosInPlatform:'{n} videor i plattformen',hiddenNow:'dold nu',uncheckChannelNote:'Att avmarkera en kanal döljer alla dess videor för barnet direkt efter sparning.',noVideosYet:'Inga videor ännu.',childNameLabel:'Barnets namn (valfritt)',childAvatarLabel:'Barnets bild',sessionMin:'En session (minuter)',dailyLimit:'Daglig gräns (minuter)',breakEvery:'Rörelsepaus var (minuter, 0 = ingen)',extendSession:'Förläng aktuell session med 10 minuter',minShort:'min',optCalmOnly:'Endast lugnt innehåll (dölj snabba videor)',optMusic:'Tillåt videor med musik (stäng av för endast utan musik)',optSearch:'Tillåt sökning endast i BOBO-biblioteket',optFav:'Visa favoriter',optHist:'Visa «Senast sett»',optCalm:'Lugnt läge (stoppa rörelser)',optGames:'Visa färdighets- och tankespel',optRemember:'Kom ihåg barnets senaste ålder',exportBtn:'Exportera inställningar, favoriter och historik (JSON)',importLabel:'Importera inställningsfil',clearHistBtn:'Rensa tittarhistorik, stjärnor och veckorapport',clearFavBtn:'Rensa favoriter',embedNote:'Videor bäddas in officiellt från YouTube utan nedladdning eller återuppladdning. Reklam kan visas i YouTube-spelaren beroende på kanal — kontrollera vid godkännande.',privacyNote:'inga konton, ingen spårning, ingen reklam från oss.',privacyPolicy:'Integritetspolicy'});
+Object.assign(I18N.en,{confirmClear:'Are you sure? This cannot be undone.',currentProfile:'Current profile',profilesWord:'Profiles',noExtraProfiles:'no extra profiles',newProfileName:'New profile name',addProfile:'Add child profile',switchTo:'Switch to {name}',approvedCh:'✅ Approved',candidateCh:'⏳ Candidate',videosInPlatform:'{n} videos on the platform',hiddenNow:'hidden now',uncheckChannelNote:'Unchecking any channel hides all its videos from the child immediately after saving.',noVideosYet:'No videos yet.',childNameLabel:'Child name (optional)',childAvatarLabel:'Child picture',sessionMin:'Single session (minutes)',dailyLimit:'Daily limit (minutes)',breakEvery:'Movement break every (minutes, 0 = none)',extendSession:'Extend current session by 10 minutes',minShort:'min',optCalmOnly:'Calm content only (hide fast-paced videos)',optMusic:'Allow videos with music (turn off for no-music only)',optSearch:'Allow searching inside the BOBO library only',optFav:'Show favourites',optHist:'Show “Recently watched”',optCalm:'Calm mode (stop motion)',optGames:'Show skill and thinking games',optRemember:'Remember the child’s last chosen age',exportBtn:'Export settings, favourites and history (JSON)',importLabel:'Import settings file',clearHistBtn:'Clear watch history, stars and weekly report',clearFavBtn:'Clear favourites',embedNote:'Videos use official YouTube embedding with no downloading or re-uploading. Ads may appear inside the YouTube player depending on the channel — check this when approving.',privacyNote:'no accounts, no tracking, no ads from us.',privacyPolicy:'Privacy policy'});
+Object.assign(I18N.bs,{confirmClear:'Jeste li sigurni? Ne može se poništiti.',currentProfile:'Trenutni profil',profilesWord:'Profili',noExtraProfiles:'nema dodatnih profila',newProfileName:'Ime novog profila',addProfile:'Dodaj profil djeteta',switchTo:'Prebaci na {name}',approvedCh:'✅ Odobren',candidateCh:'⏳ Kandidat',videosInPlatform:'{n} videa na platformi',hiddenNow:'sada skriveno',uncheckChannelNote:'Uklanjanje oznake kanala odmah nakon čuvanja skriva sve njegove videe od djeteta.',noVideosYet:'Još nema videa.',childNameLabel:'Ime djeteta (opcionalno)',childAvatarLabel:'Slika djeteta',sessionMin:'Jedna sesija (minuta)',dailyLimit:'Dnevna granica (minuta)',breakEvery:'Pauza za kretanje svakih (minuta, 0 = bez)',extendSession:'Produži trenutnu sesiju za 10 minuta',minShort:'min',optCalmOnly:'Samo miran sadržaj (sakrij brze videe)',optMusic:'Dozvoli videe s muzikom (isključi za samo bez muzike)',optSearch:'Dozvoli pretragu samo u BOBO biblioteci',optFav:'Prikaži omiljeno',optHist:'Prikaži «Nedavno gledano»',optCalm:'Mirni režim (zaustavi pokrete)',optGames:'Prikaži igre vještina i razmišljanja',optRemember:'Zapamti posljednji uzrast djeteta',exportBtn:'Izvezi postavke, omiljeno i historiju (JSON)',importLabel:'Uvezi datoteku postavki',clearHistBtn:'Obriši historiju gledanja, zvjezdice i sedmični izvještaj',clearFavBtn:'Obriši omiljeno',embedNote:'Videi koriste službeno YouTube ugrađivanje bez preuzimanja ili ponovnog postavljanja. Reklame se mogu pojaviti u YouTube plejeru ovisno o kanalu — provjerite pri odobravanju.',privacyNote:'bez računa, praćenja i naših reklama.',privacyPolicy:'Politika privatnosti'});
 const uiLang=()=>I18N[settings.uiLang]?settings.uiLang:'ar';
 const t=(k,v={})=>{let s=(I18N[uiLang()]&&I18N[uiLang()][k])||I18N.ar[k]||k;
  for(const key in v)s=s.split('{'+key+'}').join(v[key]);return s};
@@ -156,18 +156,20 @@ function canPlay(v,o={}){if(!v||v.placeholder)return false;
  if(!settings.langs.includes(v.lang||'ar'))return false;
  if(settings.cats&&!settings.cats.includes(v.category))return false;
  if(!settings.nasheedMusic&&v.music)return false;
- if(settings.calmOnly&&v.pace==='fast')return false;
+ if((settings.calmOnly||settings.calm)&&v.pace==='fast')return false;
  if(settings.blockedChannels.includes(v.channel)||settings.disabledVideos.includes(v.id))return false;
- if(todayWatch.seconds>=settings.dailyMinutes*60)return false;
- if(settings.scheduleStart&&settings.scheduleEnd){const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  if(hm<settings.scheduleStart||hm>settings.scheduleEnd)return false}
+ if(!o.ignoreTime){if(todayWatch.seconds>=settings.dailyMinutes*60)return false;
+  if(settings.scheduleStart&&settings.scheduleEnd){const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+   const inWin=settings.scheduleStart<=settings.scheduleEnd?(hm>=settings.scheduleStart&&hm<=settings.scheduleEnd):(hm>=settings.scheduleStart||hm<=settings.scheduleEnd);
+   if(!inWin)return false}}
  return true}
-const allowed=v=>canPlay(v,{age:null,lang:null});
+const allowed=v=>canPlay(v,{age:null,lang:null,ignoreTime:true});
+const exactBand=()=>settings.exactYears!=null?bandFor(settings.exactYears):age;
 const inLang=v=>!lang||(v.lang||'ar')===lang;
 const visibleCats=()=>CATS.filter(c=>!settings.cats||settings.cats.includes(c.id));
 const approvedIn=(a,cid)=>VIDS.filter(v=>!v.placeholder&&inLang(v)&&v.category===cid&&v.ages.includes(a)&&allowed(v)).length;
 const plannedIn=(a,cid)=>VIDS.filter(v=>v.placeholder&&inLang(v)&&v.category===cid&&v.ages.includes(a)&&allowed(v)).length;
-const totalApproved=()=>VIDS.filter(v=>!v.placeholder).length;
+const totalApproved=()=>VIDS.filter(v=>!v.placeholder&&reviewStatus(v)==='approved').length;
 const isFav=v=>favourites.includes(keyOf(v));
 
 function setNav(){document.querySelectorAll('.bottomNav button').forEach(b=>
@@ -207,7 +209,7 @@ window.pickLang=l=>{lang=l;cat=null;sub=null;query='';if(settings.exactYears!=nu
 window.goFavourites=()=>{view='favourites';render()};
 window.goHistory=()=>{view='history';render()};
 
-function dailyPick(){const pool=VIDS.filter(v=>!v.placeholder&&allowed(v)&&inLang(v)&&(!age||v.ages.includes(age)));
+function dailyPick(){const pool=VIDS.filter(v=>!v.placeholder&&allowed(v)&&inLang(v)&&(!exactBand()||v.ages.includes(exactBand())));
   if(!pool.length)return null;
   const seed=[...todayKey()].reduce((s,ch)=>s+ch.charCodeAt(0),0);
   return pool[seed%pool.length]}
@@ -230,7 +232,7 @@ function recommended(l){const y=settings.exactYears;const band=y==null?age:bandF
  const pool=VIDS.filter(v=>canPlay(v,{age:band,lang:l||lang||'ar'}));
  const scored=pool.map(v=>({v,score:10+(y!=null&&v.minutes&&v.minutes<=sessionFor(y)+(settings.exactMonths>=6?2:0)?3:0)+(v.category==='stories'?2:0)})).sort((a,b)=>b.score-a.score);
  const seen=new Set(),out=[];for(const x of scored){if(out.length>=6)break;if(seen.has(x.v.category)&&out.length<4)continue;seen.add(x.v.category);out.push(x.v)}return out}
-window.openStories=l=>{lang=l||'ar';age=settings.exactYears!=null?bandFor(settings.exactYears):(age||'4-6');cat='stories';sub=null;view='list';render()};
+window.openStories=l=>{lang=l||'ar';age=settings.exactYears!=null?bandFor(settings.exactYears):age;if(!age){lang=l||'ar';view='ages';render();return}cat='stories';sub=null;view='list';render()};
 window.goGames=()=>{view='games';render()};
 window.openWorld=w=>{if(w==='games')return goGames();lang=lang||'ar';
  age=settings.exactYears!=null?bandFor(settings.exactYears):(age||'4-6');
@@ -243,7 +245,7 @@ function home(){const list=LANGS.filter(l=>settings.langs.includes(l.id));
   ${ageForm()}
   <section class="panel"><h2>${t('storiesAlways')}</h2>
   <button class="resume" onclick="openStories('ar')">${t('openStoriesAr',{n:VIDS.filter(v=>canPlay(v,{age:null,lang:'ar'})&&v.category==='stories').length})}</button>
-  <div class="grid">${VIDS.filter(v=>!v.placeholder&&(v.lang||'ar')==='ar'&&v.category==='stories'&&allowed(v)).slice(0,3).map((v,i)=>videoCard(v,i)).join('')}</div></section>
+  <div class="grid">${VIDS.filter(v=>!v.placeholder&&(v.lang||'ar')==='ar'&&v.category==='stories'&&allowed(v)&&(!exactBand()||v.ages.includes(exactBand()))).slice(0,3).map((v,i)=>videoCard(v,i)).join('')}</div></section>
   ${settings.exactYears!=null?`<section class="panel"><h2>${t('recommendedAge',{age:exactAgeLabel()})}</h2><div class="grid">${recommended('ar').map((v,i)=>videoCard(v,i)).join('')}</div></section>`:''}
   ${settings.gamesEnabled?`<section class="panel"><h2>${t('gamesPanel')}</h2><p class="note">${t('gamesDesc')}</p><button class="resume" onclick="goGames()">${t('playLearn')}</button></section>`:''}
   <section class="panel worlds"><h2>${t('worlds')}</h2><div class="collections">
@@ -281,10 +283,10 @@ function agesView(){const list=AGES.filter(a=>settings.ages.includes(a.id)&&VIDS
       <span class="big">${col.emoji}</span><strong>${esc(colName(col))}</strong><small>${esc(colDesc(col))}</small>
       <small>${col.ages.map(a=>esc(ageLabel(ageOf(a))||a)).join('، ')}</small></button>`).join('')}
   </div></section>`}
-window.pickAge=a=>{age=a;cat=null;sub=null;query='';view='cats';
+window.pickAge=a=>{if(settings.exactYears!=null&&a!==bandFor(settings.exactYears))a=bandFor(settings.exactYears);age=a;cat=null;sub=null;query='';view='cats';
   if(settings.rememberAge)localStorage.setItem('bobo-age',a);render()};
 window.openCollection=id=>{const col=window.BOBO_COLLECTIONS.find(c=>c.id===id);if(!col)return;
-  age=col.ages.find(a=>settings.ages.includes(a))||col.ages[0];
+  age=exactBand()||col.ages.find(a=>settings.ages.includes(a))||col.ages[0];
   view='collection';cat=null;sub=null;query='';window._collection=col;render()};
 
 function cats(){const a=ageOf(age);
@@ -294,7 +296,7 @@ function cats(){const a=ageOf(age);
     <input id="q" type="search" value="${esc(query)}" placeholder="${t('searchPh')}" autocomplete="off"></label>
     <div id="searchResults"></div>`:''}
   <div class="grid">${visibleCats().map(c=>{const n=approvedIn(age,c.id);
-    const total=VIDS.filter(v=>!v.placeholder&&inLang(v)&&v.category===c.id).length;
+    const total=VIDS.filter(v=>!v.placeholder&&inLang(v)&&v.category===c.id&&allowed(v)).length;
     return `<button class="card cat" style="background:${c.color}" onclick="pickCat('${c.id}')">
     <span class="big">${c.emoji}</span>${esc(catName(c))}<small>${esc(catDesc(c))}</small>
     <small>${total?t('videos',{n:total})+(n&&n!==total?' • '+t('forYourAge',{n}):''):t('comingSoon')}</small></button>`}).join('')}</div>`;
@@ -333,7 +335,7 @@ function collection(){const col=window._collection;if(!col)return goHome();
   <div class="grid">${vids.length?vids.map((v,i)=>videoCard(v,i)).join('')
     :`<p class="note">${t('collectionPreparing')}</p>`}</div>`}
 
-function favouritesView(){const vids=VIDS.filter(v=>isFav(v)&&allowed(v));
+function favouritesView(){const vids=VIDS.filter(v=>isFav(v)&&allowed(v)&&(!exactBand()||v.ages.includes(exactBand())));
   app.innerHTML=`<section class="hero"><h2>${t('favTitle')}</h2>
   <p>${vids.length?t('favCount',{n:vids.length}):t('favEmpty')}</p></section>
   <div class="grid">${vids.map((v,i)=>videoCard(v,i)).join('')}</div>`}
@@ -345,24 +347,25 @@ function historyView(){const loc={ar:'ar-EG',sv:'sv-SE',en:'en-GB',bs:'bs-BA'}[u
     <p class="note">${t('clearFromParents')}</p>`:''}`}
 
 /* ===== مشغل V10: YouTube IFrame API، فيديو واحد، وقت حقيقي ===== */
-let ytPlayer=null,ytReady=false,playingId=null,playedSeconds=0,starAwarded=false;
-(function loadYT(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
+let ytPlayer=null,ytReady=false,playingId=null,playedSeconds=0,starAwarded=false,sessionLeft=null;
+let ytLoading=false,playToken=0;function loadYT(){if(ytLoading||window.YT)return;ytLoading=true;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ytPlayer){try{ytPlayer.pauseVideo()}catch(e){}paused=true;timerLabel()}});
 window.onYouTubeIframeAPIReady=()=>{ytReady=true};
-function stopPlayer(){if(ytPlayer){try{ytPlayer.stopVideo()}catch(e){} try{ytPlayer.destroy()}catch(e){} ytPlayer=null}
+function stopPlayer(){playToken++;if(ytPlayer){try{ytPlayer.stopVideo()}catch(e){} try{ytPlayer.destroy()}catch(e){} ytPlayer=null}
  playingId=null;clearInterval(timer);timer=null;paused=false;const b=document.getElementById('timerBar');if(b)b.hidden=true}
-window.play=(btn,id)=>{const v=VIDS.find(x=>x.id===id);if(!v||!canPlay(v)) {alert(t('notAvailable'));return}
- const card=btn.closest('.video');if(!card)return;stopPlayer();
+window.play=(btn,id)=>{const v=VIDS.find(x=>x.id===id);if(!v||!canPlay(v,{age:exactBand(),lang:(v&&v.lang)||lang})) {alert(t('notAvailable'));return}
+ const card=btn.closest('.video');if(!card)return;stopPlayer();const myToken=++playToken;loadYT();
  const thumb=card.querySelector('.thumb');if(!thumb)return;
  const holder=document.createElement('div');holder.id='yt-'+id;holder.className='ytHolder';thumb.replaceWith(holder);
  playingId=id;playedSeconds=0;starAwarded=false;recordHistory(v,false);
- const create=()=>{ytPlayer=new YT.Player(holder.id,{host:'https://www.youtube-nocookie.com',videoId:id,
+ const create=()=>{if(myToken!==playToken||!document.body.contains(holder))return;ytPlayer=new YT.Player(holder.id,{host:'https://www.youtube-nocookie.com',videoId:id,
   playerVars:{rel:0,playsinline:1,autoplay:1},
   events:{onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)startTimer();
     else if(e.data===YT.PlayerState.PAUSED){paused=true;timerLabel()}
     else if(e.data===YT.PlayerState.ENDED){finishWatch(v)}},
    onError:()=>{settings.reviewOverrides[id]='unavailable';save();stopPlayer();alert(t('videoUnavailable'));render()}}})};
  if(ytReady&&window.YT&&YT.Player)create();else{holder.innerHTML=`<p class="note">${t('loadingPlayer')}</p>`;
-  const iv=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(iv);create()}},300);
+  const iv=setInterval(()=>{if(myToken!==playToken){clearInterval(iv);return}if(window.YT&&YT.Player){clearInterval(iv);create()}},300);
   setTimeout(()=>clearInterval(iv),10000)}};
 function finishWatch(v){if(!starAwarded&&playedSeconds>=30){earnStars(1);starAwarded=true}
  recordHistory(v,true);saveLists();stopPlayer();render()}
@@ -375,10 +378,10 @@ function timerLabel(){const bar=document.getElementById('timerBar');if(!bar||!ti
   <button onclick="togglePause()" aria-label="${paused?t('resume'):t('pause')}">${paused?t('resume'):t('pause')}</button>`}
 window.togglePause=()=>{paused=!paused;if(ytPlayer){try{paused?ytPlayer.pauseVideo():ytPlayer.playVideo()}catch(e){}}timerLabel()};
 function startTimer(){paused=false;
- if(!timer){remain=Math.min(settings.minutes*60,Math.max(0,settings.dailyMinutes*60-todayWatch.seconds));sessionWatched=0;
+ if(!timer){if(sessionLeft==null)sessionLeft=settings.minutes*60;remain=Math.min(sessionLeft,Math.max(0,settings.dailyMinutes*60-todayWatch.seconds));
   timer=setInterval(()=>{if(paused||!ytPlayer)return;let st;try{st=ytPlayer.getPlayerState()}catch(e){return}
    if(st!==1)return;if(todayWatch.date!==todayKey())todayWatch={date:todayKey(),seconds:0};
-   remain--;sessionWatched++;playedSeconds++;todayWatch.seconds++;dayRec().watchSeconds++;
+   remain--;sessionLeft=Math.max(0,remain);sessionWatched++;playedSeconds++;todayWatch.seconds++;dayRec().watchSeconds++;
    if(playedSeconds===60&&!starAwarded){earnStars(1);starAwarded=true}
    saveLists();timerLabel();
    if(settings.breakMinutes&&sessionWatched>0&&sessionWatched%(settings.breakMinutes*60)===0&&remain>0){
@@ -390,7 +393,7 @@ function startTimer(){paused=false;
 let game=null,gState={};
 const gLevel=()=>settings.gameLevel!=='auto'?settings.gameLevel:(settings.exactYears==null?'4-6':bandFor(settings.exactYears));
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function award(n=1){earnStars(n)}
+function award(n=1){const d=dayRec();d.gameStars=d.gameStars||0;if(d.gameStars>=10)return;d.gameStars+=n;earnStars(n)}
 window.openGame=g=>{game=g;gState={};view='games';if(g){dayRec().gamePlays++;saveLists()}render()};
 function gamesView(){if(!settings.gamesEnabled){app.innerHTML=`<section class="hero"><h2>${t('gamesLocked')}</h2></section>`;return}
  const lvl=gLevel();const list=[['memory','🧩'],['letters','🔤'],['count','🔢'],['shapes','🎨'],['listen','👂'],['story','🌙'],['quran','📖'],['puzzle','🖼️'],['sound','🔊'],['word','🧱'],['harakat','✨'],['math','➕'],['pattern','🔷'],['diff','👀'],['order','📚'],['maze','🌀'],['vmemory','🧠'],['wudu','💧'],['prayer','🕌'],['prophets','🌙'],['manners','💚'],['langs','🌍']];
@@ -583,7 +586,7 @@ function openGate(){const m=document.getElementById('modal');m.hidden=false;
  <p>${t('enterPin')}</p><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">
  <button class="btn" id="ok">${t('enter')}</button><button class="back wide" onclick="document.getElementById('modal').hidden=true">${t('cancel')}</button></div>`;
  document.getElementById('pin').focus();
- document.getElementById('ok').onclick=async()=>{if(await hashPin(document.getElementById('pin').value)===settings.pinHash)parentPanel();else alert(t('wrongPin'))};return}
+ document.getElementById('ok').onclick=async()=>{const lock=+localStorage.getItem('bobo-pin-lock')||0;if(Date.now()<lock){alert(t('wrongPin'));return}if(await hashPin(document.getElementById('pin').value)===settings.pinHash){localStorage.removeItem('bobo-pin-fails');parentPanel()}else{const f=(+localStorage.getItem('bobo-pin-fails')||0)+1;localStorage.setItem('bobo-pin-fails',f);if(f>=5){localStorage.setItem('bobo-pin-lock',Date.now()+60000);localStorage.setItem('bobo-pin-fails',0)}alert(t('wrongPin'))}};return}
  const a=3+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*8);
  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><h2>${t('parentsOnly')}</h2>
  <p>${t('mathGate',{a,b})}</p><input id="ans" inputmode="numeric" autocomplete="off">
@@ -740,23 +743,23 @@ function parentPanel(){const m=document.getElementById('modal');
   m.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{avatar=b.dataset.avatar;
     m.querySelectorAll('[data-avatar]').forEach(x=>{x.classList.toggle('on',x===b);
       x.setAttribute('aria-pressed',String(x===b))})});
-  document.getElementById('extendBtn').onclick=()=>{if(timer){remain+=600;timerLabel();
+  document.getElementById('extendBtn').onclick=()=>{if(timer){remain+=600;sessionLeft=remain;timerLabel();
     alert('تم تمديد الجلسة 10 دقائق')}else alert('لا توجد جلسة مشاهدة شغالة الآن')};
   document.getElementById('exportBtn').onclick=()=>{
-    const blob=new Blob([JSON.stringify({settings,favourites,history,stars,daily},null,2)],{type:'application/json'});
+    const blob=new Blob([JSON.stringify({settings:{...settings,pinHash:''},favourites,history,stars,daily},null,2)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='bobo-settings.json';a.click();URL.revokeObjectURL(a.href)};
   document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;
     f.text().then(t=>{try{const d=JSON.parse(t);
-      if(d.settings)settings={...DEFAULTS,...d.settings};
+      if(d.settings){settings={...DEFAULTS,...d.settings,pinHash:settings.pinHash};const ok=['pending','approved','rejected','unavailable'];settings.reviewOverrides=Object.fromEntries(Object.entries(settings.reviewOverrides||{}).filter(([,v])=>ok.includes(v)));settings.channelOverrides=Object.fromEntries(Object.entries(settings.channelOverrides||{}).filter(([,v])=>ok.includes(v)))}
       if(Array.isArray(d.favourites))favourites=d.favourites;
       if(Array.isArray(d.history))history=d.history.slice(0,60);
       if(typeof d.stars==='number')stars=d.stars;
       if(d.daily&&typeof d.daily==='object')daily=d.daily;
       save();saveLists();applyCalm();applyUiLang();m.hidden=true;goHome();alert('تم الاستيراد بنجاح');
     }catch(err){alert('ملف غير صالح')}})};
-  document.getElementById('clearHistBtn').onclick=()=>{history=[];stars=0;daily={};if(todayWatch.seconds>0)dayRec().watchSeconds=todayWatch.seconds;saveLists();parentPanel()};
-  document.getElementById('clearFavBtn').onclick=()=>{favourites=[];saveLists();parentPanel()};
+  document.getElementById('clearHistBtn').onclick=()=>{if(!confirm(t('confirmClear')))return;history=[];stars=0;daily={};if(todayWatch.seconds>0)dayRec().watchSeconds=todayWatch.seconds;saveLists();parentPanel()};
+  document.getElementById('clearFavBtn').onclick=()=>{if(!confirm(t('confirmClear')))return;favourites=[];saveLists();parentPanel()};
   const ap=document.getElementById('addProfileBtn');if(ap)ap.onclick=()=>{const n=document.getElementById('profileName').value.trim();if(!n)return;
    settings.profiles.push({id:'p'+Date.now(),name:n});save();parentPanel()};
   document.getElementById('saveBtn').onclick=async()=>{
@@ -786,7 +789,7 @@ function parentPanel(){const m=document.getElementById('modal');
     const sel=[...document.querySelectorAll('.catChk:checked')].map(x=>x.value);
     settings.cats=!sel.length||sel.length===CATS.length?null:sel;
     save();applyUiLang();m.hidden=true;goHome()};
-  document.getElementById('resetBtn').onclick=()=>{settings={...DEFAULTS};
+  document.getElementById('resetBtn').onclick=()=>{if(!confirm(t('confirmClear')))return;settings={...DEFAULTS};
     localStorage.removeItem('bobo-age');save();applyCalm();applyUiLang();m.hidden=true;goHome()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').hidden=true});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.hidden=true});
