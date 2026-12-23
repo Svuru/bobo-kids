@@ -1,12 +1,12 @@
 const app=document.getElementById('app');
 let lang=null,age=null,cat=null,sub=null,query='',view='home',timer=null,remain=0,paused=false,sessionWatched=0;
-const DEFAULTS={minutes:30,dailyMinutes:60,breakMinutes:15,nasheedMusic:true,
+const DEFAULTS={minutes:30,dailyMinutes:60,breakMinutes:15,nasheedMusic:false,
   ages:['1-3','4-6','7-10'],cats:null,rememberAge:true,calm:false,
   childName:'',childAvatar:'🦉',allowSearch:true,showFavourites:true,showHistory:true,
   langs:['ar','sv','en','bs'],calmOnly:false,blockedChannels:[],disabledVideos:[],exactYears:null,exactMonths:0,gamesEnabled:true,gameLevel:'auto',uiLang:'ar',pinHash:'',reviewOverrides:{},channelOverrides:{},profiles:[],activeProfile:'default',motion:true,sound:true,scheduleStart:'',scheduleEnd:''};
 let settings={...DEFAULTS};
 try{settings={...DEFAULTS,...JSON.parse(localStorage.getItem('bobo-settings')||'{}')}}catch(e){}
-if(!localStorage.getItem('bobo-v6')){settings.nasheedMusic=true;localStorage.setItem('bobo-v6','1');save()}
+/* music default OFF for new installs; existing parent choice in stored settings is preserved */
 if(!Array.isArray(settings.ages)||!settings.ages.length)settings.ages=[...DEFAULTS.ages];
 const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
 let favourites=store('bobo-favourites',[]);           // slotIds / video ids
