@@ -3,6 +3,12 @@
 // (العنوان + القناة) وتشغيلها بالتضمين الرسمي youtube-nocookie فقط، بلا تنزيل ولا إعادة رفع.
 // v7: +29 عربي (قرآن/صلاة/أذكار/سيرة/قصص/أخلاق) +13 سويدي +12 بوسني = 123 فيديو. القنوات الجديدة مرشحة (candidate:true) بانتظار اعتماد ميرو — الأهل يقدروا يخفوها من منطقة الأهل.
 
+// v10 مدة/إيقاع (2026-12-23): الـ70 فيديو اللي كانت بلا minutes اتملت من بيانات صفحة مشاهدة يوتيوب العامة
+// (itemprop duration بصيغة ISO متقاطعة مع lengthSeconds وcanonical id) — minutes تقريب لأقرب دقيقة (المعروض «حوالي»)،
+// وdurationSeconds هي القيمة الدقيقة، وminutesSource يوثق المصدر. oEmbed لا يحتوي مدة فلم يُستخدم لها.
+// pace لكل الـ158 تقديري صريح (paceEstimated:true + paceSource): calm=قرآن/أذكار أو صلاة بلا موسيقى أو عنوان نوم،
+// fast=نشيد بموسيقى أو عنوان رقص، medium=الباقي. ليس قياساً للمشاهدة الفعلية — يُراجع يدوياً عند الشك.
+
 window.BOBO_AGES = [
   {id:"1-3",label:"1 - 3 سنوات",emoji:"👶",cls:"age1",
    desc:"صور كبيرة، أصوات هادئة، وفيديوهات قصيرة جداً",
@@ -67,7 +73,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "surah-al-asr"
   ],
-  "title": "Learn Suratul Asr with Zaky! Quran for Kids"
+  "title": "Learn Suratul Asr with Zaky! Quran for Kids",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
  },
  {
   "ages": [
@@ -83,7 +92,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "surah-al-humazah"
   ],
-  "title": "Learn Surah Al-Humazah with Zaky! Quran for Kids"
+  "title": "Learn Surah Al-Humazah with Zaky! Quran for Kids",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
  },
  {
   "ages": [
@@ -100,7 +112,10 @@ window.BOBO_VIDEOS = [
    "surah-al-ikhlas",
    "memorisation"
   ],
-  "title": "Surah Al-Ikhlas Repeats with ZAKY - Let's Memorise Quran!"
+  "title": "Surah Al-Ikhlas Repeats with ZAKY - Let's Memorise Quran!",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
  },
  {
   "ages": [
@@ -116,7 +131,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "quran"
   ],
-  "title": "I love the Quran - Zaky Song"
+  "title": "I love the Quran - Zaky Song",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
  },
  {
   "ages": [
@@ -133,7 +151,10 @@ window.BOBO_VIDEOS = [
    "dua",
    "ramadan"
   ],
-  "title": "Ramadan Is Coming! Learn the Ramadan Dua with Zaky"
+  "title": "Ramadan Is Coming! Learn the Ramadan Dua with Zaky",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+no-music"
  },
  {
   "ages": [
@@ -151,7 +172,10 @@ window.BOBO_VIDEOS = [
    "wudu",
    "arabic-alphabet"
   ],
-  "title": "Learn & Sing Along with Zaky - Full Animated Movie"
+  "title": "Learn & Sing Along with Zaky - Full Animated Movie",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-learn+no-music"
  },
  {
   "ages": [
@@ -167,7 +191,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "eating-dua"
   ],
-  "title": "Before Eating Dua & Dua After Eating Song Compilation"
+  "title": "Before Eating Dua & Dua After Eating Song Compilation",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -184,7 +211,10 @@ window.BOBO_VIDEOS = [
    "kalima",
    "bismillah"
   ],
-  "title": "First Kalima and Bismillah Song - 10 Minute Compilation"
+  "title": "First Kalima and Bismillah Song - 10 Minute Compilation",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -201,7 +231,10 @@ window.BOBO_VIDEOS = [
    "tashahhud",
    "salah"
   ],
-  "title": "Tashahhud Dua Song"
+  "title": "Tashahhud Dua Song",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
  },
  {
   "ages": [
@@ -217,7 +250,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "wudu"
   ],
-  "title": "How to Make Wudu in Islam with Animation"
+  "title": "How to Make Wudu in Islam with Animation",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
  },
  {
   "ages": [
@@ -233,7 +269,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "asma-ul-husna"
   ],
-  "title": "99 Beautiful Names of Allah Song (Asma ul Husna)"
+  "title": "99 Beautiful Names of Allah Song (Asma ul Husna)",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -249,7 +288,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "arabic-alphabet"
   ],
-  "title": "The Best Arabic Alphabet Song Compilation"
+  "title": "The Best Arabic Alphabet Song Compilation",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-learn+no-music"
  },
  {
   "ages": [
@@ -265,7 +307,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "ramadan-dua"
   ],
-  "title": "Ramadan Dua Song"
+  "title": "Ramadan Dua Song",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+no-music"
  },
  {
   "ages": [
@@ -281,7 +326,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "masjid"
   ],
-  "title": "Omar & Hana | Let's Go To The Masjid [No Instruments]"
+  "title": "Omar & Hana | Let's Go To The Masjid [No Instruments]",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
  },
  {
   "ages": [
@@ -298,7 +346,10 @@ window.BOBO_VIDEOS = [
    "orphans",
    "kindness"
   ],
-  "title": "Omar & Hana x Zaky | Loving Orphans [No Instruments]"
+  "title": "Omar & Hana x Zaky | Loving Orphans [No Instruments]",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+no-music"
  },
  {
   "ages": [
@@ -314,7 +365,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "dhikr"
   ],
-  "title": "Omar & Hana x Zaky | We Remember Allah [No Instruments]"
+  "title": "Omar & Hana x Zaky | We Remember Allah [No Instruments]",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -330,7 +384,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "creation"
   ],
-  "title": "Omar & Hana x Zaky | Allah Created Everything [No Instruments]"
+  "title": "Omar & Hana x Zaky | Allah Created Everything [No Instruments]",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
  },
  {
   "ages": [
@@ -346,7 +403,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "prophet-muhammad"
   ],
-  "title": "Omar & Hana x Zaky | I Love Muhammad [No Instruments]"
+  "title": "Omar & Hana x Zaky | I Love Muhammad [No Instruments]",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+no-music"
  },
  {
   "ages": [
@@ -362,7 +422,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "fasting"
   ],
-  "title": "I'm Fasting | No Instruments | Omar & Hana"
+  "title": "I'm Fasting | No Instruments | Omar & Hana",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+no-music"
  },
  {
   "ages": [
@@ -378,7 +441,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "dua-before-sleeping"
   ],
-  "title": "Omar & Hana Compilation 14 mins [No Instruments]"
+  "title": "Omar & Hana Compilation 14 mins [No Instruments]",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -394,7 +460,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "salah"
   ],
-  "title": "The Salaah Song (Voice Only) | Zain Bhikha Kids"
+  "title": "The Salaah Song (Voice Only) | Zain Bhikha Kids",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
  },
  {
   "ages": [
@@ -411,7 +480,10 @@ window.BOBO_VIDEOS = [
    "body",
    "gratitude"
   ],
-  "title": "The Body Song (Voice Only) | Zain Bhikha Kids"
+  "title": "The Body Song (Voice Only) | Zain Bhikha Kids",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-learn+no-music"
  },
  {
   "ages": [
@@ -427,7 +499,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "caring"
   ],
-  "title": "The Caring and Consideration Song (Voice Only)"
+  "title": "The Caring and Consideration Song (Voice Only)",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+no-music"
  },
  {
   "ages": [
@@ -443,7 +518,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "creation"
   ],
-  "title": "Allah Made Everything | Voice-Only | Zain Bhikha Kids"
+  "title": "Allah Made Everything | Voice-Only | Zain Bhikha Kids",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
  },
  {
   "ages": [
@@ -460,7 +538,10 @@ window.BOBO_VIDEOS = [
    "compilation",
    "salah"
   ],
-  "title": "Dada and Me Song Compilation 33 Minutes Voice-Only"
+  "title": "Dada and Me Song Compilation 33 Minutes Voice-Only",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+no-music"
  },
  {
   "ages": [
@@ -476,7 +557,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "prophet-adam"
   ],
-  "title": "Prophet Stories: Adam (AS) Ep 01 | IQRA Cartoon"
+  "title": "Prophet Stories: Adam (AS) Ep 01 | IQRA Cartoon",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
  },
  {
   "ages": [
@@ -492,7 +576,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "prophet-ibrahim"
   ],
-  "title": "Prophet Stories: Ibrahim (AS) Ep 06 | IQRA Cartoon"
+  "title": "Prophet Stories: Ibrahim (AS) Ep 06 | IQRA Cartoon",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
  },
  {
   "ages": [
@@ -508,7 +595,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "prophet-ismail"
   ],
-  "title": "Prophet Stories: Ismail (AS) Ep 08 | IQRA Cartoon"
+  "title": "Prophet Stories: Ismail (AS) Ep 08 | IQRA Cartoon",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+no-music"
  },
  {
   "ages": [
@@ -523,7 +613,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "prophet-isa"
   ],
-  "title": "Prophet Stories: Isa / Jesus (AS) Ep 31 | IQRA Cartoon"
+  "title": "Prophet Stories: Isa / Jesus (AS) Ep 31 | IQRA Cartoon",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
  },
  {
   "ages": [
@@ -538,7 +631,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "prophet-muhammad"
   ],
-  "title": "Prophet Muhammad (s) Family Background - No Music | IQRA"
+  "title": "Prophet Muhammad (s) Family Background - No Music | IQRA",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+no-music"
  },
  {
   "ages": [
@@ -554,7 +650,10 @@ window.BOBO_VIDEOS = [
    "surah-al-masad",
    "tafsir"
   ],
-  "title": "Surah Lahab #111 | Kids Quran Tafsir | IQRA Cartoon"
+  "title": "Surah Lahab #111 | Kids Quran Tafsir | IQRA Cartoon",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
  },
  {
   "ages": [
@@ -569,7 +668,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "dua"
   ],
-  "title": "Kids Dua: Removing Sin | Quranic Dua Series #3 | IQRA"
+  "title": "Kids Dua: Removing Sin | Quranic Dua Series #3 | IQRA",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -585,7 +687,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "bismillah"
   ],
-  "title": "Islamic Songs For Kids | Bismillah | Muslim Kids TV"
+  "title": "Islamic Songs For Kids | Bismillah | Muslim Kids TV",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -601,7 +706,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "adhan"
   ],
-  "title": "Let's Learn About Athan | Muslim Kids TV"
+  "title": "Let's Learn About Athan | Muslim Kids TV",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
  },
  {
   "ages": [
@@ -617,7 +725,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "compilation"
   ],
-  "title": "30 Minutes Compilation of Islamic Cartoons and Songs"
+  "title": "30 Minutes Compilation of Islamic Cartoons and Songs",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-learn+music"
  },
  {
   "ages": [
@@ -633,7 +744,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "compilation"
   ],
-  "title": "Islamic Cartoons and Songs Compilation | Muslim Kids TV"
+  "title": "Islamic Cartoons and Songs Compilation | Muslim Kids TV",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
  },
  {
   "ages": [
@@ -650,7 +764,10 @@ window.BOBO_VIDEOS = [
    "رمضان",
    "قصة"
   ],
-  "title": "قصص رمضان مع كابريتا | الفانوس الصغير الذي وجد نوره | آدم ومشمش"
+  "title": "قصص رمضان مع كابريتا | الفانوس الصغير الذي وجد نوره | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
  },
  {
   "ages": [
@@ -667,7 +784,10 @@ window.BOBO_VIDEOS = [
    "رمضان",
    "قصة"
   ],
-  "title": "قصة رمضان: همسة رمضانية مع كابريتا | آدم ومشمش"
+  "title": "قصة رمضان: همسة رمضانية مع كابريتا | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
  },
  {
   "ages": [
@@ -684,7 +804,10 @@ window.BOBO_VIDEOS = [
    "رمضان",
    "مشاركة"
   ],
-  "title": "قصة رمضان: تمرات المشاركة مع كابريتا | آدم ومشمش"
+  "title": "قصة رمضان: تمرات المشاركة مع كابريتا | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
  },
  {
   "ages": [
@@ -701,7 +824,10 @@ window.BOBO_VIDEOS = [
    "قيم",
    "مشاركة"
   ],
-  "title": "حلقات قيم حسنة للأطفال | آدم ومشمش"
+  "title": "حلقات قيم حسنة للأطفال | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+music"
  },
  {
   "ages": [
@@ -718,7 +844,10 @@ window.BOBO_VIDEOS = [
    "شكرا",
    "أدب"
   ],
-  "title": "أغنية شكراً عفواً للأطفال | آدم ومشمش"
+  "title": "أغنية شكراً عفواً للأطفال | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+music"
  },
  {
   "ages": [
@@ -734,7 +863,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "عائلة"
   ],
-  "title": "أحب عائلتي - مجموعة العائلة | آدم ومشمش"
+  "title": "أحب عائلتي - مجموعة العائلة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+music"
  },
  {
   "ages": [
@@ -751,7 +883,10 @@ window.BOBO_VIDEOS = [
    "ماما",
    "عائلة"
   ],
-  "title": "أغنية ماما والمزيد 60 دقيقة | آدم ومشمش"
+  "title": "أغنية ماما والمزيد 60 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+music"
  },
  {
   "ages": [
@@ -768,7 +903,10 @@ window.BOBO_VIDEOS = [
    "قصة",
    "بحر"
   ],
-  "title": "تحت البحار - قصة محكية للأطفال | آدم ومشمش"
+  "title": "تحت البحار - قصة محكية للأطفال | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
  },
  {
   "ages": [
@@ -785,7 +923,10 @@ window.BOBO_VIDEOS = [
    "حروف",
    "حيوانات"
   ],
-  "title": "أغنية الحروف العربية مع الحيوانات 40 دقيقة | آدم ومشمش"
+  "title": "أغنية الحروف العربية مع الحيوانات 40 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -802,7 +943,10 @@ window.BOBO_VIDEOS = [
    "حروف",
    "أرقام"
   ],
-  "title": "أساسيات اللغة العربية للأطفال 42 دقيقة | آدم ومشمش"
+  "title": "أساسيات اللغة العربية للأطفال 42 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -819,7 +963,10 @@ window.BOBO_VIDEOS = [
    "حروف",
    "أرقام"
   ],
-  "title": "أغاني عربية للأطفال 60 دقيقة | آدم ومشمش"
+  "title": "أغاني عربية للأطفال 60 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -834,7 +981,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "تعليمي"
   ],
-  "title": "أغاني أطفال تعليمية عربية 80 دقيقة | آدم ومشمش"
+  "title": "أغاني أطفال تعليمية عربية 80 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -851,7 +1001,10 @@ window.BOBO_VIDEOS = [
    "ألوان",
    "أشكال"
   ],
-  "title": "تعلم الألوان للأطفال 57 دقيقة | آدم ومشمش"
+  "title": "تعلم الألوان للأطفال 57 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -867,7 +1020,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "أرقام"
   ],
-  "title": "العد من 1 إلى 10 للأطفال | آدم ومشمش"
+  "title": "العد من 1 إلى 10 للأطفال | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -883,7 +1039,10 @@ window.BOBO_VIDEOS = [
    "حروف",
    "نوم"
   ],
-  "title": "أغاني للأطفال من 0 إلى 2 - 20 دقيقة | آدم ومشمش"
+  "title": "أغاني للأطفال من 0 إلى 2 - 20 دقيقة | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -898,7 +1057,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "أصوات"
   ],
-  "title": "أغنية أصوات الأطفال الأولى | آدم ومشمش"
+  "title": "أغنية أصوات الأطفال الأولى | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -914,7 +1076,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "أغاني"
   ],
-  "title": "أفضل أغاني الأطفال العربية 50 دقيقة | آدم ومشمش"
+  "title": "أفضل أغاني الأطفال العربية 50 دقيقة | آدم ومشمش",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
  },
  {
   "ages": [
@@ -930,7 +1095,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "حركة"
   ],
-  "title": "أغنية الحركات وأغاني الرقص | آدم ومشمش"
+  "title": "أغنية الحركات وأغاني الرقص | آدم ومشمش",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:title-dance"
  },
  {
   "ages": [
@@ -946,7 +1114,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "روضة"
   ],
-  "title": "هيا نجلس على الأرض | أغنية وقت الحلقة | آدم ومشمش"
+  "title": "هيا نجلس على الأرض | أغنية وقت الحلقة | آدم ومشمش",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
  },
  {
   "ages": [
@@ -962,7 +1133,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "نوم"
   ],
-  "title": "أغنية روتين ما قبل النوم | آدم ومشمش"
+  "title": "أغنية روتين ما قبل النوم | آدم ومشمش",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:title-sleep"
  },
  {
   "ages": [
@@ -979,7 +1153,10 @@ window.BOBO_VIDEOS = [
    "صيف",
    "سفر"
   ],
-  "title": "أغاني الصيف والسفر للأطفال | آدم ومشمش"
+  "title": "أغاني الصيف والسفر للأطفال | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -995,7 +1172,10 @@ window.BOBO_VIDEOS = [
   "tags": [
    "فصول"
   ],
-  "title": "مجموعة أغاني موسمية | آدم ومشمش"
+  "title": "مجموعة أغاني موسمية | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -1012,7 +1192,10 @@ window.BOBO_VIDEOS = [
    "بحر",
    "نظافة"
   ],
-  "title": "حلقات الموسم الرابع | آدم ومشمش"
+  "title": "حلقات الموسم الرابع | آدم ومشمش",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-arabic+music"
  },
  {
   "ages": [
@@ -1028,7 +1211,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "seerah"
   ],
-  "title": "Profeten Muhammed - Avsnitt 1 | Mini Muslimer"
+  "title": "Profeten Muhammed - Avsnitt 1 | Mini Muslimer",
+  "minutes": 8,
+  "durationSeconds": 483,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
  },
  {
   "ages": [
@@ -1044,7 +1233,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "seerah"
   ],
-  "title": "Profeten Muhammed - Avsnitt 5 (Mötet med munken Bahira)"
+  "title": "Profeten Muhammed - Avsnitt 5 (Mötet med munken Bahira)",
+  "minutes": 9,
+  "durationSeconds": 544,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
  },
  {
   "ages": [
@@ -1060,7 +1255,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "isa"
   ],
-  "title": "Profeten Jesus, frid vare med honom (Del 1)"
+  "title": "Profeten Jesus, frid vare med honom (Del 1)",
+  "minutes": 15,
+  "durationSeconds": 910,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
  },
  {
   "ages": [
@@ -1076,7 +1277,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "ramadan"
   ],
-  "title": "Äntligen Ramadan!! del 2 | Mini Muslimer"
+  "title": "Äntligen Ramadan!! del 2 | Mini Muslimer",
+  "minutes": 16,
+  "durationSeconds": 962,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
  },
  {
   "ages": [
@@ -1092,7 +1299,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "names-of-allah"
   ],
-  "title": "Al-Ghani (Den Rike) | Mini Muslimer"
+  "title": "Al-Ghani (Den Rike) | Mini Muslimer",
+  "minutes": 7,
+  "durationSeconds": 394,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -1108,7 +1321,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "names-of-allah"
   ],
-  "title": "Al-Latif (Den Välvillige)"
+  "title": "Al-Latif (Den Välvillige)",
+  "minutes": 5,
+  "durationSeconds": 274,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -1124,7 +1343,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "names-of-allah"
   ],
-  "title": "Avsnitt 3 Al-Shakur"
+  "title": "Avsnitt 3 Al-Shakur",
+  "minutes": 7,
+  "durationSeconds": 414,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -1140,7 +1365,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "junus"
   ],
-  "title": "Amar i Lejla – Morska avantura | Priča o Junusu a.s"
+  "title": "Amar i Lejla – Morska avantura | Priča o Junusu a.s",
+  "minutes": 9,
+  "durationSeconds": 543,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
  },
  {
   "ages": [
@@ -1156,7 +1387,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "dua"
   ],
-  "title": "Crtani za Djecu o Dovi | Amar i Lejla"
+  "title": "Crtani za Djecu o Dovi | Amar i Lejla",
+  "minutes": 4,
+  "durationSeconds": 214,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
  },
  {
   "ages": [
@@ -1171,7 +1408,13 @@ window.BOBO_VIDEOS = [
   "tags": [
    "bismillah"
   ],
-  "title": "Bismillah prije kolača – Selimova šuma (Ep. 1)"
+  "title": "Bismillah prije kolača – Selimova šuma (Ep. 1)",
+  "minutes": 6,
+  "durationSeconds": 341,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+music"
  },
 {
  "id": "PDgi0UJBy0E",
@@ -1189,8 +1432,11 @@ window.BOBO_VIDEOS = [
   "قصار السور",
   "حفظ وتكرار"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "rJIsyMuk5rU",
  "title": "سورة الفاتحة - تعليم القرآن للأطفال",
@@ -1207,8 +1453,11 @@ window.BOBO_VIDEOS = [
   "قصار السور",
   "تلاوة هادئة"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "7CLccP_tElk",
  "title": "١٠ من قصار السور (١) - أحلى طريقة لتعليم القرآن للأطفال",
@@ -1225,8 +1474,11 @@ window.BOBO_VIDEOS = [
   "قصار السور",
   "حفظ وتكرار"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "pC1RvXbnnXI",
  "title": "سورة الفاتحة للأطفال | Quran for Kids: Learn Surat Al-Fatiha",
@@ -1243,8 +1495,11 @@ window.BOBO_VIDEOS = [
   "قصار السور",
   "حفظ وتكرار"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "aMKnCveaoD0",
  "title": "تعلّم سورة الفاتحة | القرآن للأطفال",
@@ -1260,8 +1515,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "قصار السور"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "y3Hd5srW_ak",
  "title": "تعلم كيفية الوضوء للأطفال - كارتون تعليم الوضوء مع زكريا",
@@ -1277,8 +1535,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "الوضوء"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "edL3W38ODd4",
  "title": "تعلم كيفية الصلاة مع زكريا - تعليم الصلاة للأطفال",
@@ -1294,8 +1555,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "أركان الصلاة"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "7Cpyd0diIL4",
  "title": "الوضوء - أنشودة تعليم الوضوء للأطفال بدون إيقاع",
@@ -1312,8 +1576,11 @@ window.BOBO_VIDEOS = [
   "الوضوء",
   "بدون إيقاع"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
+ },
 {
  "id": "ywkwcUn0kxA",
  "title": "الوضوء (بدون إيقاع) - جاد وإياد مقداد | طيور الجنة",
@@ -1330,8 +1597,11 @@ window.BOBO_VIDEOS = [
   "الوضوء",
   "بدون إيقاع"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
+ },
 {
  "id": "DCFYTpVZCJk",
  "title": "أغنية الوضوء بدون موسيقى | قناة هدهد",
@@ -1348,8 +1618,11 @@ window.BOBO_VIDEOS = [
   "الوضوء",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+no-music"
+ },
 {
  "id": "Fm2RFyK3TEw",
  "title": "تعلم كيفية الصلاة مع رامي | تعليم الصلاة للأطفال",
@@ -1365,8 +1638,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "أركان الصلاة"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "pyJ1nDj9Jg8",
  "title": "أذكار الصباح والمساء للأطفال | Quran Buds",
@@ -1383,8 +1659,11 @@ window.BOBO_VIDEOS = [
   "الصباح والمساء",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "Z9NnZ7LRYH0",
  "title": "أذكار الصباح والمساء للأطفال: الإخلاص والفلق والناس",
@@ -1401,8 +1680,11 @@ window.BOBO_VIDEOS = [
   "الصباح والمساء",
   "المعوذات"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "5sdp84Zab1w",
  "title": "أسماء الله الحسنى | أناشيد إسلامية للأطفال | بدون إيقاع",
@@ -1420,8 +1702,11 @@ window.BOBO_VIDEOS = [
   "أسماء الله الحسنى",
   "بدون إيقاع"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "SPonZeJyDl0",
  "title": "سبحان الله والحمد لله | أغنية الأذكار بدون موسيقى للأطفال",
@@ -1438,8 +1723,11 @@ window.BOBO_VIDEOS = [
   "أدعية يومية",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "jXT6PyyRLcI",
  "title": "دعاء النوم | طيور الجنة",
@@ -1455,8 +1743,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "قبل النوم"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:title-sleep"
+ },
 {
  "id": "a7dMWTz_2p8",
  "title": "أغنية محمد نبينا ﷺ بدون موسيقى | قناة هدهد",
@@ -1473,8 +1764,11 @@ window.BOBO_VIDEOS = [
   "الرحمة",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+no-music"
+ },
 {
  "id": "ECJ_PzG2MAw",
  "title": "هل تعلم؟ | السيرة النبوية - أسئلة وأجوبة عن حياة الرسول ﷺ للأطفال",
@@ -1489,8 +1783,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "الصدق والأمانة"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "67VgFvJ18Hk",
  "title": "السيرة النبوية للأطفال الحلقة 1",
@@ -1506,8 +1803,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "الطفولة"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "nXbHD5HHoTQ",
  "title": "أغنية السيرة النبوية للأطفال بدون موسيقى - المولد والهجرة وفتح مكة",
@@ -1524,8 +1824,11 @@ window.BOBO_VIDEOS = [
   "الطفولة",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+no-music"
+ },
 {
  "id": "RnWCeMYiciU",
  "title": "الحلقة الأولى | قبل الوحي — سيرة النبي من المولد إلى الصادق الأمين",
@@ -1541,8 +1844,11 @@ window.BOBO_VIDEOS = [
   "الطفولة",
   "الصدق والأمانة"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+no-music"
+ },
 {
  "id": "-fvcKFKt1qQ",
  "title": "قصة يونس عليه السلام - قصص الأنبياء للأطفال",
@@ -1558,8 +1864,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "يونس"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "lKpuxb6Xh7E",
  "title": "قصة آدم عليه السلام - قصص الأنبياء للأطفال",
@@ -1575,8 +1884,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "آدم ونوح"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "Fz4Jnh_MfQ0",
  "title": "قصة سيدنا يوسف عليه السلام كاملة للأطفال | يلا نحكي",
@@ -1592,8 +1904,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "يوسف"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "KjoBa8rDooc",
  "title": "قصة النبي نوح للأطفال | الحلقة ٣ | قصص الأنبياء للبراعم",
@@ -1609,8 +1924,11 @@ window.BOBO_VIDEOS = [
  "tags": [
   "آدم ونوح"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "ScqtKErTYIQ",
  "title": "الأنبياء هم الأمناء | أناشيد إسلامية للأطفال | بدون إيقاع",
@@ -1627,8 +1945,11 @@ window.BOBO_VIDEOS = [
   "إبراهيم",
   "بدون إيقاع"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+no-music"
+ },
 {
  "id": "_8JqgMsr0t4",
  "title": "سلسلة ونيس | بر الوالدين | كرتون إسلامي (بدون موسيقى)",
@@ -1645,8 +1966,11 @@ window.BOBO_VIDEOS = [
   "بر الوالدين",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+no-music"
+ },
 {
  "id": "47H0Radk6cY",
  "title": "هل ستختار الصدق أم الكذب؟ سلسلة ونيس (بدون موسيقى)",
@@ -1663,8 +1987,11 @@ window.BOBO_VIDEOS = [
   "الصدق",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+no-music"
+ },
 {
  "id": "X2NciUbsEvQ",
  "title": "سلسلة ونيس | الإحسان | كرتون إسلامي (بدون موسيقى)",
@@ -1681,8 +2008,11 @@ window.BOBO_VIDEOS = [
   "المشاركة",
   "بدون موسيقى"
  ],
- "candidate": true
-},
+ "candidate": true,
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+no-music"
+ },
 {
  "id": "yddbz5M8aw8",
  "title": "Profeten Muhammed - Avsnitt 2 (De första åren hos Halima)",
@@ -1697,8 +2027,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الطفولة"
- ]
-},
+ ],
+  "minutes": 8,
+  "durationSeconds": 482,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "iye-8bbsOj8",
  "title": "Profeten Muhammed - Avsnitt 3 (Hem till mamma Aaminah)",
@@ -1713,8 +2049,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الطفولة"
- ]
-},
+ ],
+  "minutes": 7,
+  "durationSeconds": 428,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "KalYf1F_XxE",
  "title": "Profeten Muhammed - Avsnitt 4 (En oförglömlig resa)",
@@ -1729,8 +2071,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الطفولة"
- ]
-},
+ ],
+  "minutes": 7,
+  "durationSeconds": 436,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "_4mn_B1RJKA",
  "title": "Profeten Muhammed - Avsnitt 7 (Uppenbarelsen)",
@@ -1745,8 +2093,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الصدق والأمانة"
- ]
-},
+ ],
+  "minutes": 8,
+  "durationSeconds": 505,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "UxbGzNgKUTQ",
  "title": "Profeten Muhammed - Avsnitt 10 (Den rättvise kungen)",
@@ -1761,8 +2115,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أصحاب النبي ﷺ"
- ]
-},
+ ],
+  "minutes": 16,
+  "durationSeconds": 932,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "A-9uvoyDR7g",
  "title": "Profeten Muhammed - Avsnitt 13",
@@ -1777,8 +2137,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الرحمة"
- ]
-},
+ ],
+  "minutes": 19,
+  "durationSeconds": 1113,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "Gt9xREhb5ec",
  "title": "Äntligen Ramadan!! del 1 | Mini Muslimer",
@@ -1793,8 +2159,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "رمضان"
- ]
-},
+ ],
+  "minutes": 8,
+  "durationSeconds": 450,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
+ },
 {
  "id": "0Ei083oVXjc",
  "title": "Profeten Jesus, frid vare med honom (del 2)",
@@ -1809,8 +2181,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "عيسى"
- ]
-},
+ ],
+  "minutes": 15,
+  "durationSeconds": 903,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "ADXqDW03HjM",
  "title": "Avsnitt 2 Al-Salam (Fredens källa)",
@@ -1825,8 +2203,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أسماء الله الحسنى"
- ]
-},
+ ],
+  "minutes": 6,
+  "durationSeconds": 381,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "zqwubpuDoUU",
  "title": "Avsnitt 5 Al-Sami (Den som hör allt)",
@@ -1841,8 +2225,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أسماء الله الحسنى"
- ]
-},
+ ],
+  "minutes": 5,
+  "durationSeconds": 310,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "n429G6VHSTU",
  "title": "Al-Hadi (Den som ger vägledning)",
@@ -1857,8 +2247,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أسماء الله الحسنى"
- ]
-},
+ ],
+  "minutes": 6,
+  "durationSeconds": 374,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "D1tnvoemAVQ",
  "title": "Al-Wadud (Den mest kärleksfulle)",
@@ -1873,8 +2269,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أسماء الله الحسنى"
- ]
-},
+ ],
+  "minutes": 9,
+  "durationSeconds": 554,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "RLCnSB26VfQ",
  "title": "Al-Khaliq (Skaparen)",
@@ -1889,8 +2291,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أسماء الله الحسنى"
- ]
-},
+ ],
+  "minutes": 9,
+  "durationSeconds": 534,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "42UapkDuw2Y",
  "title": "Zec i kornjača | Pouke našeg Poslanika ﷺ | Amar i Lejla",
@@ -1905,8 +2313,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الصدق"
- ]
-},
+ ],
+  "minutes": 9,
+  "durationSeconds": 560,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-akhlaq+music"
+ },
 {
  "id": "EfsBQd9pzpQ",
  "title": "Operacija Mrvica | Amar i Lejla – Sulejman a.s.",
@@ -1921,8 +2335,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "يونس"
- ]
-},
+ ],
+  "minutes": 10,
+  "durationSeconds": 591,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "SdfnBQODC3g",
  "title": "Tajna čarobnog kompasa | Bajramski crtani | Amar i Lejla",
@@ -1937,8 +2357,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "العيد"
- ]
-},
+ ],
+  "minutes": 18,
+  "durationSeconds": 1056,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
+ },
 {
  "id": "L4mv5EU0_Gs",
  "title": "Šta ako ogladnim? Ramazanska pustolovina Ep. 1",
@@ -1953,8 +2379,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "رمضان"
- ]
-},
+ ],
+  "minutes": 10,
+  "durationSeconds": 589,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
+ },
 {
  "id": "FWIPtmDrIm0",
  "title": "Prvi dan posta! Ramazanska pustolovina Ep. 2",
@@ -1969,8 +2401,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "رمضان"
- ]
-},
+ ],
+  "minutes": 10,
+  "durationSeconds": 599,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-ramadan+music"
+ },
 {
  "id": "wBOMeUwVkyc",
  "title": "Od siročeta do milosti svijetu | Muhammed s.a.v.s.",
@@ -1985,8 +2423,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الرحمة"
- ]
-},
+ ],
+  "minutes": 9,
+  "durationSeconds": 520,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "gL7et2ZVbPA",
  "title": "El-Fatiha s hafizom Aminom | Kratke sure za djecu",
@@ -2001,8 +2445,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "قصار السور"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 144,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "ixOJgRgjDYQ",
  "title": "Učimo suru En-Nas s hafizom Aminom | Kratke sure za djecu",
@@ -2017,8 +2467,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "قصار السور"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 159,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "2nthgk_JcqA",
  "title": "Sura El-Kevser s hafizom Aminom | Kratke sure za djecu",
@@ -2033,8 +2489,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "قصار السور"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 105,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "_-iGJiupbqk",
  "title": "Kako se abdestimo | Dr. Haytham Sarhan",
@@ -2049,8 +2511,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الوضوء"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 110,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "rvBtcl_KMVI",
  "title": "Kako klanjamo | Dr. Haytham Sarhan",
@@ -2065,8 +2533,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أركان الصلاة"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 157,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "zcMYlHeILuY",
  "title": "Bajram dođje - Ilahija (bez muzike)",
@@ -2081,8 +2555,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "أناشيد إيمانية",
   "العيد"
- ]
-}
+ ],
+  "minutes": 5,
+  "durationSeconds": 319,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ }
 ,
 {
  "id": "Fqlh4L9nvVc",
@@ -2099,8 +2579,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "أناشيد إيمانية",
   "الحج"
- ]
-},
+ ],
+  "minutes": 13,
+  "durationSeconds": 799,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "mg--BNYhKr4",
  "title": "أغنية مين بعرف الخباز - المهن بدون موسيقى | هدهد",
@@ -2115,8 +2601,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 129,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "MKDY1d10XhA",
  "title": "أغنية خروفي بدون موسيقى | هدهد",
@@ -2131,8 +2623,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 103,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "7aw-OdkeiSA",
  "title": "أغنية يا عصفوري وين بيتك؟ بدون موسيقى | هدهد",
@@ -2147,8 +2645,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 144,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "gQaYrRVKWn0",
  "title": "سنود مصحصح (بدون إيقاع) - سند مقداد | طيور الجنة",
@@ -2163,8 +2667,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 209,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "3mBcIPhMeB4",
  "title": "أنشودة أسامة بن زيد (بدون إيقاع) - جنى مقداد",
@@ -2179,8 +2689,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 120,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "PsniXfDqh-Y",
  "title": "يا هلا بالضيف (بدون إيقاع) - جنى ومراد",
@@ -2195,8 +2711,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 180,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "03Yd02UzVZ8",
  "title": "الأمورة جنى (بدون إيقاع) - المقاديد",
@@ -2211,8 +2733,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 188,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "BjcTvKcP21w",
  "title": "هيلا يا أرنوبة (بدون إيقاع) - طيور بيبي",
@@ -2227,8 +2755,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 147,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "YX4hRDcoE3E",
  "title": "حدوتة نبي | سيدنا موسى عليه السلام والخروج من مصر",
@@ -2243,8 +2777,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "موسى"
- ]
-},
+ ],
+  "minutes": 9,
+  "durationSeconds": 556,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "w2ZWyam3Mks",
  "title": "حدوتة نبي | سيدنا يوشع عليه السلام",
@@ -2259,8 +2799,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "موسى"
- ]
-},
+ ],
+  "minutes": 10,
+  "durationSeconds": 605,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "smw_tc-UGco",
  "title": "حفظ ١٠ من قصار السور (٢) - أحلى طريقة لحفظ القرآن للأطفال",
@@ -2276,8 +2822,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "قصار السور",
   "حفظ وتكرار"
- ]
-},
+ ],
+  "minutes": 75,
+  "durationSeconds": 4491,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "nwN4aAYhVng",
  "title": "Dova koju je Poslanik ﷺ učio za zaštitu djece",
@@ -2292,8 +2844,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أدعية يومية"
- ]
-},
+ ],
+  "minutes": 1,
+  "durationSeconds": 43,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-adhkar"
+ },
 {
  "id": "jjrkFX_Hyf0",
  "title": "Sura el-bejjine s hafizom Aminom | Kratke sure za djecu",
@@ -2308,8 +2866,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "قصار السور"
- ]
-},
+ ],
+  "minutes": 5,
+  "durationSeconds": 289,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "U81WMUEpe18",
  "title": "Život poslanika Muhammeda ﷺ | Kompletna priča",
@@ -2323,8 +2887,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الرحمة"
- ]
-},
+ ],
+  "minutes": 9,
+  "durationSeconds": 520,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "ulYB1tOcFog",
  "title": "Trojica u pećini - govor Muhammeda a.s.",
@@ -2338,8 +2908,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أصحاب النبي ﷺ"
- ]
-},
+ ],
+  "minutes": 34,
+  "durationSeconds": 2040,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ },
 {
  "id": "SrAK1ySPEt0",
  "title": "Vatra koja nije pekla – priča o Ibrahimu a.s.",
@@ -2353,8 +2929,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "إبراهيم"
- ]
-},
+ ],
+  "minutes": 15,
+  "durationSeconds": 871,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "fgBw24q5_Ew",
  "title": "Sulejman a.s. i hudhud | Priče iz Kur'ana",
@@ -2368,8 +2950,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "يونس"
- ]
-},
+ ],
+  "minutes": 15,
+  "durationSeconds": 901,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "2o0chpD9CAs",
  "title": "Ejubovo strpljenje – Dedo Priča",
@@ -2383,8 +2971,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "يونس"
- ]
-},
+ ],
+  "minutes": 15,
+  "durationSeconds": 886,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "GeMwAn_D1fU",
  "title": "Mekka i Medina - Ilahija bez muzike",
@@ -2398,8 +2992,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 126,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "vRS8W2yWW8E",
  "title": "Kad bi došao Resule | Ilahija bez muzike",
@@ -2413,8 +3013,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 4,
+  "durationSeconds": 227,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+no-music"
+ },
 {
  "id": "jU1UDrzi9GM",
  "title": "Zajedno učimo ilahije | Domovina i Merhaba",
@@ -2429,8 +3035,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 1,
+  "durationSeconds": 75,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
+ },
 {
  "id": "L-I7wYa_BBo",
  "title": "Koranen för memorering - Surah Al-Fatiha",
@@ -2446,8 +3058,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "قصار السور",
   "حفظ وتكرار"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 111,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "eph35Wzucyo",
  "title": "Koranen för memorering - Surah Al-Ikhlas",
@@ -2463,8 +3081,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "قصار السور",
   "حفظ وتكرار"
- ]
-},
+ ],
+  "minutes": 1,
+  "durationSeconds": 50,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "-rvf-OK740I",
  "title": "Koranen för memorering - Surah An-Nas",
@@ -2480,8 +3104,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "قصار السور",
   "حفظ وتكرار"
- ]
-},
+ ],
+  "minutes": 2,
+  "durationSeconds": 94,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "Q0wDhthM0P0",
  "title": "Al-Fātiḥa | Tafsir för barn – Lektion 1",
@@ -2497,8 +3127,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "معاني مبسطة",
   "قصار السور"
- ]
-},
+ ],
+  "minutes": 7,
+  "durationSeconds": 441,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "calm",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-quran"
+ },
 {
  "id": "wDV-oQCzojw",
  "title": "99 Allahs namn på svenska | Barn-nasheed",
@@ -2515,8 +3151,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "أسماء الله",
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 4,
+  "durationSeconds": 268,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
+ },
 {
  "id": "9sas55hCCns",
  "title": "Bismillah sång för barn",
@@ -2531,8 +3173,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 151,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
+ },
 {
  "id": "pjubtp-bb9A",
  "title": "Namnet Allah - Nasheed | Svensk översättning",
@@ -2546,8 +3194,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أناشيد إيمانية"
- ]
-},
+ ],
+  "minutes": 4,
+  "durationSeconds": 222,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "fast",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-nasheed+music"
+ },
 {
  "id": "pevCCiRXbmo",
  "title": "Hur vi gör wudu och ber i islam på svenska",
@@ -2563,8 +3217,14 @@ window.BOBO_VIDEOS = [
  "tags": [
   "الوضوء",
   "أركان الصلاة"
- ]
-},
+ ],
+  "minutes": 7,
+  "durationSeconds": 418,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "a_GgTTwO4SY",
  "title": "Lär dig wudu steg för steg | För barn | Nur Unga",
@@ -2579,8 +3239,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الوضوء"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 153,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "Ek0nzFG4BMk",
  "title": "Lär dig utföra bönen – enkel guide",
@@ -2595,8 +3261,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "أركان الصلاة"
- ]
-},
+ ],
+  "minutes": 5,
+  "durationSeconds": 295,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-prayer+music"
+ },
 {
  "id": "53_4UXuzx1w",
  "title": "Profeten Nuh, Arken",
@@ -2611,8 +3283,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "آدم ونوح"
- ]
-},
+ ],
+  "minutes": 4,
+  "durationSeconds": 220,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "FXFGZ4ucPYw",
  "title": "Profeten Adam (frid vare över honom)",
@@ -2627,8 +3305,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "آدم ونوح"
- ]
-},
+ ],
+  "minutes": 3,
+  "durationSeconds": 190,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-stories+music"
+ },
 {
  "id": "3Rtwq4qsIso",
  "title": "Elefantens år och Profetens ﷺ födelse | Seerah för barn",
@@ -2643,8 +3327,14 @@ window.BOBO_VIDEOS = [
  "candidate": true,
  "tags": [
   "الطفولة"
- ]
-}
+ ],
+  "minutes": 8,
+  "durationSeconds": 486,
+  "minutesSource": "youtube-watch-metadata-2026-12-23",
+  "pace": "medium",
+  "paceEstimated": true,
+  "paceSource": "estimated:category-seerah+music"
+ }
 
 ];
 
