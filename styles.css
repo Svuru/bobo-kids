@@ -117,3 +117,64 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .ytHolder{aspect-ratio:16/9;background:#123;border-radius:16px;display:grid;place-items:center}
 .ytHolder iframe{width:100%;height:100%;border:0;border-radius:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* سحب وإفلات + اضغط-ثم-اضغط (تركيب الصور / ترتيب الخطوات والوضوء / ترتيب الحروف) */
+.draggable{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.draggable:active{cursor:grabbing}
+.dragging{opacity:.45;transform:scale(.95)}
+.pickedUp{outline:4px solid #f2b705;outline-offset:2px;transform:translateY(-4px);background:#fff3d6!important}
+.dropZone{transition:background .15s,outline-color .15s}
+.dropHot{outline:4px dashed #2e9e6b;outline-offset:-4px;background:#e6f7ee!important}
+.trayLabel{font-size:19px;font-weight:800;margin:18px 0 10px}
+.orderSlots{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.orderSlot{width:100%;display:flex;align-items:center;gap:14px;text-align:start;border:3px dashed #b9c9dd;
+  border-radius:20px;background:#fff;padding:14px 18px;font-size:20px;color:#243044;cursor:pointer;min-height:68px}
+.orderSlot strong{flex:1;line-height:1.5}
+.orderSlot small{color:#5b6b82;font-size:14px;font-weight:700}
+.orderSlot.filled{border-style:solid;border-color:#2e9e6b;background:#e6f7ee}
+.orderSlot.wrong{border-color:#e05252;background:#ffecec}
+.slotNum{flex:none;width:40px;height:40px;border-radius:50%;background:#243044;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.orderSlot.filled .slotNum{background:#2e9e6b}
+.orderSlot.wrong .slotNum{background:#e05252}
+.orderTray .collection{min-height:96px}
+.puzzleGrid{display:grid;gap:12px;margin:16px 0}
+.puzzleTile{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.puzzleTile.on{background:#fff3d6}
+.targetPreview{text-align:center;font-size:30px;letter-spacing:4px}
+.wordSlots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.wordSlot{width:76px;height:88px;border:3px dashed #b9c9dd;border-radius:20px;background:#fff;
+  font-size:44px;font-weight:800;color:#243044;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wordSlot.filled{border-style:solid;border-color:#2e9e6b;background:#e6f7ee}
+.wordSlot.wrong{border-color:#e05252;background:#ffecec}
+.wordSlot .ghost{opacity:.22}
+.letterTray{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px;
+  border-radius:24px;padding:14px}
+.letterTile{width:76px;height:88px;border:0;border-radius:20px;background:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:44px;font-weight:800;color:#243044;cursor:pointer;
+  transition:transform .15s,opacity .15s}
+.letterTile.used{opacity:.22;box-shadow:none;cursor:default}
+@media(max-width:560px){.wordSlot,.letterTile{width:60px;height:72px;font-size:36px}
+  .orderSlot{font-size:18px;padding:12px 14px}.targetPreview{font-size:25px}}
+
+/* V10+: تقارير أسبوعية + قائمة مراجعة + اتجاه LTR للغات sv/en/bs */
+.reviewControls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.reviewControls label{font-size:16px;font-weight:700}
+.reviewControls select,.reviewControls input{width:100%;padding:12px;font-size:17px;border-radius:14px;border:2px solid #ccd6e4;margin-top:6px;background:#fff;color:#243044}
+.reviewSearch{grid-column:1/-1}
+.reviewBulk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.reviewBulkItem{display:inline-flex;align-items:center;gap:8px;background:#eef4fb;border-radius:999px;padding:6px 8px 6px 14px;font-size:16px;font-weight:700}
+[dir="ltr"] .reviewBulkItem{padding:6px 14px 6px 8px}
+.reviewItem{justify-content:space-between;gap:10px;border-bottom:1px solid #eef2f8}
+.reviewBtns{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+.weeklyBars{display:flex;align-items:flex-end;gap:10px;height:92px;padding:10px 4px 0}
+.weeklyBar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.weeklyBar span{display:block;width:70%;max-width:44px;background:linear-gradient(180deg,#2e9e6b,#185a9d);border-radius:10px 10px 4px 4px}
+.weeklyBar small{color:#5b6b82;font-weight:800;font-size:14px}
+.dash.weekly td,.dash.weekly th{text-align:center}
+.dash.weekly td:first-child,.dash.weekly th:first-child{text-align:start}
+.weeklyTotal td{font-weight:900;background:#fff3d6}
+[dir="ltr"] body{text-align:left}
+[dir="ltr"] .sheet,[dir="ltr"] .hero,[dir="ltr"] .panel{text-align:left}
+.sheet select{width:100%;padding:14px;font-size:20px;border-radius:14px;border:2px solid #ccd6e4;margin:10px 0;background:#fff}
+@media(max-width:560px){.reviewControls{grid-template-columns:1fr 1fr}.reviewItem{flex-direction:column;align-items:flex-start}}
