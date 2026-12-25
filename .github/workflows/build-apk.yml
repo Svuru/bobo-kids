@@ -20,3 +20,11 @@ jobs:
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: {name: bobo-debug-apk, path: android/app/build/outputs/apk/debug/app-debug.apk}
+
+      - name: Create GitHub Release v10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v10 android/app/build/outputs/apk/debug/app-debug.apk --title "v10" --notes "APK release v10" || gh release upload v10 android/app/build/outputs/apk/debug/app-debug.apk --clobber
+
+permissions:
+  contents: write
