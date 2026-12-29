@@ -107,6 +107,11 @@ const ageGoals=a=>a?((AGE_I18N[a.id]&&AGE_I18N[a.id][uiLang()]&&AGE_I18N[a.id][u
 const COL_I18N={morning:{sv:['Min morgon med BOBO','Kort dhikr och recitation för dagens början'],en:['My morning with BOBO','Short adhkar and recitation to start the day'],bs:['Moje jutro s BOBO-om','Kratak zikr i učenje za početak dana']},bedtime:{sv:['Före sömnen','Lugn recitation, dhikr och lugn nasheed'],en:['Before sleep','Calm recitation, adhkar and a gentle nasheed'],bs:['Prije spavanja','Mirno učenje, zikr i nježna ilahija']},'first-surahs':{sv:['Första surorna jag memorerar','Korta suror med lugn upprepning'],en:['First surahs I memorise','Short surahs with calm repetition'],bs:['Prve sure koje učim napamet','Kratke sure uz mirno ponavljanje']},prophets:{sv:['Profeternas berättelser','En ny del varje gång'],en:['Stories of the Prophets','A new episode each time'],bs:['Priče o poslanicima','Nova epizoda svaki put']},'prayer-steps':{sv:['Jag lär mig bönen','Tvagning och bön steg för steg'],en:['I learn prayer','Wudu and prayer step by step'],bs:['Učim namaz','Abdest i namaz korak po korak']},manners:{sv:['Mina fina vanor','Ärlighet, respekt, renlighet och att dela'],en:['My beautiful manners','Honesty, kindness, cleanliness and sharing'],bs:['Moje lijepo ponašanje','Iskrenost, dobrota, čistoća i dijeljenje']},little:{sv:['De små först','Kort och lugnt för våra yngsta vänner'],en:['Little ones first','Short and calm for our youngest friends'],bs:['Najmlađi prvo','Kratko i mirno za naše najmlađe prijatelje']},'ramadan-pack':{sv:['Ramadan med BOBO','Ramadan, eid och hajj för barn'],en:['Ramadan with BOBO','Ramadan, Eid and Hajj for children'],bs:['Ramazan s BOBO-om','Ramazan, Bajram i hadž za djecu']}};
 const colName=c=>c?((COL_I18N[c.id]&&COL_I18N[c.id][uiLang()]&&COL_I18N[c.id][uiLang()][0])||c.name):'';
 const colDesc=c=>c?((COL_I18N[c.id]&&COL_I18N[c.id][uiLang()]&&COL_I18N[c.id][uiLang()][1])||c.desc||''):'';
+
+Object.assign(I18N.ar,{orderDone:'🏆 أحسنت! رتّبت كل الخطوات صح',puzzleDone:'🏆 كملت الصورة! أحسنت',puzzleArrange:'رتّب القطع زي الصورة الهدف',wordGhost:' الحرف الباهت يساعدك.',wordDone:'🏆 كوّنت كلمة «{w}» أحسنت!',wordBuilt:'الكلمة: {w}',mazeHint:'ساعد بوبو 🦉 يوصل للمسجد 🕌: اضغط مربعاً مجاوراً',mazeDone:'🏆 وصلت المسجد!',mazeBlocked:'الطريق ده مقفول 🌴',vmemTest:'أنا حفظت، اختبرني',vmemOrder:'اضغط بنفس الترتيب: {x}',vmemStrong:'🏆 ذاكرة قوية!',vmemRetry:'حاول مرة أخرى',newBtn:'🔁 جديد',slotLabel:'المكان {n}',emptyWord:'فارغ',returnSwap:'اضغط للإرجاع أو اسحب للتبديل',pieceLabel:'قطعة {x}',letterPlace:'مكان الحرف {n}',letterLabel:'حرف {x}',orderWrong:'مش هنا 🤔 فكّر: إيه الخطوة رقم {n}؟',orderPicked:'اخترت «{x}» — اضغط مكانها الصحيح 👆',orderReturned:'رجّعت الخطوة، حطها في مكانها',orderSwap:'في خطوات مش في مكانها، بدّلها 🔄',orderContinue:'حطيتها، كمّل الباقي',wordWrong:'مش هنا 🤔 دور على حرف «{x}»',wordPicked:'اخترت حرف «{x}» — اضغط مكانه 👆',wordReturned:'رجّعت الحرف، حطه في مكانه الصح',wordSwap:'قربت! في حروف مش في مكانها، بدّلها 🔄',wordContinue:'حطيت الحرف، كمّل الكلمة',scoreLine:'نتيجتك {n}'});
+Object.assign(I18N.sv,{orderDone:'🏆 Bra! Du ordnade alla steg rätt',puzzleDone:'🏆 Bilden är klar! Bra!',puzzleArrange:'Ordna bitarna som målbilden',wordGhost:' Den bleka bokstaven hjälper dig.',wordDone:'🏆 Du bildade ordet «{w}»!',wordBuilt:'Ordet: {w}',mazeHint:'Hjälp BOBO 🦉 till moskén 🕌: tryck på en ruta bredvid',mazeDone:'🏆 Du kom till moskén!',mazeBlocked:'Den vägen är stängd 🌴',vmemTest:'Jag minns, testa mig',vmemOrder:'Tryck i samma ordning: {x}',vmemStrong:'🏆 Starkt minne!',vmemRetry:'Försök igen',newBtn:'🔁 Ny',slotLabel:'Plats {n}',emptyWord:'tom',returnSwap:'Tryck för att ta tillbaka eller dra för att byta',pieceLabel:'bit {x}',letterPlace:'Bokstavsplats {n}',letterLabel:'bokstav {x}',orderWrong:'Inte här 🤔 Tänk: vilket är steg {n}?',orderPicked:'Du valde «{x}» — tryck på rätt plats 👆',orderReturned:'Steget togs tillbaka, sätt det på rätt plats',orderSwap:'Några steg är på fel plats, byt dem 🔄',orderContinue:'Placad, fortsätt med resten',wordWrong:'Inte här 🤔 Leta efter bokstaven «{x}»',wordPicked:'Du valde bokstaven «{x}» — tryck på dess plats 👆',wordReturned:'Bokstaven togs tillbaka, sätt den rätt',wordSwap:'Nära! Några bokstäver är fel, byt dem 🔄',wordContinue:'Bokstaven är placerad, fortsätt ordet',scoreLine:'Din poäng {n}'});
+Object.assign(I18N.en,{orderDone:'🏆 Well done! You ordered all the steps correctly',puzzleDone:'🏆 Picture complete! Well done',puzzleArrange:'Arrange the pieces like the target picture',wordGhost:' The pale letter helps you.',wordDone:'🏆 You made the word “{w}”!',wordBuilt:'Word: {w}',mazeHint:'Help BOBO 🦉 reach the mosque 🕌: tap a neighbouring square',mazeDone:'🏆 You reached the mosque!',mazeBlocked:'That path is blocked 🌴',vmemTest:'I remember, test me',vmemOrder:'Tap in the same order: {x}',vmemStrong:'🏆 Strong memory!',vmemRetry:'Try again',newBtn:'🔁 New',slotLabel:'Place {n}',emptyWord:'empty',returnSwap:'Tap to return or drag to swap',pieceLabel:'piece {x}',letterPlace:'Letter place {n}',letterLabel:'letter {x}',orderWrong:'Not here 🤔 Think: what is step {n}?',orderPicked:'You chose “{x}” — tap its correct place 👆',orderReturned:'Step returned, put it in its place',orderSwap:'Some steps are in the wrong place, swap them 🔄',orderContinue:'Placed, keep going',wordWrong:'Not here 🤔 Look for the letter “{x}”',wordPicked:'You chose the letter “{x}” — tap its place 👆',wordReturned:'Letter returned, put it in the right place',wordSwap:'Close! Some letters are misplaced, swap them 🔄',wordContinue:'Letter placed, finish the word',scoreLine:'Your score {n}'});
+Object.assign(I18N.bs,{orderDone:'🏆 Bravo! Poredao/la si sve korake tačno',puzzleDone:'🏆 Slika je gotova! Bravo',puzzleArrange:'Posloži dijelove kao ciljnu sliku',wordGhost:' Blijedo slovo ti pomaže.',wordDone:'🏆 Napravio/la si riječ «{w}»!',wordBuilt:'Riječ: {w}',mazeHint:'Pomozi BOBO-u 🦉 da stigne do džamije 🕌: pritisni susjedno polje',mazeDone:'🏆 Stigao/la si do džamije!',mazeBlocked:'Taj put je zatvoren 🌴',vmemTest:'Zapamtio/la sam, testiraj me',vmemOrder:'Pritisni istim redoslijedom: {x}',vmemStrong:'🏆 Jako pamćenje!',vmemRetry:'Pokušaj ponovo',newBtn:'🔁 Novo',slotLabel:'Mjesto {n}',emptyWord:'prazno',returnSwap:'Pritisni za vraćanje ili povuci za zamjenu',pieceLabel:'dio {x}',letterPlace:'Mjesto slova {n}',letterLabel:'slovo {x}',orderWrong:'Nije ovdje 🤔 Razmisli: koji je korak {n}?',orderPicked:'Izabrao/la si «{x}» — pritisni pravo mjesto 👆',orderReturned:'Korak je vraćen, stavi ga na mjesto',orderSwap:'Neki koraci su na pogrešnom mjestu, zamijeni ih 🔄',orderContinue:'Stavljeno, nastavi',wordWrong:'Nije ovdje 🤔 Traži slovo «{x}»',wordPicked:'Izabrao/la si slovo «{x}» — pritisni njegovo mjesto 👆',wordReturned:'Slovo je vraćeno, stavi ga na pravo mjesto',wordSwap:'Blizu! Neka slova su pogrešna, zamijeni ih 🔄',wordContinue:'Slovo je stavljeno, dovrši riječ',scoreLine:'Tvoj rezultat {n}'});
 const GAME_I18N={memory:{ar:['لعبة الذاكرة','طابق الصور'],sv:['Minnesspel','Para bilder'],en:['Memory game','Match the pictures'],bs:['Igra memorije','Spari slike']},letters:{ar:['الحروف والكلمات','حرف وكلمة'],sv:['Bokstäver och ord','Bokstav och ord'],en:['Letters and words','Letter and word'],bs:['Slova i riječi','Slovo i riječ']},count:{ar:['العدّ والأرقام','عدّ واختر'],sv:['Räkning och siffror','Räkna och välj'],en:['Counting and numbers','Count and choose'],bs:['Brojanje i brojevi','Prebroj i izaberi']},shapes:{ar:['الأشكال والألوان','ميّز الشكل'],sv:['Former och färger','Känn igen formen'],en:['Shapes and colours','Spot the shape'],bs:['Oblici i boje','Prepoznaj oblik']},listen:{ar:['اسمع وافهم','استماع ولغة'],sv:['Lyssna och förstå','Lyssning och språk'],en:['Listen and understand','Listening and language'],bs:['Slušaj i razumij','Slušanje i jezik']},story:{ar:['أسئلة قصص الأنبياء','فهم القصة'],sv:['Frågor om profetberättelser','Förstå berättelsen'],en:['Prophet story questions','Understand the story'],bs:['Pitanja o pričama poslanika','Razumij priču']},quran:{ar:['احفظ مع بوبو','حفظ قصار السور'],sv:['Memorera med BOBO','Korta suror'],en:['Memorise with BOBO','Short surahs'],bs:['Uči napamet s BOBO-om','Kratke sure']},puzzle:{ar:['تركيب الصور','رتّب القطع'],sv:['Bildpussel','Ordna bitarna'],en:['Picture puzzle','Arrange the pieces'],bs:['Slagalica','Posloži dijelove']},sound:{ar:['مطابقة الأصوات','صوت وصورة'],sv:['Para ljud','Ljud och bild'],en:['Match the sounds','Sound and picture'],bs:['Spari zvukove','Zvuk i slika']},word:{ar:['ترتيب الحروف','كوّن كلمة'],sv:['Ordna bokstäver','Bild ett ord'],en:['Arrange letters','Make a word'],bs:['Posloži slova','Napravi riječ']},harakat:{ar:['الحروف بالحركات','فتحة وضمة وكسرة'],sv:['Bokstäver med harakat','Fatha, damma, kasra'],en:['Letters with harakat','Fatha, damma, kasra'],bs:['Slova s harakatima','Fetha, damma, kesra']},math:{ar:['جمع وطرح','أرقام ممتعة'],sv:['Addition och subtraktion','Roliga siffror'],en:['Add and subtract','Fun numbers'],bs:['Sabiranje i oduzimanje','Zabavni brojevi']},pattern:{ar:['الأنماط','ما التالي؟'],sv:['Mönster','Vad kommer sedan?'],en:['Patterns','What comes next?'],bs:['Obrasci','Šta je sljedeće?']},diff:{ar:['اكتشف الاختلاف','ملاحظة بصرية'],sv:['Hitta skillnaden','Visuell uppmärksamhet'],en:['Spot the difference','Visual attention'],bs:['Pronađi razliku','Vizuelna pažnja']},order:{ar:['ترتيب أحداث القصة','تسلسل منطقي'],sv:['Ordna berättelsen','Logisk ordning'],en:['Order the story','Logical sequence'],bs:['Poredaj priču','Logičan redoslijed']},maze:{ar:['المتاهة','تفكير منطقي'],sv:['Labyrint','Logiskt tänkande'],en:['Maze','Logical thinking'],bs:['Lavirint','Logičko razmišljanje']},vmemory:{ar:['الذاكرة البصرية','تذكّر الصور'],sv:['Visuellt minne','Kom ihåg bilderna'],en:['Visual memory','Remember the pictures'],bs:['Vizuelna memorija','Zapamti slike']},wudu:{ar:['ترتيب الوضوء','خطوات الوضوء'],sv:['Tvagningens ordning','Tvagningens steg'],en:['Wudu order','Steps of wudu'],bs:['Redoslijed abdesta','Koraci abdesta']},prayer:{ar:['تعلّم الصلاة','خطوات تدريجية'],sv:['Lär dig bönen','Steg för steg'],en:['Learn prayer','Step by step'],bs:['Uči namaz','Korak po korak']},prophets:{ar:['مسابقة الأنبياء','أسماء وقصص'],sv:['Profetquiz','Namn och berättelser'],en:['Prophets quiz','Names and stories'],bs:['Kviz o poslanicima','Imena i priče']},manners:{ar:['الأخلاق اليومية','مواقف وآداب'],sv:['Vardagsmoral','Situationer och vanor'],en:['Daily manners','Situations and etiquette'],bs:['Svakodnevno ponašanje','Situacije i bonton']},langs:{ar:['كلمات اللغات الأربع','عربي سويدي إنجليزي بوسني'],sv:['Ord på fyra språk','Arabiska, svenska, engelska, bosniska'],en:['Words in four languages','Arabic, Swedish, English, Bosnian'],bs:['Riječi na četiri jezika','Arapski, švedski, engleski, bosanski']}};
 const GAME_HINT={ar:'اتبع التعليمات على الشاشة، واضغط الإجابة الصحيحة بهدوء.',sv:'Följ instruktionerna på skärmen och tryck lugnt på rätt svar.',en:'Follow the instructions on screen and calmly tap the correct answer.',bs:'Prati upute na ekranu i mirno dodirni tačan odgovor.'};
 window.gameHint=()=>GAME_HINT[uiLang()]||GAME_HINT.ar;
@@ -273,7 +278,7 @@ function home(){const list=LANGS.filter(l=>settings.langs.includes(l.id));
   <section class="panel"><h2>${t('memorizeTitle')}</h2>
     <p class="note">${t('memorizeDesc')}</p>
     <div class="collections">${(window.BOBO_MEMORIZE||[]).map(m=>{const c=memCount(m.id);
-      return `<div class="collection"><span class="big">${m.emoji}</span><strong>${esc(m.title)}</strong>
+      return `<div class="collection"><span class="big">${m.emoji}</span><strong>${esc(memTitle(m))}</strong>
       <small>${t('timesOf',{c,t:m.target})} ${c>=m.target?t('wellDone'):''}</small>
       <button class="chip" onclick="memRepeat('${m.id}')">${t('repeatedOnce')}</button></div>`}).join('')}</div></section>
   <p class="note">${t('safetyNote')}</p>`}
@@ -422,7 +427,7 @@ function gamesView(){if(!settings.gamesEnabled){app.innerHTML=`<section class="h
  if(game==='listen')return quizGame(head,'listen',lvl);
  if(game==='story')return quizGame(head,'story',lvl);
  if(['puzzle','sound','word','harakat','math','pattern','diff','order','maze','vmemory','wudu','prayer','prophets','manners','langs'].includes(game))return extraGame(head,game,lvl);
- if(game==='quran'){app.innerHTML=head+`<div class="collections">${(window.BOBO_MEMORIZE||[]).map(m=>{const c=memCount(m.id);return `<div class="collection"><span class="big">${m.emoji}</span><strong>${esc(m.title)}</strong><small>${t('timesOf',{c,t:m.target})} ${c>=m.target?'🏆':''}</small><button class="chip" onclick="memRepeat('${m.id}')">${t('repeated')}</button></div>`}).join('')}</div>`;return}}
+ if(game==='quran'){app.innerHTML=head+`<div class="collections">${(window.BOBO_MEMORIZE||[]).map(m=>{const c=memCount(m.id);return `<div class="collection"><span class="big">${m.emoji}</span><strong>${esc(memTitle(m))}</strong><small>${t('timesOf',{c,t:m.target})} ${c>=m.target?'🏆':''}</small><button class="chip" onclick="speakQ(this.dataset.q)" data-q="${esc(memTitle(m))}">${t('listenQ')}</button><button class="chip" onclick="memRepeat('${m.id}')">${t('repeated')}</button></div>`}).join('')}</div>`;return}}
 function memoryGame(head,lvl){const icons=lvl==='1-3'?['🌙','⭐','🕌']:lvl==='4-6'?['🌙','⭐','🕌','📖','🕊️']:['🌙','⭐','🕌','📖','🕊️','🌴','💧','🍯'];
  if(!gState.cards){gState={cards:shuffle([...icons,...icons]),open:[],done:[],moves:0}}
  const st=gState;app.innerHTML=head+`<p class="note">${t('matchPairs')} ${t('moves')}: ${st.moves} ${st.done.length===icons.length?t('wonStar'):''}</p>
@@ -443,17 +448,17 @@ const QUIZ={
  story:{'1-3':[['من بنى السفينة بأمر الله؟ 🚢',['نوح عليه السلام','يوسف عليه السلام','موسى عليه السلام'],'نوح عليه السلام']],
  '4-6':[['من ابتلعه الحوت؟ 🐋',['يونس عليه السلام','إبراهيم عليه السلام','آدم عليه السلام'],'يونس عليه السلام'],['من أول الأنبياء؟',['آدم عليه السلام','نوح عليه السلام','عيسى عليه السلام'],'آدم عليه السلام'],['من صبر على البلاء؟',['أيوب عليه السلام','يونس عليه السلام','هود عليه السلام'],'أيوب عليه السلام']],
  '7-10':[['من كلم الله تكليماً؟',['موسى عليه السلام','إسماعيل عليه السلام','زكريا عليه السلام'],'موسى عليه السلام'],['من رفع قواعد البيت مع إسماعيل؟',['إبراهيم عليه السلام','يعقوب عليه السلام','شعيب عليه السلام'],'إبراهيم عليه السلام'],['من فسّر رؤيا الملك في مصر؟',['يوسف عليه السلام','هارون عليه السلام','لوط عليه السلام'],'يوسف عليه السلام']]}};
-function quizGame(head,kind,lvl){const qs=QUIZ[kind][lvl]||QUIZ[kind]['4-6'];
+function quizGame(head,kind,lvl){const qs=quizSet(kind,lvl);
  if(gState.q==null){gState={q:0,score:0,msg:'',order:shuffle(qs.map((_,i)=>i)),opts:{},lock:false}}
  if(gState.q>=qs.length){app.innerHTML=head+`<section class="hero center"><h2>${t('finishedGame')}</h2><p>${t('yourScore',{a:gState.score,b:qs.length})}</p><button class="resume" onclick="gState={};render()">${t('playAgain')}</button></section>`;return}
  const qi=gState.order[gState.q];const[q,opts]=qs[qi];if(!gState.opts[qi])gState.opts[qi]=shuffle([...opts]);app.innerHTML=head+`<p class="note">${t('questionOf',{a:gState.q+1,b:qs.length})} • ${t('score')} ${gState.score}</p>
- <section class="panel"><h2>${esc(q)}</h2>${kind==='listen'?`<button class="chip" onclick="speakQ('${esc(q)}')">${t('listenQ')}</button>`:''}
+ <section class="panel"><h2>${esc(q)}</h2><button class="chip" onclick="speakQ(this.dataset.q)" data-q="${esc(q)}">${t('listenQ')}</button>
  <div class="collections">${gState.opts[qi].map(o=>`<button class="collection" onclick="answerQ('${kind}',this.dataset.o)" data-o="${esc(o)}"><strong>${esc(o)}</strong></button>`).join('')}</div>
  ${gState.msg?`<p class="note">${esc(gState.msg)}</p>`:''}</section>`}
 window.speakQ=(txt,langHint)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);
- u.lang=langHint||(/[\u0600-\u06FF]/.test(txt)?'ar-EG':{ar:'ar-EG',sv:'sv-SE',en:'en-GB',bs:'bs-BA'}[uiLang()]||'en-GB');
+ const arN=(txt.match(/[\u0600-\u06FF]/g)||[]).length,ltN=(txt.match(/[A-Za-z\u0600-\u06FF]/g)||[]).length;u.lang=langHint||(ltN&&arN/ltN>.5?'ar-EG':{ar:'ar-EG',sv:'sv-SE',en:'en-GB',bs:'bs-BA'}[uiLang()]||'en-GB');
  u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
-window.answerQ=(kind,o)=>{if(gState.lock)return;gState.lock=true;const qs=QUIZ[kind][gLevel()]||QUIZ[kind]['4-6'];
+window.answerQ=(kind,o)=>{if(gState.lock)return;gState.lock=true;const qs=quizSet(kind,gLevel());
  const right=qs[gState.order[gState.q]][2];
  if(o===right){gState.score++;award(1);gState.msg=t('correctStar')}else gState.msg=t('correctIs',{x:right});
  render();setTimeout(()=>{gState.q++;gState.msg='';gState.lock=false;render()},1400)};
@@ -474,6 +479,79 @@ diff:[['🌙⭐🕌🌴  /  🌙⭐🕌🌲 ما المختلف؟',['الشجر�
 prophets:[['من أبو البشر؟',['آدم عليه السلام','نوح عليه السلام','إبراهيم عليه السلام'],'آدم عليه السلام'],['من صاحب السفينة؟',['نوح عليه السلام','يوسف عليه السلام','أيوب عليه السلام'],'نوح عليه السلام'],['من كليم الله؟',['موسى عليه السلام','هارون عليه السلام','زكريا عليه السلام'],'موسى عليه السلام']],
 manners:[['قابلت صديقك، تقول؟',['السلام عليكم','لا أتكلم','أدفعه'],'السلام عليكم'],['قبل الأكل تقول؟',['بسم الله','الحمد لله بعد الأكل فقط','لا شيء'],'بسم الله'],['أخطأت مع أمك، تفعل؟',['أعتذر وأصلح','أهرب','أغضب'],'أعتذر وأصلح']],
 langs:[['«سلام» بالإنجليزية؟',['Peace','Book','Water'],'Peace'],['«ماء» بالسويدية؟',['Vatten','Bok','Sol'],'Vatten'],['«كتاب» بالبوسنية؟',['Knjiga','Voda','Sunce'],'Knjiga'],['«شمس» بالإنجليزية؟',['Sun','Moon','Star'],'Sun']]};
+/* ترجمات أسئلة الألعاب sv/en/bs — العربية هي الأصل في QUIZ/EXTRA_Q/ORDER.
+   أسئلة الحروف/الحركات تُبقي الحرف العربي موضوعاً وتُترجم صياغة السؤال فقط. */
+const QUIZ_T={
+sv:{letters:{'1-3':[['Vilken bokstav börjar ordet «أسد» (lejon)? 🦁',['أ','ب','م'],'أ'],['Vilken bokstav börjar ordet «باب» (dörr)? 🚪',['س','ب','ن'],'ب']],
+ '4-6':[['Ordet «قمر» (måne) börjar med vilken bokstav? 🌙',['ق','ك','ف'],'ق'],['Vilket ord innehåller bokstaven «س»?',['شمس','قمر','باب'],'شمس'],['Ordna: م ـ س ـ ج ـ د',['مسجد','سدمج','جدمس'],'مسجد']],
+ '7-10':[['Vad är plural av «كتاب» (bok)? 📖',['كتب','كتابات','كاتب'],'كتب'],['Motsatsen till «كبير» (stor)?',['صغير','طويل','سريع'],'صغير'],['Vilket ord betyder platsen för bön?',['مسجد','سوق','حديقة'],'مسجد']]},
+ shapes:{'1-3':[['Var är cirkeln? 🔴',['⚪ Cirkel','⬛ Kvadrat','🔺 Triangel'],'⚪ Cirkel'],['Vilken färg är grön?',['🟢','🔴','🔵'],'🟢']],
+ '4-6':[['Hur många sidor har en triangel? 🔺',['3','4','5'],'3'],['Vilken form har 4 lika sidor?',['Kvadrat','Cirkel','Triangel'],'Kvadrat']],
+ '7-10':[['Hur många sidor har en sexhörning?',['6','5','8'],'6'],['Hur stor är en rät vinkel?',['90°','45°','180°'],'90°']]},
+ listen:{'1-3':[['Lyssna: «Katten säger mjau» 🐱 Vem sa mjau?',['Katten','Hunden','Fågeln'],'Katten']],
+ '4-6':[['«Ahmed gick till moskén, bad och kom sedan hem» Vart gick Ahmed först?',['Moskén','Hemmet','Marknaden'],'Moskén'],['«Sara har 3 äpplen och åt ett» Hur många är kvar?',['2','3','1'],'2']],
+ '7-10':[['«Yusuf läste en berättelse om tålamod och lärde sig att vänta lugnt» Vad är lärdomen?',['Tålamod','Snabbhet','Sömn'],'Tålamod'],['English: The cat is under the table. Where is the cat?',['Under the table','On the table','In the bag'],'Under the table'],['Svenska: Boken ligger på bordet. Var ligger boken?',['På bordet','Under bordet','I väskan'],'På bordet']]},
+ story:{'1-3':[['Vem byggde arken på Allahs befallning? 🚢',['Profeten Nuh','Profeten Yusuf','Profeten Musa'],'Profeten Nuh']],
+ '4-6':[['Vem svaldes av valen? 🐋',['Profeten Yunus','Profeten Ibrahim','Profeten Adam'],'Profeten Yunus'],['Vem var den första profeten?',['Profeten Adam','Profeten Nuh','Profeten Isa'],'Profeten Adam'],['Vem hade tålamod i prövning?',['Profeten Ayyub','Profeten Yunus','Profeten Hud'],'Profeten Ayyub']],
+ '7-10':[['Vem talade Allah direkt till?',['Profeten Musa','Profeten Ismail','Profeten Zakariyya'],'Profeten Musa'],['Vem reste Husets grund med Ismail?',['Profeten Ibrahim','Profeten Yaqub','Profeten Shuayb'],'Profeten Ibrahim'],['Vem tolkade kungens dröm i Egypten?',['Profeten Yusuf','Profeten Harun','Profeten Lut'],'Profeten Yusuf']]}},
+en:{letters:{'1-3':[['Which letter starts the word «أسد» (lion)? 🦁',['أ','ب','م'],'أ'],['Which letter starts the word «باب» (door)? 🚪',['س','ب','ن'],'ب']],
+ '4-6':[['The word «قمر» (moon) starts with which letter? 🌙',['ق','ك','ف'],'ق'],['Which word contains the letter «س»?',['شمس','قمر','باب'],'شمس'],['Arrange: م ـ س ـ ج ـ د',['مسجد','سدمج','جدمس'],'مسجد']],
+ '7-10':[['What is the plural of «كتاب» (book)? 📖',['كتب','كتابات','كاتب'],'كتب'],['The opposite of «كبير» (big)?',['صغير','طويل','سريع'],'صغير'],['Which word means the place of prayer?',['مسجد','سوق','حديقة'],'مسجد']]},
+ shapes:{'1-3':[['Where is the circle? 🔴',['⚪ Circle','⬛ Square','🔺 Triangle'],'⚪ Circle'],['Which colour is green?',['🟢','🔴','🔵'],'🟢']],
+ '4-6':[['How many sides does a triangle have? 🔺',['3','4','5'],'3'],['Which shape has 4 equal sides?',['Square','Circle','Triangle'],'Square']],
+ '7-10':[['How many sides does a hexagon have?',['6','5','8'],'6'],['How big is a right angle?',['90°','45°','180°'],'90°']]},
+ listen:{'1-3':[['Listen: “The cat says meow” 🐱 Who said meow?',['The cat','The dog','The bird'],'The cat']],
+ '4-6':[['“Ahmed went to the mosque, prayed, then came home” Where did Ahmed go first?',['The mosque','Home','The market'],'The mosque'],['“Sara has 3 apples and ate one” How many are left?',['2','3','1'],'2']],
+ '7-10':[['“Yusuf read a story about patience and learned to wait calmly” What is the lesson?',['Patience','Speed','Sleep'],'Patience'],['English: The cat is under the table. Where is the cat?',['Under the table','On the table','In the bag'],'Under the table'],['Svenska: Boken ligger på bordet. Var ligger boken?',['På bordet','Under bordet','I väskan'],'På bordet']]},
+ story:{'1-3':[['Who built the ark by Allah’s command? 🚢',['Prophet Nuh','Prophet Yusuf','Prophet Musa'],'Prophet Nuh']],
+ '4-6':[['Who was swallowed by the whale? 🐋',['Prophet Yunus','Prophet Ibrahim','Prophet Adam'],'Prophet Yunus'],['Who was the first prophet?',['Prophet Adam','Prophet Nuh','Prophet Isa'],'Prophet Adam'],['Who was patient in hardship?',['Prophet Ayyub','Prophet Yunus','Prophet Hud'],'Prophet Ayyub']],
+ '7-10':[['To whom did Allah speak directly?',['Prophet Musa','Prophet Ismail','Prophet Zakariyya'],'Prophet Musa'],['Who raised the foundations of the House with Ismail?',['Prophet Ibrahim','Prophet Yaqub','Prophet Shuayb'],'Prophet Ibrahim'],['Who interpreted the king’s dream in Egypt?',['Prophet Yusuf','Prophet Harun','Prophet Lut'],'Prophet Yusuf']]}},
+bs:{letters:{'1-3':[['Kojim slovom počinje riječ «أسد» (lav)? 🦁',['أ','ب','م'],'أ'],['Kojim slovom počinje riječ «باب» (vrata)? 🚪',['س','ب','ن'],'ب']],
+ '4-6':[['Riječ «قمر» (mjesec) počinje kojim slovom? 🌙',['ق','ك','ف'],'ق'],['Koja riječ sadrži slovo «س»?',['شمس','قمر','باب'],'شمس'],['Poredaj: م ـ س ـ ج ـ د',['مسجد','سدمج','جدمس'],'مسجد']],
+ '7-10':[['Koja je množina riječi «كتاب» (knjiga)? 📖',['كتب','كتابات','كاتب'],'كتب'],['Suprotnost riječi «كبير» (velik)?',['صغير','طويل','سريع'],'صغير'],['Koja riječ znači mjesto namaza?',['مسجد','سوق','حديقة'],'مسجد']]},
+ shapes:{'1-3':[['Gdje je krug? 🔴',['⚪ Krug','⬛ Kvadrat','🔺 Trougao'],'⚪ Krug'],['Koja boja je zelena?',['🟢','🔴','🔵'],'🟢']],
+ '4-6':[['Koliko strana ima trougao? 🔺',['3','4','5'],'3'],['Koji oblik ima 4 jednake strane?',['Kvadrat','Krug','Trougao'],'Kvadrat']],
+ '7-10':[['Koliko strana ima šestougao?',['6','5','8'],'6'],['Koliki je pravi ugao?',['90°','45°','180°'],'90°']]},
+ listen:{'1-3':[['Slušaj: «Mačka kaže mjau» 🐱 Ko je rekao mjau?',['Mačka','Pas','Ptica'],'Mačka']],
+ '4-6':[['«Ahmed je otišao u džamiju, klanjao, pa se vratio kući» Gdje je Ahmed prvo otišao?',['U džamiju','Kući','Na pijacu'],'U džamiju'],['«Sara ima 3 jabuke i pojela je jednu» Koliko je ostalo?',['2','3','1'],'2']],
+ '7-10':[['«Jusuf je čitao priču o strpljenju i naučio mirno čekati» Koja je pouka?',['Strpljenje','Brzina','San'],'Strpljenje'],['English: The cat is under the table. Where is the cat?',['Under the table','On the table','In the bag'],'Under the table'],['Svenska: Boken ligger på bordet. Var ligger boken?',['På bordet','Under bordet','I väskan'],'På bordet']]},
+ story:{'1-3':[['Ko je sagradio lađu po Allahovoj naredbi? 🚢',['Poslanik Nuh','Poslanik Jusuf','Poslanik Musa'],'Poslanik Nuh']],
+ '4-6':[['Koga je progutao kit? 🐋',['Poslanika Junusa','Poslanika Ibrahima','Poslanika Adema'],'Poslanika Junusa'],['Ko je bio prvi poslanik?',['Poslanik Adem','Poslanik Nuh','Poslanik Isa'],'Poslanik Adem'],['Ko je bio strpljiv u iskušenju?',['Poslanik Ejjub','Poslanik Junus','Poslanik Hud'],'Poslanik Ejjub']],
+ '7-10':[['S kim je Allah direktno govorio?',['Poslanik Musa','Poslanik Ismail','Poslanik Zekerijja'],'Poslanik Musa'],['Ko je s Ismailom podigao temelje Kuće?',['Poslanik Ibrahim','Poslanik Jakub','Poslanik Šuajb'],'Poslanik Ibrahim'],['Ko je protumačio kraljev san u Egiptu?',['Poslanik Jusuf','Poslanik Harun','Poslanik Lut'],'Poslanik Jusuf']]}}};
+const EXTRA_T={
+sv:{sound:[['Vilket ljud gör katten?',['Mjau 🐱','Voff 🐶','Kuckeliku 🐓'],'Mjau 🐱'],['Vilket ljud gör fågeln?',['Kvitter 🐦','Mjau 🐱','Mu 🐄'],'Kvitter 🐦']],
+ harakat:[['Hur läses بَ?',['بَ','بُ','بِ'],'بَ'],['Vilket tecken har مُ i «مُحمد»?',['Damma','Fatha','Kasra'],'Damma'],['Vilket tecken har ب i بِسْمِ?',['Kasra','Damma','Sukun'],'Kasra']],
+ pattern:[['🌙 ⭐ 🌙 ⭐ Vad kommer sedan?',['🌙','⭐','☀️'],'🌙'],['🔴 🔵 🔴 🔵 Vad kommer sedan?',['🔴','🔵','🟢'],'🔴']],
+ diff:[['🌙⭐🕌🌴  /  🌙⭐🕌🌲 Vad är annorlunda?',['Trädet','Halvmånen','Moskén'],'Trädet']],
+ prophets:[['Vem är mänsklighetens fader?',['Profeten Adam','Profeten Nuh','Profeten Ibrahim'],'Profeten Adam'],['Vem hade arken?',['Profeten Nuh','Profeten Yusuf','Profeten Ayyub'],'Profeten Nuh'],['Vem talade med Allah?',['Profeten Musa','Profeten Harun','Profeten Zakariyya'],'Profeten Musa']],
+ manners:[['Du möter din vän, vad säger du?',['As-salamu alaykum','Jag säger inget','Jag knuffar honom'],'As-salamu alaykum'],['Före maten säger du?',['Bismillah','Alhamdulillah bara efter maten','Inget'],'Bismillah'],['Du gjorde fel mot mamma, vad gör du?',['Ber om ursäkt och rättar till','Springer iväg','Blir arg'],'Ber om ursäkt och rättar till']],
+ langs:[['«سلام» på engelska?',['Peace','Book','Water'],'Peace'],['«ماء» på svenska?',['Vatten','Bok','Sol'],'Vatten'],['«كتاب» på bosniska?',['Knjiga','Voda','Sunce'],'Knjiga'],['«شمس» på engelska?',['Sun','Moon','Star'],'Sun']]},
+en:{sound:[['What sound does a cat make?',['Meow 🐱','Woof 🐶','Cock-a-doodle 🐓'],'Meow 🐱'],['What sound does a bird make?',['Chirp 🐦','Meow 🐱','Moo 🐄'],'Chirp 🐦']],
+ harakat:[['How is بَ read?',['بَ','بُ','بِ'],'بَ'],['What mark is on مُ in «مُحمد»?',['Damma','Fatha','Kasra'],'Damma'],['What mark is on ب in بِسْمِ?',['Kasra','Damma','Sukun'],'Kasra']],
+ pattern:[['🌙 ⭐ 🌙 ⭐ What comes next?',['🌙','⭐','☀️'],'🌙'],['🔴 🔵 🔴 🔵 What comes next?',['🔴','🔵','🟢'],'🔴']],
+ diff:[['🌙⭐🕌🌴  /  🌙⭐🕌🌲 What is different?',['The tree','The crescent','The mosque'],'The tree']],
+ prophets:[['Who is the father of mankind?',['Prophet Adam','Prophet Nuh','Prophet Ibrahim'],'Prophet Adam'],['Who had the ark?',['Prophet Nuh','Prophet Yusuf','Prophet Ayyub'],'Prophet Nuh'],['Who spoke with Allah?',['Prophet Musa','Prophet Harun','Prophet Zakariyya'],'Prophet Musa']],
+ manners:[['You meet your friend, what do you say?',['As-salamu alaykum','I say nothing','I push him'],'As-salamu alaykum'],['Before eating you say?',['Bismillah','Alhamdulillah only after eating','Nothing'],'Bismillah'],['You did wrong to your mother, what do you do?',['Apologise and make it right','Run away','Get angry'],'Apologise and make it right']],
+ langs:[['“سلام” in English?',['Peace','Book','Water'],'Peace'],['“ماء” in Swedish?',['Vatten','Bok','Sol'],'Vatten'],['“كتاب” in Bosnian?',['Knjiga','Voda','Sunce'],'Knjiga'],['“شمس” in English?',['Sun','Moon','Star'],'Sun']]},
+bs:{sound:[['Koji zvuk pravi mačka?',['Mjau 🐱','Av av 🐶','Kukuriku 🐓'],'Mjau 🐱'],['Koji zvuk pravi ptica?',['Cvrkut 🐦','Mjau 🐱','Muu 🐄'],'Cvrkut 🐦']],
+ harakat:[['Kako se čita بَ?',['بَ','بُ','بِ'],'بَ'],['Koji znak ima مُ u «مُحمد»?',['Damma','Fetha','Kesra'],'Damma'],['Koji znak ima ب u بِسْمِ?',['Kesra','Damma','Sukun'],'Kesra']],
+ pattern:[['🌙 ⭐ 🌙 ⭐ Šta je sljedeće?',['🌙','⭐','☀️'],'🌙'],['🔴 🔵 🔴 🔵 Šta je sljedeće?',['🔴','🔵','🟢'],'🔴']],
+ diff:[['🌙⭐🕌🌴  /  🌙⭐🕌🌲 Šta je drugačije?',['Drvo','Polumjesec','Džamija'],'Drvo']],
+ prophets:[['Ko je otac čovječanstva?',['Poslanik Adem','Poslanik Nuh','Poslanik Ibrahim'],'Poslanik Adem'],['Ko je imao lađu?',['Poslanik Nuh','Poslanik Jusuf','Poslanik Ejjub'],'Poslanik Nuh'],['Ko je govorio s Allahom?',['Poslanik Musa','Poslanik Harun','Poslanik Zekerijja'],'Poslanik Musa']],
+ manners:[['Sretneš prijatelja, šta kažeš?',['Es-selamu alejkum','Ne kažem ništa','Gurnem ga'],'Es-selamu alejkum'],['Prije jela kažeš?',['Bismillah','Elhamdulillah samo poslije jela','Ništa'],'Bismillah'],['Pogriješio/la si prema majci, šta radiš?',['Izvinim se i ispravim','Pobjegnem','Naljutim se'],'Izvinim se i ispravim']],
+ langs:[['«سلام» na engleskom?',['Peace','Book','Water'],'Peace'],['«ماء» na švedskom?',['Vatten','Bok','Sol'],'Vatten'],['«كتاب» na bosanskom?',['Knjiga','Voda','Sunce'],'Knjiga'],['«شمس» na engleskom?',['Sun','Moon','Star'],'Sun']]}};
+const ORDER_T={
+sv:{order:['Ahmed vaknade','Han tvagade sig','Han bad fajr','Han åt frukost med familjen'],wudu:['Avsikt och bismillah','Tvätta händerna','Skölj mun och näsa','Tvätta ansiktet','Tvätta armarna till armbågarna','Stryk över huvudet och öronen','Tvätta fötterna'],
+prayer:['Tvagning','Vända sig mot qibla','Takbir al-ihram','Läsa Al-Fatiha','Ruku (bugning)','Sujud (nedfallande)','Tashahhud och salam']},
+en:{order:['Ahmed woke up','He made wudu','He prayed Fajr','He had breakfast with his family'],wudu:['Intention and bismillah','Wash the hands','Rinse mouth and nose','Wash the face','Wash arms to the elbows','Wipe head and ears','Wash the feet'],
+prayer:['Wudu','Face the qibla','Takbir al-ihram','Read Al-Fatiha','Ruku (bowing)','Sujud (prostration)','Tashahhud and salam']},
+bs:{order:['Ahmed se probudio','Uzeo je abdest','Klanjao je sabah','Doručkovao je s porodicom'],wudu:['Nijet i bismillah','Pranje ruku','Ispiranje usta i nosa','Pranje lica','Pranje ruku do laktova','Potiranje glave i ušiju','Pranje nogu'],
+prayer:['Abdest','Okretanje prema kibli','Iftitah tekbir','Učenje Fatihe','Ruku','Sedžda','Tešehhud i selam']}};
+const MEM_T={fatiha:{sv:'Sura Al-Fatiha',en:'Surah Al-Fatiha',bs:'Sura El-Fatiha'},ikhlas:{sv:'Sura Al-Ikhlas',en:'Surah Al-Ikhlas',bs:'Sura El-Ihlas'},falaq:{sv:'Sura Al-Falaq',en:'Surah Al-Falaq',bs:'Sura El-Felek'},nas:{sv:'Sura An-Nas',en:'Surah An-Nas',bs:'Sura En-Nas'},'sleep-dua':{sv:'Dua före sömn',en:'Dua before sleep',bs:'Dova prije spavanja'}};
+const memTitle=m=>(MEM_T[m.id]&&MEM_T[m.id][uiLang()])||m.title;
+const quizSet=(kind,lvl)=>(QUIZ_T[uiLang()]&&QUIZ_T[uiLang()][kind]&&QUIZ_T[uiLang()][kind][lvl])||QUIZ[kind][lvl]||QUIZ[kind]['4-6'];
+const extraSet=g=>(EXTRA_T[uiLang()]&&EXTRA_T[uiLang()][g])||EXTRA_Q[g];
+const orderSet=g=>(ORDER_T[uiLang()]&&ORDER_T[uiLang()][g])||ORDER[g];
 /* ===== سحب وإفلات (HTML5) + بديل اللمس: اضغط العنصر ثم اضغط مكانه ===== */
 let dragPayload=null;
 window.dndStart=(e,kind,id)=>{dragPayload={kind,id:String(id)};
@@ -489,69 +567,69 @@ const dropAttrs=fn=>`ondragover="dndOver(event)" ondragleave="dndLeave(event)" o
 const takeDrag=kind=>{const p=dragPayload;dragPayload=null;return p&&p.kind===kind?p.id:null};
 
 function extraGame(head,g,lvl){
- if(ORDER[g]){if(!gState.placed)gState={items:shuffle([...ORDER[g]]),placed:Array(ORDER[g].length).fill(null),sel:null,msg:'',awarded:false,checked:false};
-  const st=gState,guided=lvl!=='7-10',done=st.placed.every((x,i)=>x===ORDER[g][i]);
+ if(ORDER[g]){const ORD=orderSet(g);if(!gState.placed)gState={items:shuffle([...ORD]),placed:Array(ORD.length).fill(null),sel:null,msg:'',awarded:false,checked:false};
+  const st=gState,guided=lvl!=='7-10',done=st.placed.every((x,i)=>x===ORD[i]);
   const tray=st.items.filter(x=>!st.placed.includes(x));
   app.innerHTML=head+`<p class="note">${t('pressOrder')}</p>
-  <ol class="orderSlots">${st.placed.map((x,i)=>`<li><button class="orderSlot dropZone ${x?'filled':''} ${x&&st.checked&&x!==ORDER[g][i]?'wrong':''}" onclick="placeOrder('${g}',${i})" ${dropAttrs(`dropOrder(event,'${g}',${i})`)} ${x&&!guided?dndAttrs('order',x):''} aria-label="المكان ${i+1}${x?': '+esc(x):' فارغ'}"><span class="slotNum">${i+1}</span><strong>${x?esc(x):'؟؟؟'}</strong>${x&&!guided?'<small>اضغط للإرجاع أو اسحب للتبديل</small>':''}</button></li>`).join('')}</ol>
+  <ol class="orderSlots">${st.placed.map((x,i)=>`<li><button class="orderSlot dropZone ${x?'filled':''} ${x&&st.checked&&x!==ORD[i]?'wrong':''}" onclick="placeOrder('${g}',${i})" ${dropAttrs(`dropOrder(event,'${g}',${i})`)} ${x&&!guided?dndAttrs('order',x):''} aria-label="${t('slotLabel',{n:i+1})}${x?': '+esc(x):' '+t('emptyWord')}"><span class="slotNum">${i+1}</span><strong>${x?esc(x):'؟؟؟'}</strong>${x&&!guided?`<small>${t('returnSwap')}</small>`:''}</button></li>`).join('')}</ol>
   ${tray.length?`<p class="trayLabel">${t('stepsLabel')}</p><div class="collections orderTray" ${dropAttrs(`dropOrderTray(event,'${g}')`)}>${tray.map(x=>`<button class="collection draggable ${st.sel===x?'pickedUp':''}" ${dndAttrs('order',x)} onclick="pickOrder('${g}',this.dataset.dragId)" aria-pressed="${st.sel===x}"><strong>${esc(x)}</strong><small>${st.sel===x?t('choosePlace'):t('dragMe')}</small></button>`).join('')}</div>`:''}
-  <p class="note">${done?'🏆 أحسنت! رتّبت كل الخطوات صح':esc(st.msg)}</p><button class="resume" onclick="gState={};render()">${t('fromStart')}</button>`;return}
+  <p class="note">${done?t('orderDone'):esc(st.msg)}</p><button class="resume" onclick="gState={};render()">${t('fromStart')}</button>`;return}
  if(g==='puzzle'){if(!gState.tiles){const target=lvl==='1-3'?['☀️','⭐','🌙','🌴']:['☀️','⭐','🌙','🌴','🕌','🕊️','💧','📖','🍯'];
    let tiles=shuffle([...target]);if(JSON.stringify(tiles)===JSON.stringify(target))[tiles[0],tiles[1]]=[tiles[1],tiles[0]];
    gState={tiles,target,sel:null,moves:0,awarded:false,msg:''}}
   const st=gState,cols=Math.sqrt(st.target.length),done=JSON.stringify(st.tiles)===JSON.stringify(st.target);
   app.innerHTML=head+`<p class="note">${t('puzzleHint')} ${t('moves')} ${st.moves}</p>
   <p class="note targetPreview">${t('targetPic')}: ${st.target.join(' ')}</p>
-  <div class="puzzleGrid" style="grid-template-columns:repeat(${cols},1fr)">${st.tiles.map((t,i)=>`<button class="memCard puzzleTile draggable ${st.sel===i?'pickedUp on':''}" ${dndAttrs('puzzle',i)} ${dropAttrs(`dropPuzzle(event,${i})`)} onclick="puzzlePick(${i})" aria-pressed="${st.sel===i}" aria-label="قطعة ${t}">${t}</button>`).join('')}</div>
-  <p class="note">${done?'🏆 كملت الصورة! أحسنت':esc(st.msg)||'رتّب القطع زي الصورة الهدف'}</p><button class="resume" onclick="gState={};render()">${t('newPic')}</button>`;return}
+  <div class="puzzleGrid" style="grid-template-columns:repeat(${cols},1fr)">${st.tiles.map((t,i)=>`<button class="memCard puzzleTile draggable ${st.sel===i?'pickedUp on':''}" ${dndAttrs('puzzle',i)} ${dropAttrs(`dropPuzzle(event,${i})`)} onclick="puzzlePick(${i})" aria-pressed="${st.sel===i}" aria-label="${t('pieceLabel',{x:t})}">${t}</button>`).join('')}</div>
+  <p class="note">${done?t('puzzleDone'):esc(st.msg)||t('puzzleArrange')}</p><button class="resume" onclick="gState={};render()">${t('newPic')}</button>`;return}
  if(g==='word'){const words=lvl==='1-3'?['باب','نور']:lvl==='4-6'?['مسجد','قمر','كتاب']:['مدرسة','صلاة','قرآن'];
   if(!gState.word){const word=words[Math.floor(Math.random()*words.length)];let letters=shuffle([...word]);
    for(let k=0;k<8&&letters.join('')===word;k++)letters=shuffle([...word]);
    gState={word,tiles:letters.map((c,id)=>({id,c})),slots:Array([...word].length).fill(null),sel:null,msg:'',awarded:false,checked:false}}
   const st=gState,guided=lvl==='1-3',built=st.slots.map(id=>id==null?'':st.tiles[id].c).join(''),done=built===st.word;
-  app.innerHTML=head+`<p class="note">${t('wordHint')}${guided?' الحرف الباهت يساعدك.':''}</p>
+  app.innerHTML=head+`<p class="note">${t('wordHint')}${guided?t('wordGhost'):''}</p>
   <div class="wordSlots">${st.slots.map((id,i)=>{const c=id==null?null:st.tiles[id].c;
-   return `<button class="wordSlot dropZone ${c?'filled':''} ${c&&st.checked&&c!==st.word[i]?'wrong':''}" onclick="placeWord(${i})" ${dropAttrs(`dropWord(event,${i})`)} ${id!=null&&!guided?dndAttrs('word',id):''} aria-label="مكان الحرف ${i+1}${c?': '+esc(c):' فارغ'}">${c?esc(c):guided?`<span class="ghost">${esc(st.word[i])}</span>`:'؟'}</button>`}).join('')}</div>
+   return `<button class="wordSlot dropZone ${c?'filled':''} ${c&&st.checked&&c!==st.word[i]?'wrong':''}" onclick="placeWord(${i})" ${dropAttrs(`dropWord(event,${i})`)} ${id!=null&&!guided?dndAttrs('word',id):''} aria-label="${t('letterPlace',{n:i+1})}${c?': '+esc(c):' '+t('emptyWord')}">${c?esc(c):guided?`<span class="ghost">${esc(st.word[i])}</span>`:'؟'}</button>`}).join('')}</div>
   <div class="letterTray" ${dropAttrs('dropWordTray(event)')}>${st.tiles.map(t=>{const used=st.slots.includes(t.id);
-   return `<button class="letterTile draggable ${st.sel===t.id?'pickedUp':''} ${used?'used':''}" ${used?'disabled':dndAttrs('word',t.id)} onclick="wordPick(${t.id})" aria-pressed="${st.sel===t.id}" aria-label="حرف ${esc(t.c)}">${esc(t.c)}</button>`}).join('')}</div>
-  <p class="note">${done?'🏆 كوّنت كلمة «'+esc(st.word)+'» أحسنت!':esc(st.msg)||'الكلمة: '+(built||'…')}</p>
+   return `<button class="letterTile draggable ${st.sel===t.id?'pickedUp':''} ${used?'used':''}" ${used?'disabled':dndAttrs('word',t.id)} onclick="wordPick(${t.id})" aria-pressed="${st.sel===t.id}" aria-label="${t('letterLabel',{x:t.c})}">${esc(t.c)}</button>`}).join('')}</div>
+  <p class="note">${done?t('wordDone',{w:st.word}):esc(st.msg)||t('wordBuilt',{w:built||'…'})}</p>
   <button class="resume" onclick="gState={};render()">${t('newWord')}</button>`;return}
  if(g==='math'){const max=lvl==='1-3'?5:lvl==='4-6'?10:20;if(gState.a==null){gState.a=1+Math.floor(Math.random()*max);gState.b=1+Math.floor(Math.random()*max);gState.op=Math.random()<.5?'+':'-';if(gState.op==='-'&&gState.b>gState.a)[gState.a,gState.b]=[gState.b,gState.a];gState.score=gState.score||0}
   const ans=gState.op==='+'?gState.a+gState.b:gState.a-gState.b;const opts=shuffle([...new Set([ans,ans+1,Math.max(0,ans-1)])]);
-  app.innerHTML=head+`<section class="panel center"><h2>${gState.a} ${gState.op} ${gState.b} = ؟</h2><div class="collections">${opts.map(o=>`<button class="collection" onclick="mathAns(${o},${ans})"><strong>${o}</strong></button>`).join('')}</div><p class="note">نتيجتك ${gState.score||0}</p></section>`;return}
+  app.innerHTML=head+`<section class="panel center"><h2>${gState.a} ${gState.op} ${gState.b} = ؟</h2><div class="collections">${opts.map(o=>`<button class="collection" onclick="mathAns(${o},${ans})"><strong>${o}</strong></button>`).join('')}</div><p class="note">${t('scoreLine',{n:gState.score||0})}</p></section>`;return}
  if(g==='maze'){if(!gState.pos)gState={pos:0,msg:''};const path=[0,1,2,5,8];
-  app.innerHTML=head+`<p class="note">ساعد بوبو 🦉 يوصل للمسجد 🕌: اضغط مربعاً مجاوراً</p><div class="memoryGrid">${Array.from({length:9},(_,i)=>`<button class="memCard" onclick="mazePick(${i})">${i===gState.pos?'🦉':i===8?'🕌':[3,4,6,7].includes(i)?'🌴':'·'}</button>`).join('')}</div><p class="note">${esc(gState.msg)}</p>`;return}
+  app.innerHTML=head+`<p class="note">${t('mazeHint')}</p><div class="memoryGrid">${Array.from({length:9},(_,i)=>`<button class="memCard" onclick="mazePick(${i})">${i===gState.pos?'🦉':i===8?'🕌':[3,4,6,7].includes(i)?'🌴':'·'}</button>`).join('')}</div><p class="note">${esc(gState.msg)}</p>`;return}
  if(g==='vmemory'){if(!gState.seq)gState={seq:shuffle(['🌙','⭐','🕌','📖']).slice(0,lvl==='1-3'?2:3),show:true,picked:[]};
-  const st=gState;app.innerHTML=head+(st.show?`<p class="countBox">${st.seq.join(' ')}</p><button class="resume" onclick="gState.show=false;render()">أنا حفظت، اختبرني</button>`
-  :`<p class="note">اضغط بنفس الترتيب: ${st.picked.join(' ')}</p><div class="collections">${['🌙','⭐','🕌','📖'].map(x=>`<button class="collection" onclick="vmemPick('${x}')"><strong>${x}</strong></button>`).join('')}</div>
-  <p class="note">${st.picked.length===st.seq.length?(JSON.stringify(st.picked)===JSON.stringify(st.seq)?'🏆 ذاكرة قوية!':'حاول مرة أخرى') :''}</p><button class="resume" onclick="gState={};render()">🔁 جديد</button>`);return}
- const qs=EXTRA_Q[g];if(qs){if(gState.q==null)gState={q:0,score:0,msg:'',lock:false,order:shuffle(qs.map((_,i)=>i))};
-  if(gState.q>=qs.length){app.innerHTML=head+`<section class="hero center"><h2>🏆 ${gState.score} من ${qs.length}</h2><button class="resume" onclick="gState={};render()">🔁 العب تاني</button></section>`;return}
+  const st=gState;app.innerHTML=head+(st.show?`<p class="countBox">${st.seq.join(' ')}</p><button class="resume" onclick="gState.show=false;render()">${t('vmemTest')}</button>`
+  :`<p class="note">${t('vmemOrder',{x:st.picked.join(' ')})}</p><div class="collections">${['🌙','⭐','🕌','📖'].map(x=>`<button class="collection" onclick="vmemPick('${x}')"><strong>${x}</strong></button>`).join('')}</div>
+  <p class="note">${st.picked.length===st.seq.length?(JSON.stringify(st.picked)===JSON.stringify(st.seq)?t('vmemStrong'):t('vmemRetry')) :''}</p><button class="resume" onclick="gState={};render()">${t('newBtn')}</button>`);return}
+ const qs=extraSet(g);if(qs){if(gState.q==null)gState={q:0,score:0,msg:'',lock:false,order:shuffle(qs.map((_,i)=>i))};
+  if(gState.q>=qs.length){app.innerHTML=head+`<section class="hero center"><h2>${t('yourScore',{a:gState.score,b:qs.length})}</h2><button class="resume" onclick="gState={};render()">${t('playAgain')}</button></section>`;return}
   const[q,opts]=qs[gState.order[gState.q]];
-  app.innerHTML=head+`<section class="panel"><h2>${esc(q)}</h2><div class="collections">${shuffle([...opts]).map(o=>`<button class="collection" onclick="extraAns('${g}',this.dataset.o)" data-o="${esc(o)}"><strong>${esc(o)}</strong></button>`).join('')}</div><p class="note">${esc(gState.msg)}</p></section>`;return}}
+  app.innerHTML=head+`<section class="panel"><h2>${esc(q)}</h2><button class="chip" onclick="speakQ(this.dataset.q)" data-q="${esc(q)}">${t('listenQ')}</button><div class="collections">${shuffle([...opts]).map(o=>`<button class="collection" onclick="extraAns('${g}',this.dataset.o)" data-o="${esc(o)}"><strong>${esc(o)}</strong></button>`).join('')}</div><p class="note">${esc(gState.msg)}</p></section>`;return}}
 /* ترتيب الخطوات: سحب أو اضغط-ثم-اضغط. الصغار (حتى 6) لا يقبل إلا المكان الصحيح،
    والأكبر (7-10) يضع بحرية ويُصحَّح عند اكتمال الأماكن. النجمة مرة واحدة فقط. */
 function orderPlace(g,x,i){const st=gState;if(!x||st.placed[i]===x){st.sel=null;render();return}
  const guided=gLevel()!=='7-10';
- if(guided&&ORDER[g][i]!==x){st.msg='مش هنا 🤔 فكّر: إيه الخطوة رقم '+(i+1)+'؟';render();return}
+ if(guided&&orderSet(g)[i]!==x){st.msg=t('orderWrong',{n:i+1});render();return}
  const from=st.placed.indexOf(x);
  if(from>-1)st.placed[from]=st.placed[i]; /* تبديل مع الموجود أو نقل لمكان فارغ */
  st.placed[i]=x;st.sel=null;st.checked=st.placed.every(Boolean);
- if(st.placed.every((v,j)=>v===ORDER[g][j])){st.msg='✅ صح!';if(!st.awarded){st.awarded=true;award(1)}}
- else st.msg=st.checked?'في خطوات مش في مكانها، بدّلها 🔄':guided?t('correctContinue'):'حطيتها، كمّل الباقي';
+ if(st.placed.every((v,j)=>v===orderSet(g)[j])){st.msg=t('correctContinue');if(!st.awarded){st.awarded=true;award(1)}}
+ else st.msg=st.checked?t('orderSwap'):guided?t('correctContinue'):t('orderContinue');
  render()}
 window.pickOrder=(g,x)=>{gState.sel=gState.sel===x?null:x;
- gState.msg=gState.sel?'اخترت «'+x+'» — اضغط مكانها الصحيح 👆':'';render()};
+ gState.msg=gState.sel?t('orderPicked',{x}):'';render()};
 window.placeOrder=(g,i)=>{const st=gState;if(st.sel)return orderPlace(g,st.sel,i);
- if(st.placed[i]&&gLevel()==='7-10'){st.placed[i]=null;st.checked=false;st.msg='رجّعت الخطوة، حطها في مكانها';render()}};
+ if(st.placed[i]&&gLevel()==='7-10'){st.placed[i]=null;st.checked=false;st.msg=t('orderReturned');render()}};
 window.dropOrder=(e,g,i)=>{e.preventDefault();const x=takeDrag('order');if(x)orderPlace(g,x,i)};
 window.dropOrderTray=(e,g)=>{e.preventDefault();const x=takeDrag('order'),st=gState;
  const from=x?st.placed.indexOf(x):-1;
- if(from>-1&&gLevel()==='7-10'){st.placed[from]=null;st.checked=false;st.sel=null;st.msg='رجّعت الخطوة';render()}};
+ if(from>-1&&gLevel()==='7-10'){st.placed[from]=null;st.checked=false;st.sel=null;st.msg=t('orderReturned');render()}};
 /* تركيب الصور: سحب قطعة فوق أخرى أو اضغط قطعتين للتبديل */
 function puzzleSwap(i,j){const st=gState;if(i==null||j==null||i===j){st.sel=null;render();return}
  [st.tiles[i],st.tiles[j]]=[st.tiles[j],st.tiles[i]];st.sel=null;st.moves++;
- if(JSON.stringify(st.tiles)===JSON.stringify(st.target)){st.msg='🏆 كملت الصورة!';
+ if(JSON.stringify(st.tiles)===JSON.stringify(st.target)){st.msg=t('puzzleDone');
   if(!st.awarded){st.awarded=true;award(1)}}else st.msg='';
  render()}
 window.puzzlePick=i=>{const st=gState;if(st.sel==null){st.sel=i;render()}else puzzleSwap(st.sel,i)};
@@ -560,29 +638,29 @@ window.dropPuzzle=(e,i)=>{e.preventDefault();const id=takeDrag('puzzle');if(id!=
    والأكبر يضع بحرية ويُصحَّح عند اكتمال الكلمة. النجمة مرة واحدة فقط. */
 function wordPlace(id,i){const st=gState;if(id==null||st.slots[i]===id){st.sel=null;render();return}
  const guided=gLevel()==='1-3',c=st.tiles[id].c;
- if(guided&&st.word[i]!==c){st.msg='مش هنا 🤔 دور على حرف «'+st.word[i]+'»';render();return}
+ if(guided&&st.word[i]!==c){st.msg=t('wordWrong',{x:st.word[i]});render();return}
  const from=st.slots.indexOf(id);
  if(from>-1)st.slots[from]=st.slots[i]; /* تبديل مع الموجود أو نقل لمكان فارغ */
  st.slots[i]=id;st.sel=null;st.checked=st.slots.every(v=>v!=null);
  const built=st.slots.map(v=>v==null?'':st.tiles[v].c).join('');
  if(built===st.word){st.msg='🏆';if(!st.awarded){st.awarded=true;award(1)}}
- else st.msg=st.checked?'قربت! في حروف مش في مكانها، بدّلها 🔄':guided?t('correctContinue'):'حطيت الحرف، كمّل الكلمة';
+ else st.msg=st.checked?t('wordSwap'):guided?t('correctContinue'):t('wordContinue');
  render()}
 window.wordPick=id=>{if(gState.slots.includes(id))return;
  gState.sel=gState.sel===id?null:id;
- gState.msg=gState.sel!=null?'اخترت حرف «'+gState.tiles[id].c+'» — اضغط مكانه 👆':'';render()};
+ gState.msg=gState.sel!=null?t('wordPicked',{x:gState.tiles[id].c}):'';render()};
 window.placeWord=i=>{const st=gState;if(st.sel!=null)return wordPlace(st.sel,i);
- if(st.slots[i]!=null&&gLevel()!=='1-3'){st.slots[i]=null;st.checked=false;st.msg='رجّعت الحرف، حطه في مكانه الصح';render()}};
+ if(st.slots[i]!=null&&gLevel()!=='1-3'){st.slots[i]=null;st.checked=false;st.msg=t('wordReturned');render()}};
 window.dropWord=(e,i)=>{e.preventDefault();const id=takeDrag('word');if(id!=null)wordPlace(+id,i)};
 window.dropWordTray=e=>{e.preventDefault();const id=takeDrag('word'),st=gState;
  const from=id!=null?st.slots.indexOf(+id):-1;
- if(from>-1&&gLevel()!=='1-3'){st.slots[from]=null;st.checked=false;st.sel=null;st.msg='رجّعت الحرف';render()}};
+ if(from>-1&&gLevel()!=='1-3'){st.slots[from]=null;st.checked=false;st.sel=null;st.msg=t('wordReturned');render()}};
 window.mathAns=(o,ans)=>{if(gState.lock)return;gState.lock=true;if(o===ans){gState.score=(gState.score||0)+1;award(1)}
  setTimeout(()=>{const sc=gState.score;gState={score:sc};render()},800);render()};
 window.mazePick=i=>{const p=gState.pos;const adj=[p-3,p+3,p%3?p-1:-1,p%3<2?p+1:-1].includes(i);
- if(adj&&![3,4,6,7].includes(i)){gState.pos=i;gState.msg=i===8?'🏆 وصلت المسجد!':'';if(i===8)award(1)}else gState.msg='الطريق ده مقفول 🌴';render()};
+ if(adj&&![3,4,6,7].includes(i)){gState.pos=i;gState.msg=i===8?t('mazeDone'):'';if(i===8)award(1)}else gState.msg=t('mazeBlocked');render()};
 window.vmemPick=x=>{gState.picked.push(x);if(gState.picked.length===gState.seq.length&&JSON.stringify(gState.picked)===JSON.stringify(gState.seq))award(1);render()};
-window.extraAns=(g,o)=>{if(gState.lock)return;gState.lock=true;const qs=EXTRA_Q[g];const right=qs[gState.order[gState.q]][2];
+window.extraAns=(g,o)=>{if(gState.lock)return;gState.lock=true;const qs=extraSet(g);const right=qs[gState.order[gState.q]][2];
  if(o===right){gState.score++;award(1);gState.msg=t('correctStar')}else gState.msg=t('correctIs',{x:right});render();
  setTimeout(()=>{gState.q++;gState.msg='';gState.lock=false;render()},1300)};
 
