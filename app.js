@@ -15,6 +15,14 @@ let stars=store('bobo-stars',0);
 let todayWatch=store('bobo-today',{date:'',seconds:0});
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 if(todayWatch.date!==todayKey())todayWatch={date:todayKey(),seconds:0};
+/* جلسة مشاهدة محفوظة: تبقى بعد التنقل وإعادة التحميل، وتتصفر مع يوم جديد */
+let sessionState=store('bobo-session',null);
+function sessionLeftNow(){if(!sessionState||sessionState.date!==todayKey())return settings.minutes*60;
+ return Math.max(0,Math.min(sessionState.left,settings.minutes*60+(sessionState.extended||0)))}
+function saveSession(left,extended){sessionState={date:todayKey(),left:Math.max(0,Math.round(left)),limit:settings.minutes,extended:extended||(sessionState&&sessionState.date===todayKey()?sessionState.extended||0:0)};
+ try{localStorage.setItem('bobo-session',JSON.stringify(sessionState))}catch(e){}}
+function rolloverDay(){if(todayWatch.date!==todayKey()){todayWatch={date:todayKey(),seconds:0};
+  sessionState=null;try{localStorage.removeItem('bobo-session')}catch(e){}saveLists()}}
 
 /* ===== V10+: واجهة متعددة اللغات (ar افتراضي، sv/en/bs) + سجل يومي للتقارير ===== */
 const I18N={
@@ -100,6 +108,8 @@ const COL_I18N={morning:{sv:['Min morgon med BOBO','Kort dhikr och recitation f�
 const colName=c=>c?((COL_I18N[c.id]&&COL_I18N[c.id][uiLang()]&&COL_I18N[c.id][uiLang()][0])||c.name):'';
 const colDesc=c=>c?((COL_I18N[c.id]&&COL_I18N[c.id][uiLang()]&&COL_I18N[c.id][uiLang()][1])||c.desc||''):'';
 const GAME_I18N={memory:{ar:['لعبة الذاكرة','طابق الصور'],sv:['Minnesspel','Para bilder'],en:['Memory game','Match the pictures'],bs:['Igra memorije','Spari slike']},letters:{ar:['الحروف والكلمات','حرف وكلمة'],sv:['Bokstäver och ord','Bokstav och ord'],en:['Letters and words','Letter and word'],bs:['Slova i riječi','Slovo i riječ']},count:{ar:['العدّ والأرقام','عدّ واختر'],sv:['Räkning och siffror','Räkna och välj'],en:['Counting and numbers','Count and choose'],bs:['Brojanje i brojevi','Prebroj i izaberi']},shapes:{ar:['الأشكال والألوان','ميّز الشكل'],sv:['Former och färger','Känn igen formen'],en:['Shapes and colours','Spot the shape'],bs:['Oblici i boje','Prepoznaj oblik']},listen:{ar:['اسمع وافهم','استماع ولغة'],sv:['Lyssna och förstå','Lyssning och språk'],en:['Listen and understand','Listening and language'],bs:['Slušaj i razumij','Slušanje i jezik']},story:{ar:['أسئلة قصص الأنبياء','فهم القصة'],sv:['Frågor om profetberättelser','Förstå berättelsen'],en:['Prophet story questions','Understand the story'],bs:['Pitanja o pričama poslanika','Razumij priču']},quran:{ar:['احفظ مع بوبو','حفظ قصار السور'],sv:['Memorera med BOBO','Korta suror'],en:['Memorise with BOBO','Short surahs'],bs:['Uči napamet s BOBO-om','Kratke sure']},puzzle:{ar:['تركيب الصور','رتّب القطع'],sv:['Bildpussel','Ordna bitarna'],en:['Picture puzzle','Arrange the pieces'],bs:['Slagalica','Posloži dijelove']},sound:{ar:['مطابقة الأصوات','صوت وصورة'],sv:['Para ljud','Ljud och bild'],en:['Match the sounds','Sound and picture'],bs:['Spari zvukove','Zvuk i slika']},word:{ar:['ترتيب الحروف','كوّن كلمة'],sv:['Ordna bokstäver','Bild ett ord'],en:['Arrange letters','Make a word'],bs:['Posloži slova','Napravi riječ']},harakat:{ar:['الحروف بالحركات','فتحة وضمة وكسرة'],sv:['Bokstäver med harakat','Fatha, damma, kasra'],en:['Letters with harakat','Fatha, damma, kasra'],bs:['Slova s harakatima','Fetha, damma, kesra']},math:{ar:['جمع وطرح','أرقام ممتعة'],sv:['Addition och subtraktion','Roliga siffror'],en:['Add and subtract','Fun numbers'],bs:['Sabiranje i oduzimanje','Zabavni brojevi']},pattern:{ar:['الأنماط','ما التالي؟'],sv:['Mönster','Vad kommer sedan?'],en:['Patterns','What comes next?'],bs:['Obrasci','Šta je sljedeće?']},diff:{ar:['اكتشف الاختلاف','ملاحظة بصرية'],sv:['Hitta skillnaden','Visuell uppmärksamhet'],en:['Spot the difference','Visual attention'],bs:['Pronađi razliku','Vizuelna pažnja']},order:{ar:['ترتيب أحداث القصة','تسلسل منطقي'],sv:['Ordna berättelsen','Logisk ordning'],en:['Order the story','Logical sequence'],bs:['Poredaj priču','Logičan redoslijed']},maze:{ar:['المتاهة','تفكير منطقي'],sv:['Labyrint','Logiskt tänkande'],en:['Maze','Logical thinking'],bs:['Lavirint','Logičko razmišljanje']},vmemory:{ar:['الذاكرة البصرية','تذكّر الصور'],sv:['Visuellt minne','Kom ihåg bilderna'],en:['Visual memory','Remember the pictures'],bs:['Vizuelna memorija','Zapamti slike']},wudu:{ar:['ترتيب الوضوء','خطوات الوضوء'],sv:['Tvagningens ordning','Tvagningens steg'],en:['Wudu order','Steps of wudu'],bs:['Redoslijed abdesta','Koraci abdesta']},prayer:{ar:['تعلّم الصلاة','خطوات تدريجية'],sv:['Lär dig bönen','Steg för steg'],en:['Learn prayer','Step by step'],bs:['Uči namaz','Korak po korak']},prophets:{ar:['مسابقة الأنبياء','أسماء وقصص'],sv:['Profetquiz','Namn och berättelser'],en:['Prophets quiz','Names and stories'],bs:['Kviz o poslanicima','Imena i priče']},manners:{ar:['الأخلاق اليومية','مواقف وآداب'],sv:['Vardagsmoral','Situationer och vanor'],en:['Daily manners','Situations and etiquette'],bs:['Svakodnevno ponašanje','Situacije i bonton']},langs:{ar:['كلمات اللغات الأربع','عربي سويدي إنجليزي بوسني'],sv:['Ord på fyra språk','Arabiska, svenska, engelska, bosniska'],en:['Words in four languages','Arabic, Swedish, English, Bosnian'],bs:['Riječi na četiri jezika','Arapski, švedski, engleski, bosanski']}};
+const GAME_HINT={ar:'اتبع التعليمات على الشاشة، واضغط الإجابة الصحيحة بهدوء.',sv:'Följ instruktionerna på skärmen och tryck lugnt på rätt svar.',en:'Follow the instructions on screen and calmly tap the correct answer.',bs:'Prati upute na ekranu i mirno dodirni tačan odgovor.'};
+window.gameHint=()=>GAME_HINT[uiLang()]||GAME_HINT.ar;
 const gameName=id=>(GAME_I18N[id]&&(GAME_I18N[id][uiLang()]||GAME_I18N[id].ar)||[id,''])[0];
 const gameDesc=id=>(GAME_I18N[id]&&(GAME_I18N[id][uiLang()]||GAME_I18N[id].ar)||[id,''])[1];
 const WORLD_I18N={quran:{ar:'عالم القرآن',sv:'Koranens värld',en:'Qur’an World',bs:'Svijet Kur’ana'},stories:{ar:'عالم قصص الأنبياء',sv:'Profetberättelsernas värld',en:'Prophet Stories World',bs:'Svijet priča o poslanicima'},learn:{ar:'عالم الحروف والكلمات',sv:'Bokstävernas värld',en:'Letters and Words World',bs:'Svijet slova i riječi'},games:{ar:'عالم الذكاء والألعاب',sv:'Tänkandets och spelens värld',en:'Thinking and Games World',bs:'Svijet razmišljanja i igara'},manners:{ar:'عالم الأخلاق',sv:'Moralens värld',en:'Manners World',bs:'Svijet lijepog ponašanja'},adhkar:{ar:'عالم الاسترخاء وقبل النوم',sv:'Lugn och före sömnen',en:'Calm and Bedtime World',bs:'Svijet mira i prije spavanja'}};
@@ -150,6 +160,10 @@ const reviewStatus=v=>settings.reviewOverrides[v.id]||(v.candidate?'pending':'ap
 const channelStatus=v=>settings.channelOverrides[v.channel]||((channelOf(v)&&channelOf(v).approved&&!v.candidate)?'approved':'pending');
 function canPlay(v,o={}){if(!v||v.placeholder)return false;
  if(reviewStatus(v)!=='approved'||channelStatus(v)!=='approved')return false;
+ /* قيود الأهل دائماً: حتى بلا عمر دقيق وبلا اختيار عمر (المفضلة/الرئيسية/البحث) */
+ if(!v.ages.some(x=>settings.ages.includes(x)))return false;
+ const exact=settings.exactYears!=null?bandFor(settings.exactYears):null;
+ if(exact&&(!v.ages.includes(exact)||!settings.ages.includes(exact)))return false;
  const a=o.age!==undefined?o.age:age; if(a&&!v.ages.includes(a))return false;
  if(a&&!settings.ages.includes(a))return false;
  const l=o.lang!==undefined?o.lang:lang; if(l&&(v.lang||'ar')!==l)return false;
@@ -158,7 +172,7 @@ function canPlay(v,o={}){if(!v||v.placeholder)return false;
  if(!settings.nasheedMusic&&v.music)return false;
  if((settings.calmOnly||settings.calm)&&v.pace==='fast')return false;
  if(settings.blockedChannels.includes(v.channel)||settings.disabledVideos.includes(v.id))return false;
- if(!o.ignoreTime){if(todayWatch.seconds>=settings.dailyMinutes*60)return false;
+ if(!o.ignoreTime){rolloverDay();if(sessionLeftNow()<=0)return false;if(todayWatch.seconds>=settings.dailyMinutes*60)return false;
   if(settings.scheduleStart&&settings.scheduleEnd){const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
    const inWin=settings.scheduleStart<=settings.scheduleEnd?(hm>=settings.scheduleStart&&hm<=settings.scheduleEnd):(hm>=settings.scheduleStart||hm<=settings.scheduleEnd);
    if(!inWin)return false}}
@@ -190,7 +204,7 @@ function videoCard(v,i){const c=catOf(v.category);
     ?`<div class="thumb soon-thumb" aria-hidden="true">${c?c.emoji:'🌙'}</div>
       <p class="soon">${t('soon')}</p>`
     :`<button class="thumb" onclick="play(this,'${esc(v.id)}')" aria-label="${t('play')} ${esc(v.title)}">
-      <img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><span class="play">▶</span></button>
+      <span class="thumbArt" aria-hidden="true">${c?c.emoji:'🌙'}</span><span class="play">▶</span></button>
       <p class="meta">${esc(v.channel||'')}</p>`}
   <p class="meta">${langOf(v.lang||'ar')?langOf(v.lang||'ar').emoji+' '+esc(langOf(v.lang||'ar').native)+' • ':''}${c?c.emoji+' '+esc(catName(c)):''}${v.minutes?' • '+t('aboutMin',{n:v.minutes}):' • '+t('durUnknown')}${v.pace?' • '+t('pace',{p:esc(v.pace)}):' • '+t('paceUnknown')}${v.music?' • '+t('withMusic'):' • '+t('noMusic')}
   • ${v.ages.map(a=>esc(ageLabel(ageOf(a))||a)).join('، ')}</p>
@@ -235,7 +249,7 @@ function recommended(l){const y=settings.exactYears;const band=y==null?age:bandF
 window.openStories=l=>{lang=l||'ar';age=settings.exactYears!=null?bandFor(settings.exactYears):age;if(!age){lang=l||'ar';view='ages';render();return}cat='stories';sub=null;view='list';render()};
 window.goGames=()=>{view='games';render()};
 window.openWorld=w=>{if(w==='games')return goGames();lang=lang||'ar';
- age=settings.exactYears!=null?bandFor(settings.exactYears):(age||'4-6');
+ age=settings.exactYears!=null?bandFor(settings.exactYears):(age&&settings.ages.includes(age)?age:settings.ages[0]);
  cat=w==='manners'?'akhlaq':w;if(!catOf(cat))cat='quran';sub=null;view='list';render()};
 
 function home(){const list=LANGS.filter(l=>settings.langs.includes(l.id));
@@ -283,10 +297,10 @@ function agesView(){const list=AGES.filter(a=>settings.ages.includes(a.id)&&VIDS
       <span class="big">${col.emoji}</span><strong>${esc(colName(col))}</strong><small>${esc(colDesc(col))}</small>
       <small>${col.ages.map(a=>esc(ageLabel(ageOf(a))||a)).join('، ')}</small></button>`).join('')}
   </div></section>`}
-window.pickAge=a=>{if(settings.exactYears!=null&&a!==bandFor(settings.exactYears))a=bandFor(settings.exactYears);age=a;cat=null;sub=null;query='';view='cats';
+window.pickAge=a=>{if(!settings.ages.includes(a))a=settings.ages[0];if(settings.exactYears!=null&&a!==bandFor(settings.exactYears))a=bandFor(settings.exactYears);age=a;cat=null;sub=null;query='';view='cats';
   if(settings.rememberAge)localStorage.setItem('bobo-age',a);render()};
 window.openCollection=id=>{const col=window.BOBO_COLLECTIONS.find(c=>c.id===id);if(!col)return;
-  age=exactBand()||col.ages.find(a=>settings.ages.includes(a))||col.ages[0];
+  age=exactBand()||col.ages.find(a=>settings.ages.includes(a))||settings.ages[0];
   view='collection';cat=null;sub=null;query='';window._collection=col;render()};
 
 function cats(){const a=ageOf(age);
@@ -347,13 +361,13 @@ function historyView(){const loc={ar:'ar-EG',sv:'sv-SE',en:'en-GB',bs:'bs-BA'}[u
     <p class="note">${t('clearFromParents')}</p>`:''}`}
 
 /* ===== مشغل V10: YouTube IFrame API، فيديو واحد، وقت حقيقي ===== */
-let ytPlayer=null,ytReady=false,playingId=null,playedSeconds=0,starAwarded=false,sessionLeft=null;
+let ytPlayer=null,ytReady=false,playingId=null,playedSeconds=0,starAwarded=false,sessionLeft=sessionLeftNow();
 let ytLoading=false,playToken=0;function loadYT(){if(ytLoading||window.YT)return;ytLoading=true;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ytPlayer){try{ytPlayer.pauseVideo()}catch(e){}paused=true;timerLabel()}});
 window.onYouTubeIframeAPIReady=()=>{ytReady=true};
 function stopPlayer(){playToken++;if(ytPlayer){try{ytPlayer.stopVideo()}catch(e){} try{ytPlayer.destroy()}catch(e){} ytPlayer=null}
- playingId=null;clearInterval(timer);timer=null;paused=false;const b=document.getElementById('timerBar');if(b)b.hidden=true}
-window.play=(btn,id)=>{const v=VIDS.find(x=>x.id===id);if(!v||!canPlay(v,{age:exactBand(),lang:(v&&v.lang)||lang})) {alert(t('notAvailable'));return}
+ playingId=null;clearInterval(timer);timer=null;paused=false;if(sessionLeft!=null)saveSession(sessionLeft);const b=document.getElementById('timerBar');if(b)b.hidden=true}
+window.play=(btn,id)=>{rolloverDay();sessionLeft=sessionLeftNow();const v=VIDS.find(x=>x.id===id);if(sessionLeft<=0){showTimesUp(t('watchEnded'));return}if(!v||!canPlay(v,{age:exactBand(),lang:(v&&v.lang)||lang})) {alert(t('notAvailable'));return}
  const card=btn.closest('.video');if(!card)return;stopPlayer();const myToken=++playToken;loadYT();
  const thumb=card.querySelector('.thumb');if(!thumb)return;
  const holder=document.createElement('div');holder.id='yt-'+id;holder.className='ytHolder';thumb.replaceWith(holder);
@@ -378,10 +392,10 @@ function timerLabel(){const bar=document.getElementById('timerBar');if(!bar||!ti
   <button onclick="togglePause()" aria-label="${paused?t('resume'):t('pause')}">${paused?t('resume'):t('pause')}</button>`}
 window.togglePause=()=>{paused=!paused;if(ytPlayer){try{paused?ytPlayer.pauseVideo():ytPlayer.playVideo()}catch(e){}}timerLabel()};
 function startTimer(){paused=false;
- if(!timer){if(sessionLeft==null)sessionLeft=settings.minutes*60;remain=Math.min(sessionLeft,Math.max(0,settings.dailyMinutes*60-todayWatch.seconds));
+ if(!timer){rolloverDay();sessionLeft=sessionLeftNow();remain=Math.min(sessionLeft,Math.max(0,settings.dailyMinutes*60-todayWatch.seconds));
   timer=setInterval(()=>{if(paused||!ytPlayer)return;let st;try{st=ytPlayer.getPlayerState()}catch(e){return}
-   if(st!==1)return;if(todayWatch.date!==todayKey())todayWatch={date:todayKey(),seconds:0};
-   remain--;sessionLeft=Math.max(0,remain);sessionWatched++;playedSeconds++;todayWatch.seconds++;dayRec().watchSeconds++;
+   if(st!==1)return;if(todayWatch.date!==todayKey()){rolloverDay();sessionLeft=settings.minutes*60;remain=Math.min(sessionLeft,settings.dailyMinutes*60)}
+   remain--;sessionLeft=Math.max(0,remain);saveSession(sessionLeft);sessionWatched++;playedSeconds++;todayWatch.seconds++;dayRec().watchSeconds++;
    if(playedSeconds===60&&!starAwarded){earnStars(1);starAwarded=true}
    saveLists();timerLabel();
    if(settings.breakMinutes&&sessionWatched>0&&sessionWatched%(settings.breakMinutes*60)===0&&remain>0){
@@ -391,7 +405,8 @@ function startTimer(){paused=false;
 
 /* ===== ألعاب المهارات v9 ===== */
 let game=null,gState={};
-const gLevel=()=>settings.gameLevel!=='auto'?settings.gameLevel:(settings.exactYears==null?'4-6':bandFor(settings.exactYears));
+const gLevel=()=>{let l=settings.gameLevel!=='auto'?settings.gameLevel:(settings.exactYears!=null?bandFor(settings.exactYears):(age||settings.ages[0]||'4-6'));
+ return settings.ages.includes(l)?l:settings.ages[0]};
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function award(n=1){const d=dayRec();d.gameStars=d.gameStars||0;if(d.gameStars>=10)return;d.gameStars+=n;earnStars(n)}
 window.openGame=g=>{game=g;gState={};view='games';if(g){dayRec().gamePlays++;saveLists()}render()};
@@ -399,7 +414,7 @@ function gamesView(){if(!settings.gamesEnabled){app.innerHTML=`<section class="h
  const lvl=gLevel();const list=[['memory','🧩'],['letters','🔤'],['count','🔢'],['shapes','🎨'],['listen','👂'],['story','🌙'],['quran','📖'],['puzzle','🖼️'],['sound','🔊'],['word','🧱'],['harakat','✨'],['math','➕'],['pattern','🔷'],['diff','👀'],['order','📚'],['maze','🌀'],['vmemory','🧠'],['wudu','💧'],['prayer','🕌'],['prophets','🌙'],['manners','💚'],['langs','🌍']];
  if(!game){app.innerHTML=`<section class="hero"><h2>${t('boboGames')}</h2><p>${t('level')} ${ageLabel(ageOf(lvl))||lvl}${settings.exactYears!=null?' • '+t('ageWord')+' '+exactAgeLabel():''} • ${t('youHaveStars',{n:stars})}</p></section>
  <div class="collections">${list.map(g=>`<button class="collection" onclick="openGame('${g[0]}')"><span class="big">${g[1]}</span><strong>${gameName(g[0])}</strong><small>${gameDesc(g[0])}</small></button>`).join('')}</div>`;return}
- const head=`<button class="back" onclick="openGame(null)">${t('allGames')}</button><section class="hero"><h2>${list.find(g=>g[0]===game)[1]} ${gameName(game)}</h2><p>${t('level')} ${ageLabel(ageOf(lvl))} • ${stars} ⭐</p></section>`;
+ const head=`<button class="back" onclick="openGame(null)">${t('allGames')}</button><section class="hero"><h2>${list.find(g=>g[0]===game)[1]} ${gameName(game)}</h2><p>${t('level')} ${ageLabel(ageOf(lvl))} • ${stars} ⭐</p><p class="note">${gameDesc(game)} — ${gameHint()}</p><button class="chip" onclick="speakQ(gameHint())">🔊 ${t('listenQ')}</button></section>`;
  if(game==='memory')return memoryGame(head,lvl);
  if(game==='letters')return quizGame(head,'letters',lvl);
  if(game==='count')return countGame(head,lvl);
@@ -435,7 +450,9 @@ function quizGame(head,kind,lvl){const qs=QUIZ[kind][lvl]||QUIZ[kind]['4-6'];
  <section class="panel"><h2>${esc(q)}</h2>${kind==='listen'?`<button class="chip" onclick="speakQ('${esc(q)}')">${t('listenQ')}</button>`:''}
  <div class="collections">${gState.opts[qi].map(o=>`<button class="collection" onclick="answerQ('${kind}',this.dataset.o)" data-o="${esc(o)}"><strong>${esc(o)}</strong></button>`).join('')}</div>
  ${gState.msg?`<p class="note">${esc(gState.msg)}</p>`:''}</section>`}
-window.speakQ=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=/[A-Za-z]/.test(t)&&!/[\u0600-\u06FF]/.test(t)?'en':'ar';speechSynthesis.speak(u)}catch(e){}};
+window.speakQ=(txt,langHint)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);
+ u.lang=langHint||(/[\u0600-\u06FF]/.test(txt)?'ar-EG':{ar:'ar-EG',sv:'sv-SE',en:'en-GB',bs:'bs-BA'}[uiLang()]||'en-GB');
+ u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 window.answerQ=(kind,o)=>{if(gState.lock)return;gState.lock=true;const qs=QUIZ[kind][gLevel()]||QUIZ[kind]['4-6'];
  const right=qs[gState.order[gState.q]][2];
  if(o===right){gState.score++;award(1);gState.msg=t('correctStar')}else gState.msg=t('correctIs',{x:right});
@@ -637,8 +654,7 @@ function reviewCountsHtml(shown){const pend=pendingVids();
  const byChannel={};pend.forEach(v=>{byChannel[v.channel]=(byChannel[v.channel]||0)+1});
  const chans=Object.entries(byChannel).sort((a,b)=>b[1]-a[1]);
  return `<p class="note">${t('showingOf',{n:shown,t:pend.length})}<br>${t('pendingByLang')}: ${byLang}</p>
- ${chans.length?`<p class="note">${t('pendingByChannel')}:</p><div class="reviewBulk">${chans.map(([name,n])=>
-  `<span class="reviewBulkItem">${esc(name)} (${n}) <button type="button" class="chip" data-channel="${esc(name)}" onclick="bulkApproveChannel(this.dataset.channel)">${t('bulkApprove',{n})}</button></span>`).join('')}</div>`:''}`}
+ ${chans.length?`<p class="note">${t('pendingByChannel')}: ${chans.map(([name,n])=>esc(name)+' ('+n+')').join(' • ')}</p>`:''}`}
 function reviewListHtml(){const list=reviewFiltered();
  if(!list.length)return `<p class="note">${pendingVids().length?t('noReviewMatch'):t('noPending')}</p>`;
  return list.map(v=>{const st=reviewStatus(v);
@@ -743,8 +759,9 @@ function parentPanel(){const m=document.getElementById('modal');
   m.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{avatar=b.dataset.avatar;
     m.querySelectorAll('[data-avatar]').forEach(x=>{x.classList.toggle('on',x===b);
       x.setAttribute('aria-pressed',String(x===b))})});
-  document.getElementById('extendBtn').onclick=()=>{if(timer){remain+=600;sessionLeft=remain;timerLabel();
-    alert('تم تمديد الجلسة 10 دقائق')}else alert('لا توجد جلسة مشاهدة شغالة الآن')};
+  document.getElementById('extendBtn').onclick=()=>{rolloverDay();sessionLeft=sessionLeftNow()+600;
+    saveSession(sessionLeft,(sessionState.extended||0)+600);if(timer){remain=sessionLeft;timerLabel()}
+    alert(t('extendSession'))};
   document.getElementById('exportBtn').onclick=()=>{
     const blob=new Blob([JSON.stringify({settings:{...settings,pinHash:''},favourites,history,stars,daily},null,2)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
@@ -768,7 +785,7 @@ function parentPanel(){const m=document.getElementById('modal');
     settings.uiLang=document.getElementById('uiLang').value;settings.motion=document.getElementById('motion').checked;
     settings.sound=document.getElementById('sound').checked;settings.scheduleStart=document.getElementById('schedStart').value;
     settings.scheduleEnd=document.getElementById('schedEnd').value;document.body.classList.toggle('calm',!settings.motion||settings.calm);
-    settings.minutes=Math.min(180,Math.max(5,+document.getElementById('mins').value||30));
+    const _oldMins=settings.minutes;settings.minutes=Math.min(180,Math.max(5,+document.getElementById('mins').value||30));if(settings.minutes!==_oldMins){sessionLeft=settings.minutes*60;saveSession(sessionLeft,0)}
     settings.dailyMinutes=Math.min(300,Math.max(5,+document.getElementById('daily').value||60));
     settings.breakMinutes=Math.min(60,Math.max(0,+document.getElementById('brk').value||0));
     settings.childName=document.getElementById('childName').value.trim().slice(0,24);

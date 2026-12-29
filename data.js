@@ -893,9 +893,10 @@ window.BOBO_VIDEOS = [
    "1-3",
    "4-6"
   ],
-  "category": "stories",
+  "category": "learn",
   "channel": "Adam Wa Mishmish (آدم ومشمش)",
   "id": "iYqUH5cFSAg",
+  "reviewNote": "2026-12-29 Codex review: sea story, not a prophet story; moved stories->learn, approval status unchanged",
   "lang": "ar",
   "minutes": 22,
   "music": true,
@@ -906,7 +907,7 @@ window.BOBO_VIDEOS = [
   "title": "تحت البحار - قصة محكية للأطفال | آدم ومشمش",
   "pace": "medium",
   "paceEstimated": true,
-  "paceSource": "estimated:category-stories+music"
+  "paceSource": "estimated:category-learn+music"
  },
  {
   "ages": [
